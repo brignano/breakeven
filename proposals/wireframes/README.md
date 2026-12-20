@@ -1,0 +1,12 @@
+# Wireframes
+
+Wireframes for Breakeven's UI, drawn before any code per the fleet rule
+("Wireframes before build" in brignano/ai-tools `fleet/README.md`). One
+`<slug>.html` per wireframe, built on the real `@brignano/design` tokens and
+components with demo data, plus phone (390px) and desktop (1280px)
+screenshots in `<slug>/`. Each is shared with Anthony as a private Artifact
+link and needs his explicit OK before the build starts.
+
+| Wireframe | Issue | Link | Status |
+|---|---|---|---|
+| [Count cards](count-cards.html) (Live count, Trainer) | #35 | [Artifact](https://claude.ai/artifact/S5BKapLD1rgDRoBVEmmCyp) | approved 2026-12-20 |

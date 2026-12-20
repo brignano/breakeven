@@ -85,6 +85,15 @@ You can also open any hand history file, or paste a hand copied from PokerStars.
 
 **[Read the full guide →](docs/usage.md)**: every input, how outs and danger cards are worked out, and what each price check and player stat means.
 
+## Count cards (blackjack)
+
+[breakeven.brignano.io/count](https://breakeven.brignano.io/count/) is a free Hi-Lo card counter that runs in your browser, on a phone or a computer. There's nothing to install.
+
+- **Live count:** pick how many decks are in the shoe, then tap **+1** (2 to 6), **0** (7 to 9) or **−1** (10 to ace) as each card lands. It shows the true count large, beside the running count and the decks left. Undo and New shoe are one tap each.
+- **Trainer:** it deals a shoe at your speed. In Practice the counts stay hidden. After every 10 cards you enter your running and true count and check yourself.
+
+It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Nothing you tap leaves your device.
+
 ## FAQ
 
 **Is it allowed on PokerStars?**
@@ -122,6 +131,10 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 ### Product page
 
 `site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system tokens. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch, so change both together.
+
+### Count cards page
+
+`site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and is tested with `node --test tests/hilo.test.mjs`. `count.mjs` is the page. `design/` holds `@brignano/design` files copied unchanged at the release named by `COUNT_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `templates/app-shell.css`), and CI checks them.
 
 ### Docs
 

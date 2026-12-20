@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe: Breakeven card counting trainer</title>
+<meta name="claude:search" content="Wireframe of the Breakeven web app: an app shell with a sidebar of tools (Pot odds, Count cards). Count cards has a Live count mode with three big tap buttons (+1, 0, −1) and the true count, running count and decks left, and a Trainer mode that deals a shoe and lets you guess the count and check yourself. Light and dark design system.">
+<!-- @brignano/design 0.18.0, tool tier: tokens.css, components.css and templates/app-shell.css, unchanged. Demo data only. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<!-- In this repo the page is a record; the live version is the Artifact linked in proposals/wireframes/README.md. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@brignano/design@0.18.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@brignano/design@0.18.0/components.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@brignano/design@0.18.0/templates/app-shell.css">
+<style>
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: var(--leading-body); }
+  .site-brand { font-family: var(--mono); font-weight: var(--weight-medium); letter-spacing: .08em; color: var(--ink); text-decoration: none; }
+  .site-brand svg { width: 24px; height: 24px; }
+  .wf { font-size: var(--text-xs); color: var(--ink-soft); }
+  .page { box-sizing: border-box; max-width: 60rem; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-8); display: flex; flex-direction: column; gap: var(--space-5); }
+  .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .page-head h1 { margin: 0; }
+  .page .msg { margin: 0; }
+  .view { display: flex; flex-direction: column; gap: var(--space-4); }
+  .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .counts .stat { padding: var(--space-3) var(--space-4); justify-content: space-between; }
+  @media (max-width: 480px) { .counts .stat-label { font-size: var(--text-xs); } }
+  .counts .stat-value { font-size: var(--text-2xl); line-height: 1.1; }
+  .counts .hero .stat-value { color: var(--action-ink); }
+  .card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .card-title { margin: 0; }
+  .lbl { display: block; font-size: var(--text-sm); color: var(--ink-soft); margin-bottom: var(--space-1); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+  .taps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .tap { min-height: 132px; border-radius: var(--radius-card); border: 1px solid var(--line-control); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); touch-action: manipulation; }
+  .tap:active { background: var(--surface-active); }
+  .tap:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+  .tap .tv { font-family: var(--mono); font-size: var(--text-2xl); font-weight: var(--weight-medium); }
+  .tap .tl { font-size: var(--text-sm); color: var(--ink-soft); }
+  .tap-low { border-color: var(--success-line); background: var(--success-surface); }
+  .tap-high { border-color: var(--danger-line); background: var(--danger-surface); }
+  .train { display: grid; gap: var(--space-4); align-items: start; }
+  @media (min-width: 1000px) { .train { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+  .felt { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; border-block: 1px solid var(--line-soft); }
+  .pcard { box-sizing: border-box; width: 112px; height: 156px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; font-family: var(--mono); font-weight: var(--weight-medium); color: var(--ink); }
+  .pcard .r { font-size: 26px; line-height: 1; }
+  .pcard .s { font-size: 40px; line-height: 1; align-self: center; }
+  .pcard.red { color: var(--danger-ink); }
+  .pcard.empty { border-style: dashed; box-shadow: none; color: var(--ink-soft); align-items: center; justify-content: center; font-family: var(--sans); font-weight: normal; font-size: var(--text-sm); text-align: center; }
+  .trail { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; min-height: 54px; }
+  .mini { width: 40px; text-align: center; font-family: var(--mono); font-size: var(--text-sm); }
+  .mini .f { border: 1px solid var(--line); border-radius: 6px; background: var(--card); padding: 4px 0; color: var(--ink); }
+  .mini .f.red { color: var(--danger-ink); }
+  .mini .t { color: var(--ink-soft); margin-top: 2px; }
+  .guess { display: grid; gap: var(--space-4); }
+  .stepper { display: flex; align-items: center; gap: var(--space-3); }
+  .stepper output { font-family: var(--mono); font-size: var(--text-2xl); min-width: 3ch; text-align: center; color: var(--ink); }
+  .hidden-val { color: var(--ink-soft) !important; }
+  .rules th, .rules td { text-align: left; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app-shell" data-sidebar="expanded">
+<div class="app-shell-grid">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <button type="button" class="btn btn-ghost btn-icon app-menu-button" popovertarget="app-nav" aria-label="Menu"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+      <a class="site-brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#111114"/><rect x="12" y="28.4" width="40" height="7.2" fill="#52525b"/><rect x="12" y="28.4" width="28" height="7.2" fill="#b4741f"/><rect x="32.32" y="20" width="3.36" height="24" fill="#fafafb"/></svg>BREAKEVEN</a>
+      <div class="site-actions"><span class="wf">Wireframe · demo data</span></div>
+    </div>
+  </header>
+  <nav class="app-sidebar" id="app-nav" popover aria-label="Tools">
+    <button type="button" class="btn btn-ghost btn-icon app-sidebar-close" popovertarget="app-nav" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+    <div class="app-sidebar-section">
+      <p class="app-sidebar-title" id="nav-poker">Poker</p>
+      <ul aria-labelledby="nav-poker"><li><a href="#pot-odds" data-go="pot"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg><span class="app-sidebar-label">Pot odds</span></a></li></ul>
+    </div>
+    <div class="app-sidebar-section">
+      <p class="app-sidebar-title" id="nav-bj">Blackjack</p>
+      <ul aria-labelledby="nav-bj"><li><a href="#count" data-go="count" aria-current="page"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="m21 16-4 4-4-4" /> <path d="M17 20V4" /> <path d="m3 8 4-4 4 4" /> <path d="M7 4v16" /></svg><span class="app-sidebar-label">Count cards</span></a></li></ul>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon app-sidebar-toggle" aria-controls="app-nav" aria-expanded="true" aria-label="Collapse sidebar"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="m15 18-6-6 6-6" /></svg></button>
+  </nav>
+  <main class="app-main" id="main">
+   <div class="page" data-tool="pot" hidden>
+    <div class="page-head"><h1>Pot odds</h1></div>
+    <div class="card">
+      <p class="card-title">Coming to the web next</p>
+      <p class="card-body">The pot odds calculator moves here from the desktop app in phase 2. You'll type the pot and the bet and pick your cards, and it tells you whether calling pays. This screen gets its own wireframe first.</p>
+    </div>
+   </div>
+   <div class="page" data-tool="count">
+    <div class="page-head">
+      <h1>Count cards</h1>
+      <div class="segmented" role="radiogroup" aria-label="Mode">
+        <label><input type="radio" name="view" value="live" checked>Live count</label>
+        <label><input type="radio" name="view" value="trainer">Trainer</label>
+      </div>
+    </div>
+    <div class="msg msg-attention"><div class="msg-content"><p class="msg-body">Made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.</p></div></div>
+
+    <section id="live" class="view" aria-label="Live count">
+      <div class="counts">
+        <div class="stat hero"><span class="stat-label">True count</span><span class="stat-value" id="ltc">0</span></div>
+        <div class="stat"><span class="stat-label">Running count</span><span class="stat-value" id="lrc">0</span></div>
+        <div class="stat"><span class="stat-label">Decks left</span><span class="stat-value" id="ldl">6</span></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><p class="card-title">Tap each card as it lands</p><span class="stat-delta"><span class="num" id="lseen">0</span> cards seen</span></div>
+        <div class="taps">
+          <button class="tap tap-low" data-tag="1"><span class="tv">+1</span><span class="tl">2 to 6</span></button>
+          <button class="tap" data-tag="0"><span class="tv">0</span><span class="tl">7 to 9</span></button>
+          <button class="tap tap-high" data-tag="-1"><span class="tv">−1</span><span class="tl">10 to ace</span></button>
+        </div>
+        <div class="row">
+          <div><span class="lbl">Decks in the shoe</span>
+            <div class="segmented" role="radiogroup" aria-label="Decks in the shoe"><label><input type="radio" name="ldecks" value="1">1</label><label><input type="radio" name="ldecks" value="2">2</label><label><input type="radio" name="ldecks" value="6" checked>6</label><label><input type="radio" name="ldecks" value="8">8</label></div></div>
+          <div class="cluster">
+            <button class="btn btn-secondary" id="lundo"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>Undo</button>
+            <button class="btn btn-secondary" id="lreset"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>New shoe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainer" class="view" aria-label="Trainer" hidden>
+      <div class="counts">
+        <div class="stat hero"><span class="stat-label">True count</span><span class="stat-value" id="tc">0</span></div>
+        <div class="stat"><span class="stat-label">Running count</span><span class="stat-value" id="rc">0</span></div>
+        <div class="stat"><span class="stat-label">Decks left</span><span class="stat-value" id="dl">6</span></div>
+      </div>
+      <div class="train">
+        <div class="card">
+          <div class="controls">
+            <div><span class="lbl">Mode</span>
+              <div class="segmented" role="radiogroup" aria-label="Trainer mode"><label><input type="radio" name="mode" value="watch">Watch</label><label><input type="radio" name="mode" value="practice" checked>Practice</label></div></div>
+            <div><span class="lbl">Decks</span>
+              <div class="segmented" role="radiogroup" aria-label="Decks"><label><input type="radio" name="decks" value="1">1</label><label><input type="radio" name="decks" value="2">2</label><label><input type="radio" name="decks" value="6" checked>6</label><label><input type="radio" name="decks" value="8">8</label></div></div>
+            <div><span class="lbl">Speed</span>
+              <div class="segmented" role="radiogroup" aria-label="Speed"><label><input type="radio" name="speed" value="1400">Slow</label><label><input type="radio" name="speed" value="900" checked>Normal</label><label><input type="radio" name="speed" value="450">Fast</label></div></div>
+          </div>
+          <div class="felt">
+            <div id="big" class="pcard empty">Press Deal to start</div>
+            <div class="trail" id="trail" aria-label="Last cards dealt"></div>
+          </div>
+          <div class="cluster">
+            <button class="btn btn-primary" id="deal">Deal 10 cards</button>
+            <button class="btn btn-secondary" id="shuffle"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>New shoe</button>
+          </div>
+        </div>
+        <div class="card guess" id="quiz" hidden>
+          <p class="card-title">Your count</p>
+          <div><span class="lbl">Running count</span>
+            <div class="stepper"><button class="btn btn-secondary btn-icon" data-step="rc:-1" aria-label="Running count minus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /></svg></button><output id="grc">0</output><button class="btn btn-secondary btn-icon" data-step="rc:1" aria-label="Running count plus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="M12 5v14" /></svg></button></div></div>
+          <div><span class="lbl">True count, rounded toward zero</span>
+            <div class="stepper"><button class="btn btn-secondary btn-icon" data-step="tc:-1" aria-label="True count minus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /></svg></button><output id="gtc">0</output><button class="btn btn-secondary btn-icon" data-step="tc:1" aria-label="True count plus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="M12 5v14" /></svg></button></div></div>
+          <button class="btn btn-primary btn-block" id="check">Check me</button>
+          <div id="result" aria-live="polite"></div>
+          <p class="stat-delta" style="margin:0">Streak <span class="num" id="streak">0</span> · Right <span class="num" id="score">0 of 0</span></p>
+        </div>
+      </div>
+      <details class="disclosure"><summary>How the count works</summary>
+        <table class="table rules"><thead><tr><th scope="col">Cards</th><th scope="col">Count</th><th scope="col">Why</th></tr></thead><tbody>
+          <tr><td>2 to 6</td><td class="num">+1</td><td>Low cards gone, good for you</td></tr>
+          <tr><td>7 to 9</td><td class="num">0</td><td>Ignore them</td></tr>
+          <tr><td>10 to ace</td><td class="num">−1</td><td>High cards gone</td></tr></tbody></table>
+        <p>True count = running count ÷ decks still in the shoe. At +2 or more, the shoe leans your way.</p>
+      </details>
+    </section>
+   </div>
+  </main>
+</div>
+</div>
+<script>
+(function () {
+  var R = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'], S = ['♠','♥','♦','♣'];
+  var shoe = [], dealt = 0, rc = 0, timer = null, g = {rc: 0, tc: 0}, right = 0, tries = 0, streak = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function sgn(n) { return n > 0 ? '+' + n : String(n).replace('-', '−'); }
+  function tag(r) { return '23456'.indexOf(r) >= 0 && r.length === 1 ? 1 : ('789'.indexOf(r) >= 0 ? 0 : -1); }
+  function val(name) { return document.querySelector('input[name=' + name + ']:checked').value; }
+  function decksLeft() { return Math.max(0.5, Math.round((shoe.length - dealt) / 26) / 2); }
+  function trueCount() { return Math.trunc(rc / decksLeft()); }
+  function newShoe() {
+    var decks = +val('decks');
+    shoe = []; for (var d = 0; d < decks; d++) R.forEach(function (r) { S.forEach(function (s) { shoe.push([r, s]); }); });
+    for (var i = shoe.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = shoe[i]; shoe[i] = shoe[j]; shoe[j] = t; }
+    dealt = 0; rc = 0; $('trail').innerHTML = ''; $('result').innerHTML = '';
+    var big = $('big'); big.className = 'pcard empty'; big.textContent = 'Press Deal to start';
+    paint();
+  }
+  function paint() {
+    var hide = val('mode') === 'practice';
+    $('rc').textContent = hide ? '?' : sgn(rc);
+    $('tc').textContent = hide ? '?' : sgn(trueCount());
+    $('dl').textContent = decksLeft();
+    $('rc').classList.toggle('hidden-val', hide); $('tc').classList.toggle('hidden-val', hide);
+    $('quiz').hidden = !hide;
+    document.querySelectorAll('.mini .t').forEach(function (e) { e.hidden = hide; });
+  }
+  function show(c) {
+    var red = c[1] === '♥' || c[1] === '♦', big = $('big');
+    big.className = 'pcard' + (red ? ' red' : '');
+    big.innerHTML = '<span class="r">' + c[0] + '</span><span class="s">' + c[1] + '</span><span class="r" style="align-self:flex-end;transform:rotate(180deg)">' + c[0] + '</span>';
+    var m = document.createElement('div'); m.className = 'mini';
+    m.innerHTML = '<div class="f' + (red ? ' red' : '') + '">' + c[0] + c[1] + '</div><div class="t">' + sgn(tag(c[0])) + '</div>';
+    var tr = $('trail'); tr.appendChild(m); while (tr.children.length > 7) tr.removeChild(tr.firstChild);
+  }
+  function deal() {
+    if (timer) return; $('result').innerHTML = '';
+    var n = 10, btn = $('deal'); btn.disabled = true;
+    (function step() {
+      if (n-- <= 0 || dealt >= shoe.length - 26) { timer = null; btn.disabled = false; paint(); return; }
+      var c = shoe[dealt++]; rc += tag(c[0]); show(c); paint(); timer = setTimeout(step, +val('speed'));
+    })();
+  }
+  document.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () { var p = b.dataset.step.split(':'); g[p[0]] += +p[1]; $('g' + p[0]).textContent = sgn(g[p[0]]); });
+  });
+  $('check').addEventListener('click', function () {
+    var ok = g.rc === rc && g.tc === trueCount(); tries++; if (ok) { right++; streak++; } else streak = 0;
+    var why = 'Running count ' + sgn(rc) + ' ÷ ' + decksLeft() + ' decks left = true count ' + sgn(trueCount()) + '.';
+    $('result').innerHTML = '<div class="msg ' + (ok ? 'msg-success' : 'msg-danger') + '"><div class="msg-content"><p class="msg-title">' + (ok ? 'Spot on' : 'Not quite') + '</p><p class="msg-body">' + why + '</p></div></div>';
+    $('streak').textContent = streak; $('score').textContent = right + ' of ' + tries;
+    document.querySelectorAll('.mini .t').forEach(function (e) { e.hidden = false; });
+  });
+  $('deal').addEventListener('click', deal);
+  $('shuffle').addEventListener('click', function () { clearTimeout(timer); timer = null; $('deal').disabled = false; newShoe(); });
+  document.querySelectorAll('input[name=decks]').forEach(function (i) { i.addEventListener('change', newShoe); });
+  document.querySelectorAll('input[name=mode]').forEach(function (i) { i.addEventListener('change', paint); });
+  newShoe();
+  // Live count
+  var lc = [], ldecks = function () { return +val('ldecks'); };
+  function lpaint() {
+    var r = lc.reduce(function (a, b) { return a + b; }, 0);
+    var left = Math.max(0.5, Math.round((ldecks() * 52 - lc.length) / 26) / 2);
+    $('lrc').textContent = sgn(r); $('ltc').textContent = sgn(Math.trunc(r / left));
+    $('lseen').textContent = lc.length; $('ldl').textContent = left;
+  }
+  document.querySelectorAll('.tap').forEach(function (b) { b.addEventListener('click', function () { lc.push(+b.dataset.tag); lpaint(); }); });
+  $('lundo').addEventListener('click', function () { lc.pop(); lpaint(); });
+  $('lreset').addEventListener('click', function () { lc = []; lpaint(); });
+  document.querySelectorAll('input[name=ldecks]').forEach(function (i) { i.addEventListener('change', function () { lc = []; lpaint(); }); });
+  document.querySelectorAll('input[name=view]').forEach(function (i) { i.addEventListener('change', function () { var live = val('view') === 'live'; $('live').hidden = !live; $('trainer').hidden = live; }); });
+  // Sidebar: pick a tool; collapse to a rail
+  var shell = document.querySelector('.app-shell'), tog = document.querySelector('.app-sidebar-toggle'), navEl = document.getElementById('app-nav');
+  function go(tool) {
+    document.querySelectorAll('[data-tool]').forEach(function (s) { s.hidden = s.dataset.tool !== tool; });
+    document.querySelectorAll('.app-sidebar a').forEach(function (a) { if (a.dataset.go === tool) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    try { if (navEl.matches(':popover-open')) navEl.hidePopover(); } catch (e) {}
+    document.querySelector('.app-main').scrollTop = 0;
+  }
+  document.querySelectorAll('.app-sidebar a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(a.dataset.go); }); });
+  tog.addEventListener('click', function () { var c = shell.dataset.sidebar === 'expanded'; shell.dataset.sidebar = c ? 'collapsed' : 'expanded'; tog.setAttribute('aria-expanded', String(!c)); tog.setAttribute('aria-label', c ? 'Expand sidebar' : 'Collapse sidebar'); });
+  window.__go = go;
+  window.__live = function (tags) { lc = tags; lpaint(); };
+  lpaint();
+  window.__demo = function (guessRc, guessTc) { // fixed state for screenshots
+    var fixed = [['K','♠'],['5','♥'],['3','♣'],['Q','♦'],['6','♠'],['2','♥'],['9','♣'],['4','♦'],['A','♠'],['5','♣']];
+    shoe = fixed.concat(shoe.slice(10)); dealt = 0; rc = 0; $('trail').innerHTML = '';
+    for (var i = 0; i < 10; i++) { var c = shoe[dealt++]; rc += tag(c[0]); show(c); }
+    paint();
+    if (guessRc !== undefined) { g.rc = guessRc; g.tc = guessTc; $('grc').textContent = sgn(guessRc); $('gtc').textContent = sgn(guessTc); $('check').click(); }
+  };
+})();
+</script>
+</body>
+</html>
