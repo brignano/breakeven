@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (p) => readFileSync(new URL(`../site/${p}`, import.meta.url), 'utf8');
-const header = (html) => html.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
+const header = (html) => html.match(/<header class="site-header tier-marketing">[\s\S]*?<\/header>/)?.[0];
 const pages = { 'index.html': null, 'pot-odds/index.html': 'Pot odds', 'count/index.html': 'Count cards', '404.html': null };
 
 test('every page has the shared header', () => {
