@@ -24,6 +24,10 @@
 .faq details p, .faq-inline p, .faq-inline ul { margin: var(--space-3) 0 0; color: var(--ink-soft); max-width: 62ch; }
 .faq-inline ul { padding-left: var(--space-5); }
 
+/* On a phone, which can't run Breakeven, the download panel leads with
+   "Send yourself the link" so the visit isn't lost (issue 34). */
+.on-phone { display: none; }
+@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; margin-bottom: var(--s5); } }
 /* The download panel: two equal buttons, stacked. */
 .pp-actions.stacked { flex-direction: column; align-items: stretch; margin: 0; }
 .pp-actions.stacked .pp-button { justify-content: center; text-align: center; }

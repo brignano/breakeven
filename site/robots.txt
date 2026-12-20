@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://breakeven.brignano.io/sitemap.xml
