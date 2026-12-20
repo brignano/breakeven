@@ -20,4 +20,4 @@ Breakeven is a free casino helper: a platform of tools, never only pot odds. Tod
 - A Cloudflare Worker `breakeven` serves `_site/` as static assets (`wrangler.jsonc`), deployed by Workers Builds. There is no deploy workflow here.
 - `breakeven.brignano.io` is public through a **hostname** Access application (Bypass / Everyone). `workers.dev` and PR previews stay behind the account-wide `Me` floor.
 - **Never add a Worker-level bypass.** It would open every preview too.
-- The Cloudflare dashboard steps are in `proposals/product-page.md`. Cloud sessions can't do them.
+- The Cloudflare steps are in `proposals/product-page.md`. Threads do them through the Cloudflare API (brignano/ai-tools fleet README, "Repos, settings and deploys"), but a new public hostname still needs Anthony's yes first.
