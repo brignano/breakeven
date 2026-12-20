@@ -13,7 +13,7 @@ Breakeven is a free casino helper: a platform of tools, never only pot odds. Tod
 - **Screenshots live only in `docs/images/`.** `scripts/build-site.sh` copies them into the gitignored `_site/`. Never add a copy under `site/`.
 - **Design tokens.** `DESIGN_TOKENS` in `.github/workflows/build.yml` names the `brignano/design` release. Bumping it also means replacing `assets/tokens.css` (the desktop app's colours). The web pages use `site/design/`, pinned by `SITE_DESIGN`; bump its three files together. CI checks both. No literal colours in `site/` either.
 - **One header.** Every page has the same site-header; only `aria-current` moves (`tests/site.test.mjs`). A new tool goes in the header on every page and on the home page's tool cards.
-- Proposals and decisions: see `proposals/README.md` and `decisions/README.md`. Product page design: `proposals/product-page.md`, ADR 0005.
+- Proposals and decisions: see `proposals/README.md` and `decisions/README.md`. Product page design: `proposals/product-page.md`, ADR 0005; the platform home and one header: ADR 0007.
 
 ## Product page hosting
 

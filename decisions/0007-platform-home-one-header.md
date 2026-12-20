@@ -17,5 +17,5 @@ Breakeven is a casino helper with more than one tool (ADR 0006). The site still 
 ## Consequences
 
 - A new tool adds a header link on every page and a card on the home page; `tests/site.test.mjs` keeps the headers identical.
-- This replaces the app-shell sidebar from ADR 0006 and `proposals/web-first.md`.
+- This replaces the app-shell sidebar from ADR 0006 and `proposals/web-first.md`, and parts of ADR 0005: the product page's CDN styling pinned to `DESIGN_TOKENS` and its FAQ chapter (hosting and Access in 0005 still hold).
 - The home page and Count cards share a platform share image; Pot odds keeps its own.

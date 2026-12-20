@@ -1,6 +1,6 @@
 # 0005: The product page is static HTML on a Worker, public on its hostname only
 
-Status: accepted
+Status: accepted; superseded in part by [ADR 0007](0007-platform-home-one-header.md) (styling now loads from `site/design/` on its own `SITE_DESIGN` pin, the page lives at `/pot-odds/`, and the FAQ moved to the home page)
 Date: 2026-11-09
 From: [proposals/product-page.md](../proposals/product-page.md), issue #24, PR #27
 
