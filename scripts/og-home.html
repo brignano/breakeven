@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Source of docs/images/social-preview-home.png (1200x630), the share image
+     for the home page and Count cards. Render it at 1200x630 in dark mode, for
+     example with Playwright:
+     open scripts/og-home.html from the repo root and screenshot the viewport. -->
+<html lang="en" class="tier-marketing" style="color-scheme: dark">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../site/design/tokens.css">
+<link rel="stylesheet" href="../site/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); padding: 0 88px; box-sizing: border-box; background: var(--bg); }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 40px; color: var(--ink); }
+  .brand img { width: 72px; height: 72px; }
+  h1 { margin: 0; font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; color: var(--ink); max-width: 15ch; }
+  .tools { display: flex; gap: 16px; }
+  .tool { border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px 20px; font-size: 26px; color: var(--ink); background: var(--card); }
+  .tool span { color: var(--ink-soft); font-family: var(--mono); font-size: 18px; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .foot { font-size: 24px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../assets/icon.svg" alt=""><span class="wordmark">BREAKEVEN</span></div>
+  <h1>Know the math before you play.</h1>
+  <div class="tools">
+    <div class="tool"><span>Poker</span>Pot odds</div>
+    <div class="tool"><span>Blackjack</span>Count cards</div>
+    <div class="tool"><span>Next</span>More tools</div>
+  </div>
+  <p class="foot" style="margin:0">Free tools for the table</p>
+</body>
+</html>

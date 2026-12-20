@@ -15,4 +15,4 @@ jobs:
       install: "true"
       build: sh scripts/build-site.sh
       serve: npx --yes serve -l 4173 _site
-      pages: "/\n/count/"
+      pages: "/\n/pot-odds/\n/count/"

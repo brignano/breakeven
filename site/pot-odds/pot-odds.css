@@ -1,0 +1,28 @@
+/* The Pot odds page: the few rules product-page.css lacks. Tokens only: no hex, rgb or hsl. */
+
+/* Breakeven's one primary action is cobalt on every page, like the header's
+   Download button (product-page.css starts at ink; ADR-0017 lets a product
+   set its own fill). */
+.pp { --pp-fill: var(--action); --pp-fill-hover: var(--action-hover); --pp-fill-pressed: var(--action-pressed); --pp-on-fill: var(--on-action); }
+
+/* Hero screenshot is tall; keep it from dominating a wide screen. */
+.pp-media > picture > img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+
+/* The unsigned-app help in the download panel. */
+.faq-inline { border-block: 1px solid var(--line); padding: var(--space-4) 0; margin-top: var(--space-5); }
+.faq-inline summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--ink); }
+.faq-inline summary:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 4px; }
+.faq-inline p, .faq-inline ul { margin: var(--space-3) 0 0; color: var(--ink-soft); max-width: 62ch; }
+.faq-inline ul { padding-left: var(--space-5); }
+
+/* On a phone, which can't run Breakeven, the download panel leads with
+   "Send yourself the link" so the visit isn't lost (issue 34). */
+.on-phone { display: none; }
+@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; margin-bottom: var(--s5); } }
+/* The download panel: two equal buttons, stacked. */
+.pp-actions.stacked { flex-direction: column; align-items: stretch; margin: 0; }
+.pp-actions.stacked .pp-button { justify-content: center; text-align: center; }
+
+/* product-page.css styles `.pp-figure > img`; ours sit inside <picture>. */
+.pp-figure picture, .pp-figure img { display: block; width: 100%; height: auto; }
+.pp-figure img { border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-2); }

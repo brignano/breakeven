@@ -4,21 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Not found · Breakeven</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/brignano/design@v0.9.0/tokens.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/brignano/design@v0.9.0/product-page.css">
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<link rel="stylesheet" href="/site.css">
 </head>
-<body class="pp">
-<main id="main">
-  <section class="pp-hero">
-    <div class="pp-wrap">
-      <div class="pp-hero-head">
-        <h1 class="pp-thesis">Nothing here.</h1>
-      </div>
-      <div class="pp-hero-body">
-        <p class="pp-actions"><a class="pp-button" href="/">Go to Breakeven</a></p>
-      </div>
-    </div>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- The one Breakeven header (issue 39). Same markup on every page; only aria-current moves. -->
+<header class="site-header">
+  <div class="site-header-inner container container-wide">
+    <a class="site-brand" href="/"><img src="/icon.svg" alt=""><span class="wordmark">BREAKEVEN</span></a>
+    <nav class="site-nav" id="site-menu" popover aria-label="Main">
+      <button type="button" class="btn btn-ghost btn-icon site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+      <ul>
+        <li><a href="/pot-odds/">Pot odds</a></li>
+        <li><a href="/count/">Count cards</a></li>
+        <li><a href="/#questions">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="site-actions"><a class="btn btn-primary btn-sm" href="/pot-odds/#download">Download</a></div>
+    <button type="button" class="btn btn-ghost btn-icon site-menu-button" popovertarget="site-menu" aria-label="Menu"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+<main id="main" class="home container container-wide">
+  <section class="home-hero">
+    <h1>Nothing here.</h1>
+    <p><a class="btn btn-primary" href="/">Go to Breakeven</a></p>
   </section>
 </main>
 </body>

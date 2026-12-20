@@ -4,10 +4,10 @@
 
 # Breakeven
 
-**Know the price of every call.**
+**Know the math before you play.**
 
-A free pot odds and equity calculator for Texas Hold'em that also reviews your PokerStars sessions.<br>
-Enter the pot and the bet and it tells you, instantly, whether calling pays.<br>
+Breakeven is a free casino helper. Each tool does one job:<br>
+**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions) and **[Count cards](https://breakeven.brignano.io/count/)** for blackjack (in your browser), with more on the way.<br>
 [breakeven.brignano.io](https://breakeven.brignano.io)
 
 [![Latest release](https://img.shields.io/github/v/release/brignano/breakeven?label=release)](https://github.com/brignano/breakeven/releases/latest)
@@ -96,17 +96,20 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 
 ## FAQ
 
-**Is it allowed on PokerStars?**
+**Is Pot odds allowed on PokerStars?**
 Breakeven only reads finished hands from the files PokerStars writes itself. It never reads the PokerStars window or memory, and never looks at a hand in progress. Poker sites ban software that advises you *during* a hand, and trackers built on your own hand histories are a long-accepted category. Breakeven isn't on PokerStars' list of approved tools, though, so check their current rules before keeping it open beside a real-money table. If in doubt, review after you play. [More on playing by the rules](docs/usage.md#playing-by-the-rules).
 
-**Does it send my hands anywhere?**
-No. Breakeven makes no network connections at all. Your hands stay on your computer.
+**Can I use Count cards at a casino?**
+It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.
 
-**Does it account for implied odds or reads?**
+**Does it send my hands anywhere?**
+No. The Pot odds app makes no network connections at all, and nothing you tap in Count cards leaves your device.
+
+**Does Pot odds account for implied odds or reads?**
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
 
 **Which games does it support?**
-Texas Hold'em, in cash games and tournaments. Hand history review reads PokerStars hands. Earlier releases were called Poker Helper.
+Pot odds covers Texas Hold'em, in cash games and tournaments, and its hand history review reads PokerStars hands. Count cards covers blackjack with the Hi-Lo count. Earlier releases were called Poker Helper.
 
 ## For developers
 
@@ -130,11 +133,18 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 ### Product page
 
-`site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system tokens. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch, so change both together.
+`site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch and FAQ, so change both together.
+
+- `index.html` is the home page: what Breakeven is, one card per tool, and the FAQ for every tool. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
+- `pot-odds/` is the Pot odds page (the desktop app's product page).
+- `count/` is Count cards (below).
+- Every page carries the same header (Pot odds, Count cards, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
+- `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
+- The home page and Count cards share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 
 ### Count cards page
 
-`site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and is tested with `node --test tests/hilo.test.mjs`. `count.mjs` is the page. `design/` holds `@brignano/design` files copied unchanged at the release named by `COUNT_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `templates/app-shell.css`), and CI checks them.
+`site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and is tested with `node --test tests/hilo.test.mjs`. `count.mjs` is the page.
 
 ### Docs
 

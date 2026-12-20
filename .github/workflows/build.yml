@@ -18,12 +18,12 @@ permissions:
   contents: write
 
 env:
-  # The brignano/design release assets/tokens.css is copied from. Bump it
-  # and replace the file together (README: "Design system").
+  # The brignano/design release assets/tokens.css is copied from: the desktop
+  # app's colours. Bump it and replace the file together (README: "Design system").
   DESIGN_TOKENS: v0.9.0
-  # The @brignano/design npm release site/count/design/ is copied from
-  # (tokens.css, components.css, templates/app-shell.css). Bump all three together.
-  COUNT_DESIGN: 0.18.0
+  # The @brignano/design npm release site/design/ is copied from (tokens.css,
+  # components.css, product-page.css): every web page. Bump all three together.
+  SITE_DESIGN: 0.18.0
 
 jobs:
   test:
@@ -39,24 +39,22 @@ jobs:
         run: >
           curl -fsSL "https://cdn.jsdelivr.net/gh/brignano/design@${DESIGN_TOKENS}/tokens.css"
           | diff -u - assets/tokens.css
-      - name: Product page uses the pinned design release
+      - name: Web pages use only the vendored design files in site/design/
         run: |
-          bad=$(grep -oh 'brignano/design@[^/]*' site/*.html | grep -v "^brignano/design@${DESIGN_TOKENS}$" || true)
-          test -z "$bad" || { echo "site/ pins a different design release: $bad"; exit 1; }
-      - name: No literal colours in the product page
-        run: "! grep -nEi '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/*.html site/*.css site/count/*.html site/count/*.css"
+          bad=$(grep -rn 'brignano/design@' site/ || true)
+          test -z "$bad" || { echo "site/ loads the design system from a CDN: $bad"; exit 1; }
+      - name: No literal colours in the web pages
+        run: "! grep -rnEi --include=*.html --include=*.css --exclude-dir=design '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Count cards tests
-        run: node --test tests/hilo.test.mjs
-      - name: Count cards uses the pinned design release, unchanged
+      - name: Web tests (Count cards, shared header)
+        run: node --test tests/hilo.test.mjs tests/site.test.mjs
+      - name: site/design/ is the pinned design release, unchanged
         run: |
           tmp=$(mktemp -d)
-          (cd "$tmp" && npm pack "@brignano/design@${COUNT_DESIGN}" --silent >/dev/null && tar xzf brignano-design-*.tgz)
-          diff -u "$tmp/package/tokens.css" site/count/design/tokens.css
-          diff -u "$tmp/package/components.css" site/count/design/components.css
-          diff -u "$tmp/package/templates/app-shell.css" site/count/design/app-shell.css
+          (cd "$tmp" && npm pack "@brignano/design@${SITE_DESIGN}" --silent >/dev/null && tar xzf brignano-design-*.tgz)
+          for f in tokens.css components.css product-page.css; do diff -u "$tmp/package/$f" "site/design/$f"; done
 
   build:
     needs: test
