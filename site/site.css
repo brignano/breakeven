@@ -11,7 +11,14 @@
 @font-face { font-family: 'Silkscreen'; font-style: normal; font-display: swap; font-weight: 400;
   src: url('https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/files/silkscreen-latin-400-normal.woff2') format('woff2'); }
 
+/* Same header on every page: always keep room for the scrollbar, so a short
+   page (Count cards) and a long one (Pot odds) put the header in the same
+   place on desktops that show one. */
+@media (pointer: fine) { html { scrollbar-gutter: stable; } }
 body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: var(--leading-body); margin: 0; }
+
+/* The header is always marketing tier (class="site-header tier-marketing"),
+   even on Count cards, so it is the same height and type on every page. */
 
 /* The wordmark is the logo, so it's Silkscreen on every page, whatever the tier. */
 .wordmark { font-family: 'Silkscreen', var(--mono); letter-spacing: 0.04em; font-weight: 400; }
