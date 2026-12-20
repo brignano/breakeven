@@ -21,6 +21,9 @@ env:
   # The brignano/design release assets/tokens.css is copied from. Bump it
   # and replace the file together (README: "Design system").
   DESIGN_TOKENS: v0.9.0
+  # The @brignano/design npm release site/count/design/ is copied from
+  # (tokens.css, components.css, templates/app-shell.css). Bump all three together.
+  COUNT_DESIGN: 0.18.0
 
 jobs:
   test:
@@ -41,7 +44,19 @@ jobs:
           bad=$(grep -oh 'brignano/design@[^/]*' site/*.html | grep -v "^brignano/design@${DESIGN_TOKENS}$" || true)
           test -z "$bad" || { echo "site/ pins a different design release: $bad"; exit 1; }
       - name: No literal colours in the product page
-        run: "! grep -nEi '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/*.html site/*.css"
+        run: "! grep -nEi '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/*.html site/*.css site/count/*.html site/count/*.css"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Count cards tests
+        run: node --test tests/hilo.test.mjs
+      - name: Count cards uses the pinned design release, unchanged
+        run: |
+          tmp=$(mktemp -d)
+          (cd "$tmp" && npm pack "@brignano/design@${COUNT_DESIGN}" --silent >/dev/null && tar xzf brignano-design-*.tgz)
+          diff -u "$tmp/package/tokens.css" site/count/design/tokens.css
+          diff -u "$tmp/package/components.css" site/count/design/components.css
+          diff -u "$tmp/package/templates/app-shell.css" site/count/design/app-shell.css
 
   build:
     needs: test

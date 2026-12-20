@@ -9,4 +9,4 @@ link and needs his explicit OK before the build starts.
 
 | Wireframe | Issue | Link | Status |
 |---|---|---|---|
-| [Count cards](count-cards.html) (Live count, Trainer) | #35 | [Artifact](https://claude.ai/artifact/S5BKapLD1rgDRoBVEmmCyp) | waiting for OK |
+| [Count cards](count-cards.html) (Live count, Trainer) | #35 | [Artifact](https://claude.ai/artifact/S5BKapLD1rgDRoBVEmmCyp) | approved 2026-12-20 |

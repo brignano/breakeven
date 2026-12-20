@@ -11,3 +11,4 @@ in [`decisions/`](../decisions/README.md).
 |---|---|---|---|---|
 | [README screenshots in CI](readme-screenshots-in-ci.md) | accepted | #21 | #21 | [0004](../decisions/0004-readme-screenshots-refresh-pr.md) |
 | [Product page at breakeven.brignano.io](product-page.md) | building | #24 | #24 | [0005](../decisions/0005-product-page-hosting-and-layout.md) |
+| [Web first, with a tray companion](web-first.md) | accepted | #37 | #35 | [0006](../decisions/0006-web-first-tray-companion.md) |

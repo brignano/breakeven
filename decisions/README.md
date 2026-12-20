@@ -12,3 +12,4 @@ the one it replaces. The PR that adds or supersedes an ADR updates this index.
 | [0003](0003-no-architecture-model.md) | No architecture model for a desktop app | accepted | 2026-11-03 |
 | [0004](0004-readme-screenshots-refresh-pr.md) | CI regenerates the README screenshots and opens a refresh PR | accepted | 2026-11-09 |
 | [0005](0005-product-page-hosting-and-layout.md) | The product page is static HTML on a Worker, public on its hostname only | accepted | 2026-11-09 |
+| [0006](0006-web-first-tray-companion.md) | Breakeven is web first; the desktop app becomes a tray companion | accepted | 2026-12-20 |
