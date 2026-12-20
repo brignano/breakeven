@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 - **Static and local.** Static files on the existing `breakeven` Worker, with no accounts and no backend, so it costs $0. Settings and counts stay in the browser (localStorage). Pages make no network requests with your data.
-- **App shell.** Tools live in `@brignano/design`'s app-shell template: a sidebar of tools, grouped by game, and behind the menu on a phone. Each tool gets its own path (`/count/` first).
+- **One header.** Each tool gets its own path (`/count/`, `/pot-odds/`) under one shared site-header, and the home page lists every tool. (This replaced the app-shell sidebar first planned here: ADR 0007, #39.)
 - **Tray bridge (phase 4).** The companion listens on `127.0.0.1` only, answers only `https://breakeven.brignano.io`, pairs once with a 6-digit code, and serves read-only data. Chrome and Edge ask before a public site can reach a local address (Local Network Access), so the page explains that prompt first.
 - **Folder picker before the tray.** Chrome and Edge can read a folder you pick (File System Access API). Other browsers get a one-time upload.
 

@@ -7,33 +7,6 @@ const $ = (id) => document.getElementById(id);
 const val = (name) => document.querySelector(`input[name=${name}]:checked`).value;
 const KEY = 'breakeven.count.live';
 
-// ── Tools sidebar ──────────────────────────────────────────────────────────
-const shell = document.querySelector('.app-shell');
-const nav = $('app-nav');
-const toggle = document.querySelector('.app-sidebar-toggle');
-
-function go(tool) {
-  document.querySelectorAll('[data-tool]').forEach((s) => { s.hidden = s.dataset.tool !== tool; });
-  document.querySelectorAll('.app-sidebar a').forEach((a) => {
-    if (a.dataset.go === tool) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  });
-  try { if (nav.matches(':popover-open')) nav.hidePopover(); } catch { /* no popover support */ }
-  document.querySelector('.app-main').scrollTop = 0;
-}
-document.querySelectorAll('.app-sidebar a').forEach((a) => a.addEventListener('click', (e) => {
-  e.preventDefault();
-  history.replaceState(null, '', a.dataset.go === 'pot' ? '#pot-odds' : location.pathname);
-  go(a.dataset.go);
-}));
-toggle.addEventListener('click', () => {
-  const collapse = shell.dataset.sidebar === 'expanded';
-  shell.dataset.sidebar = collapse ? 'collapsed' : 'expanded';
-  toggle.setAttribute('aria-expanded', String(!collapse));
-  toggle.setAttribute('aria-label', collapse ? 'Expand sidebar' : 'Collapse sidebar');
-});
-if (location.hash === '#pot-odds') go('pot');
-
 // ── Live count / Trainer switch ────────────────────────────────────────────
 document.querySelectorAll('input[name=view]').forEach((i) => i.addEventListener('change', () => {
   const live = val('view') === 'live';

@@ -1,4 +1,6 @@
-/* The few rules product-page.css lacks. Tokens only: no hex, rgb or hsl. */
+/* Shared by every Breakeven page: fonts, the wordmark, the footer, and the
+   home page. Layout and colour come from @brignano/design in /design/.
+   Tokens only: no hex, rgb or hsl. */
 
 @font-face { font-family: 'Geist'; font-style: normal; font-display: swap; font-weight: 100 900;
   src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.3.0/files/geist-latin-wght-normal.woff2') format('woff2'); }
@@ -9,29 +11,33 @@
 @font-face { font-family: 'Silkscreen'; font-style: normal; font-display: swap; font-weight: 400;
   src: url('https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/files/silkscreen-latin-400-normal.woff2') format('woff2'); }
 
-/* The one place Silkscreen is used. */
-.wordmark { font-family: var(--display); letter-spacing: 0.04em; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: var(--leading-body); margin: 0; }
 
-/* Hero screenshot is tall; keep it from dominating a wide screen. */
-.pp-media > picture > img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+/* The wordmark is the logo, so it's Silkscreen on every page, whatever the tier. */
+.wordmark { font-family: 'Silkscreen', var(--mono); letter-spacing: 0.04em; font-weight: 400; }
+.site-brand { color: var(--ink); text-decoration: none; }
 
-/* The FAQ and the unsigned-app help. */
+/* Footer: brand line, a row of links, the small print. */
+.site-footer .site-footer-legal { margin-top: 0; padding-top: 0; border-top: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.site-footer .footer-links { display: flex; }
+
+/* Home: what Breakeven is, then one card per tool. */
+.home { padding-block: var(--space-7) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+.home-hero { display: flex; flex-direction: column; gap: var(--space-4); max-width: 46rem; }
+.home-hero h1 { margin: 0; font-size: var(--text-4xl); line-height: 1.05; letter-spacing: -0.02em; }
+.home-hero .lede { margin: 0; font-size: var(--text-lg); color: var(--ink-soft); }
+.tools { --grid-min: 16rem; }
+.tools .card { display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
+.tools .card-title { margin: 0; font-size: var(--text-xl); }
+.tools .card-title a { color: inherit; text-decoration: none; }
+.tools .card-body { margin: 0; color: var(--ink-soft); }
+.tools .card-meta { margin: 0; }
+.tools .tool-where { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-soft); }
+.tools .card-soon { border-style: dashed; box-shadow: none; background: transparent; }
+.home-faq h2 { margin: 0 0 var(--space-4); }
 .faq { border-top: 1px solid var(--line); }
-.faq details, .faq-inline { border-bottom: 1px solid var(--line); padding: var(--space-4) 0; }
-.faq-inline { border-top: 1px solid var(--line); margin-top: var(--space-5); }
-.faq summary, .faq-inline summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--ink); }
-.faq summary:focus-visible, .faq-inline summary:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 4px; }
-.faq details p, .faq-inline p, .faq-inline ul { margin: var(--space-3) 0 0; color: var(--ink-soft); max-width: 62ch; }
-.faq-inline ul { padding-left: var(--space-5); }
-
-/* On a phone, which can't run Breakeven, the download panel leads with
-   "Send yourself the link" so the visit isn't lost (issue 34). */
-.on-phone { display: none; }
-@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; margin-bottom: var(--s5); } }
-/* The download panel: two equal buttons, stacked. */
-.pp-actions.stacked { flex-direction: column; align-items: stretch; margin: 0; }
-.pp-actions.stacked .pp-button { justify-content: center; text-align: center; }
-
-/* product-page.css styles `.pp-figure > img`; ours sit inside <picture>. */
-.pp-figure picture, .pp-figure img { display: block; width: 100%; height: auto; }
-.pp-figure img { border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+.faq details { border-bottom: 1px solid var(--line); padding: var(--space-4) 0; }
+.faq summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--ink); }
+.faq summary:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 4px; }
+.faq details p { margin: var(--space-3) 0 0; color: var(--ink-soft); max-width: 62ch; }

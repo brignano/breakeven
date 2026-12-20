@@ -1,6 +1,6 @@
 # Working on Breakeven
 
-A desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) plus a product page for it (`site/`).
+Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, the Pot odds page, and Count cards for blackjack.
 
 ## Commands
 
@@ -9,9 +9,10 @@ A desktop pot odds and equity calculator (`breakeven.py`, one file, standard lib
 
 ## Keep docs and context in sync
 
-- **README and the page say the same things.** A PR that changes a feature, the FAQ, the download names or the screenshots updates `README.md` and `site/index.html` together. The PR body lists both, or says why only one changed.
+- **README and the page say the same things.** A PR that changes a feature, the FAQ, the download names or the screenshots updates `README.md` and the site together (`site/index.html` for the pitch and FAQ, `site/pot-odds/index.html` for Pot odds). The PR body lists both, or says why only one changed.
 - **Screenshots live only in `docs/images/`.** `scripts/build-site.sh` copies them into the gitignored `_site/`. Never add a copy under `site/`.
-- **Design tokens.** `DESIGN_TOKENS` in `.github/workflows/build.yml` names the `brignano/design` release. Bumping it also means replacing `assets/tokens.css` and changing the two `<link>`s (and `404.html`) in `site/`. CI checks both. No literal colours in `site/` either.
+- **Design tokens.** `DESIGN_TOKENS` in `.github/workflows/build.yml` names the `brignano/design` release. Bumping it also means replacing `assets/tokens.css` (the desktop app's colours). The web pages use `site/design/`, pinned by `SITE_DESIGN`; bump its three files together. CI checks both. No literal colours in `site/` either.
+- **One header.** Every page has the same site-header; only `aria-current` moves (`tests/site.test.mjs`). A new tool goes in the header on every page and on the home page's tool cards.
 - Proposals and decisions: see `proposals/README.md` and `decisions/README.md`. Product page design: `proposals/product-page.md`, ADR 0005.
 
 ## Product page hosting

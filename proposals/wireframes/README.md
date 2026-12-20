@@ -10,3 +10,4 @@ link and needs his explicit OK before the build starts.
 | Wireframe | Issue | Link | Status |
 |---|---|---|---|
 | [Count cards](count-cards.html) (Live count, Trainer) | #35 | [Artifact](https://claude.ai/artifact/S5BKapLD1rgDRoBVEmmCyp) | approved 2026-12-20 |
+| Shared header and platform home (Artifact only) | #39 | [Artifact](https://claude.ai/artifact/KakZoGDPE3RYaJr9vmfHt5) | approved 2026-12-20 |
