@@ -89,6 +89,8 @@ function paintTrainer() {
   $('rc').classList.toggle('hidden-val', hide);
   $('tc').classList.toggle('hidden-val', hide);
   $('quiz').hidden = !hide;
+  // Nothing to check before the first card, or while a batch is dealing.
+  $('check').disabled = dealt === 0 || timer !== null;
   document.querySelectorAll('.mini .t').forEach((e) => { e.hidden = hide; });
 }
 
@@ -99,6 +101,10 @@ function newShoe() {
   dealt = 0;
   running = 0;
   $('deal').disabled = false;
+  guess.rc = 0;
+  guess.tc = 0;
+  $('grc').textContent = '0';
+  $('gtc').textContent = '0';
   $('trail').replaceChildren();
   $('result').replaceChildren();
   const big = $('big');
@@ -134,6 +140,8 @@ function deal() {
   const cut = shoe.length - 26;
   if (dealt >= cut) { $('big').textContent = 'End of the shoe. Press New shoe.'; return; }
   $('deal').disabled = true;
+  $('check').disabled = true;
+  timer = -1; // dealing; a real timeout id replaces it after the first card
   const step = () => {
     if (n-- <= 0 || dealt >= cut) { timer = null; $('deal').disabled = false; paintTrainer(); return; }
     const card = shoe[dealt++];
