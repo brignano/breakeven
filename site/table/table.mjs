@@ -1,7 +1,8 @@
 // The daily table page. Everything runs on this device. The only thing
-// sent is one daily_table_done event (visits.js), with no moves or score. Rules, odds and the shoe are in blackjack.mjs.
+// sent is one daily_table_done event (visits.js), with no moves or score.
+// Rules, odds and the shoe are in blackjack.mjs.
 import * as bj from './blackjack.mjs';
-import { cardName, handName, why } from './coach.mjs';
+import { cardName, explain, handName, phrase, rule } from './coach.mjs';
 import { back, keyOf, noon, record, stats, streak } from './days.mjs';
 import { signed, decksLeft } from '../count/hilo.mjs';
 
@@ -17,6 +18,7 @@ const NAME = { h: 'hit', s: 'stand', d: 'double', p: 'split' };
 // saved log would play out: an unfinished table then starts again.
 const KEY = 'breakeven.table', RULES = 1;
 let mem = { days: {} }, log = [];
+let read = null; // the wrong move whose explanation has been read; the hand waits until it has
 // Read again before every use: another tab may have finished a day since.
 const load = () => { try { const m = JSON.parse(localStorage.getItem(KEY)); if (m?.days) mem = m; } catch { /* blocked: play without it */ } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* fine */ } };
@@ -26,6 +28,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } cat
 let day = noon(new Date());
 const rolled = () => keyOf(new Date()) !== keyOf(day);
 
+let quiz = false; // asked for the count twice a day, if you want to be
 let held = ''; // the button that had focus before a redraw
 let mode = 'daily', t, g, said = 0, busy = false, timers = [];
 const cards = new Map(); // card id -> element, so cards move instead of redrawing
@@ -33,15 +36,17 @@ const cards = new Map(); // card id -> element, so cards move instead of redrawi
 function open() {
   timers.forEach(clearTimeout); timers = []; busy = false; said = 0;
   $('dealer').replaceChildren(); $('me').replaceChildren(); cards.clear();
-  day = noon(new Date()); log = []; load();
+  day = noon(new Date()); log = []; read = null; load();
   const key = keyOf(day);
   if (mode === 'daily') {
     const shoe = bj.daily(key);
-    t = bj.table('daily', () => shoe);
     for (const k in mem.days) if (k !== key) delete mem.days[k].log; // only today needs its moves
     const saved = mem.days[key];
     if (saved && saved.rules !== RULES && !saved.done) delete mem.days[key];
     log = [...(mem.days[key]?.log || [])];
+    // A table under way keeps the choice it was dealt with. The first tables always had the count quiz.
+    if (mem.days[key]?.log) quiz = mem.days[key].quiz ?? true; else quiz = !!mem.quiz;
+    t = bj.table('daily', () => shoe, quiz);
     for (const m of log) t.play(m);
   } else {
     const r = Math.random() * 1e9 | 0;
@@ -56,9 +61,9 @@ function move(m) {
   if (!t.play(m)) return;
   if (mode === 'daily') {
     log.push(m); load();
-    const entry = { rules: RULES, log };
+    const entry = { rules: RULES, quiz, log };
     if (g.phase === 'done') {
-      entry.done = { right: g.right, calls: g.calls, counts: g.counts.filter((c) => c.ok).length };
+      entry.done = { right: g.right, calls: g.calls, ...(quiz && { counts: g.counts.filter((c) => c.ok).length }) };
       window.gtag?.('event', 'daily_table_done');
     }
     mem.days = record(mem.days, keyOf(day), entry);
@@ -97,7 +102,7 @@ function paint(anim, was) {
   let wait = 0;
   for (const [k, e] of cards) if (!k.startsWith(`${handId}:`) || !showTable) {
     cards.delete(k);
-    if (anim) {
+    if (anim && g.phase !== 'done') {
       const a = e.getBoundingClientRect(), b = $('pile').parentNode.getBoundingClientRect(), ghost = e.cloneNode(true);
       ghost.style.cssText = `position:fixed;margin:0;z-index:5;left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;--cw:${a.width}px`;
       document.body.append(ghost);
@@ -170,6 +175,7 @@ function words(ready) {
   $('play').dataset.phase = p;
   $('sub').textContent = daily ? day.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : 'Random hands';
   $('table').hidden = done; $('result').hidden = !done;
+  $('quizbar').hidden = !daily || p !== 'intro'; $('quiz').checked = quiz;
   $('track').hidden = !daily; $('countbar').hidden = daily;
 
   // Table labels wait until the cards have landed.
@@ -195,27 +201,45 @@ function words(ready) {
       const r = g.results[i], shut = r && (i < g.results.length - 1 || ready || p !== 'over'), ok = shut && r.calls.every((c) => c.ok);
       const now = !shut && i === g.i && (p === 'play' || p === 'over');
       html += `<li class="${shut ? (ok ? 'ok' : 'miss') : now ? 'now' : ''}" >${vh(`Hand ${i + 1}${shut ? (ok ? ', played right' : ', had a slip') : now ? ', playing' : ''}`)}${shut ? ico(ok ? 'yes' : 'no') : `<span aria-hidden="true">${i + 1}</span>`}</li>`;
-      if (i % 4 === 3) { const c = g.counts[i >> 2], n = p === 'count' && g.counts.length === i >> 2; html += `<li class="ct ${c ? (c.ok ? 'ok' : 'miss') : n ? 'now' : ''}" >${c ? vh(`Count check, ${c.ok ? 'right' : 'missed'}`) + ico(c.ok ? 'yes' : 'no') : 'Count'}</li>`; }
+      if (quiz && i % 4 === 3) { const c = g.counts[i >> 2], n = p === 'count' && g.counts.length === i >> 2; html += `<li class="ct ${c ? (c.ok ? 'ok' : 'miss') : n ? 'now' : ''}" >${c ? vh(`Count check, ${c.ok ? 'right' : 'missed'}`) + ico(c.ok ? 'yes' : 'no') : 'Count'}</li>`; }
     }
     $('track').innerHTML = html;
   } else {
     const show = $('showcount').checked;
     $('tally').innerHTML = show ? `Running count <span class="num">${ready ? signed(g.running) : '…'}</span>` : g.calls ? `<span class="num">${g.right} of ${g.calls}</span> right calls` : 'Hi-Lo count is hidden';
   }
-  coach(ready); buttons(ready);
+  coach(ready); buttons(ready); follow(ready);
   if (done) result();
 }
 
 const money = (c) => `$${(c * 10).toFixed(2)}`;
-const did = (c) => (c.did === 'h' ? 'hitting' : c.did === 's' ? 'standing' : c.did === 'd' ? 'doubling' : 'splitting');
+
+// "Soft" is the word beginners trip over, so say what it means each time.
+const softNote = (c) => { const [n] = bj.total(c); return `, which counts as ${n - 10} or ${n}`; };
+const paused = () => { const c = g.hand?.calls.at(-1); return g.phase === 'play' && !!c && !c.ok && c !== read; };
+
+// A long explanation can push its button off a small screen. Bring the button up,
+// but never the start of the explanation out of view, and go back to where you were for the next cards.
+let from = null;
+function follow(ready) {
+  const h = g.hand, c = h?.calls.at(-1), behavior = still.matches ? 'auto' : 'smooth';
+  if (ready && c && !c.ok && (paused() || g.phase === 'over')) {
+    const top = $('coach').getBoundingClientRect().top - document.querySelector('.site-header').offsetHeight - 8, by = Math.min($('acts').getBoundingClientRect().bottom + 12 - innerHeight, top);
+    if (by > 0) { from ??= scrollY; scrollBy({ top: by, behavior }); }
+  } else if (from !== null) { scrollTo({ top: from, behavior }); from = null; }
+}
 
 function coach(ready) {
   const h = g.hand, p = g.phase, el = $('coach');
   let html = '';
   const last = h?.calls.at(-1);
-  const verdict = last && `<h2 class="${last.ok ? 'ok' : 'miss'}">${ico(last.ok ? 'yes' : 'no')}${last.ok ? `Right, ${NAME[last.did]} ${handName(last.cards)}` : `Better to ${NAME[last.best]} ${handName(last.cards)}`}</h2><p>${why(last)}${last.ok ? '' : ` ${did(last)[0].toUpperCase() + did(last).slice(1)} gives up about <span class="num">${money(last.cost)}</span> on a $10 bet.`}</p>${ready && p === 'play' ? vh(`You now have ${handName(h.hands[h.active].cards)}.`) : ''}${ready && p === 'over' ? vh(`Dealer has ${bj.total(h.dealer)[0]}. ${h.hands.map((x) => OUT[x.out]).join('. ')}.`) : ''}`;
-  if (p === 'intro') html = mode === 'daily' ? '<h2>8 hands, about 3 minutes</h2><p>Everyone starts with the same cards today. You\'re scored on your moves, not your luck. Keep the count too: you\'ll be asked twice.</p>' + (stats(mem.days).days ? `<p>${since()}</p>` : '') : '<h2>Play as long as you like</h2><p>You\'ll hear after every move if it was the right one. Nothing here changes your daily score.</p>';
-  else if (p === 'play') html = verdict || (ready ? `<h2>Your move</h2><p>You have ${handName(h.hands[0].cards)}. The dealer shows ${cardName(h.dealer[0][0])}.</p>` : '');
+  const wrong = last && !last.ok, x = last && explain(last), cap = (w) => w[0].toUpperCase() + w.slice(1);
+  const verdict = last && `<h2 class="${last.ok ? 'ok' : 'miss'}">${ico(last.ok ? 'yes' : 'no')}${last.ok ? `Right, ${phrase(last.did, last.cards)}` : `Better to ${phrase(last.best, last.cards)}`}</h2>`
+    + (wrong ? `<p>${x.trouble}${x.bars ? '' : ` It costs about ${money(last.cost)} on average on a $10 bet.`}</p><p>${x.why}</p>${x.bars ? `<dl class="bars">${x.bars.map((b) => `<div><dt>${cap(NAME[b.move])}</dt><dd><i style="width:${b.n}%"></i><span>${b.verb} about <span class="num">${b.n}</span> in 100</span></dd></div>`).join('')}</dl>` : ''}
+      <p class="rule-of"><strong>Remember:</strong> ${x.rule}</p>` : `<p>${x.why}</p>`)
+    + (ready && p === 'play' ? vh(`You now have ${handName(h.hands[h.active].cards)}.`) : '') + (ready && p === 'over' ? vh(`Dealer has ${bj.total(h.dealer)[0]}. ${h.hands.map((y) => OUT[y.out]).join('. ')}.`) : '');
+  if (p === 'intro') html = mode === 'daily' ? '<h2>8 hands, about 3 minutes</h2><p>Everyone starts with the same cards today. You\'re scored on your moves, not your luck. Get one wrong and you\'ll find out why.</p>' + (stats(mem.days).days ? `<p>${since()}</p>` : '') : '<h2>Play as long as you like</h2><p>You\'ll hear after every move if it was the right one. Nothing here changes your daily score.</p>';
+  else if (p === 'play') html = (last && (last !== read || last.ok) && verdict) || (ready ? `<h2>Your move</h2><p>You have ${handName(h.hands[h.active].cards)}${bj.total(h.hands[h.active].cards)[1] ? softNote(h.hands[h.active].cards) : ''}. The dealer shows ${cardName(h.dealer[0][0])}.</p>` : '');
   else if (p === 'over') html = verdict || (ready ? `<h2>${OUT[h.hands[0].out]}</h2><p>Nothing to decide that time.</p>` : '');
   else if (p === 'count') html = `<h2>What's the running count?</h2><p>Every card since the start of the shoe. 2 to 6 is +1, 7 to 9 is 0, 10 to ace is −1.</p>`;
   else if (p === 'counted') { const c = g.counts.at(-1); html = `<h2 class="${c.ok ? 'ok' : 'miss'}">${ico(c.ok ? 'yes' : 'no')}${c.ok ? `Right, it's ${signed(c.was)}` : `It's ${signed(c.was)}`}</h2><p>${c.said === null ? 'Skipped.' : c.ok ? '' : `You said ${signed(c.said)}.`} ${g.i + 1 < bj.DAILY_HANDS ? `Carry on from ${signed(c.was)}.` : 'That\'s the whole table.'}</p>`; }
@@ -228,8 +252,9 @@ function buttons(ready) {
   const p = g.phase, ms = t.moves(), el = $('acts');
   let html = '';
   if (p === 'intro') html = btn('n', mode === 'daily' ? 'Deal me in' : 'Deal', 'btn-primary wide');
+  else if (ready && paused()) html = btn('ok', 'Got it', 'btn-primary wide');
   else if (p === 'play' || (p === 'over' && !ready)) html = [['h', 'Hit'], ['s', 'Stand'], ['d', 'Double'], ['p', 'Split']].map(([m, l]) => btn(m, l, 'btn-secondary', !ready || !ms.includes(m), m.toUpperCase())).join('');
-  else if (p === 'over') html = btn('n', mode === 'daily' && (g.i + 1) % 4 === 0 ? 'Check my count' : 'Next hand', 'btn-primary wide');
+  else if (p === 'over') html = btn('n', mode === 'free' || g.i + 1 < bj.DAILY_HANDS || quiz ? (mode === 'daily' && quiz && (g.i + 1) % 4 === 0 ? 'Check my count' : 'Next hand') : 'See how you did', 'btn-primary wide');
   else if (p === 'count') html = `<div class="stepper">${btn('-', '−', 'btn-secondary')}<output id="said">${signed(said)}</output>${btn('+', '+', 'btn-secondary')}</div>${btn('cx', 'Skip', 'btn-ghost half')}${btn('c', 'Check', 'btn-primary half')}`;
   else if (p === 'counted') html = btn('n', g.i + 1 < bj.DAILY_HANDS ? 'Next hand' : 'See how you did', 'btn-primary wide');
   else html = btn('copy', 'Copy result', 'btn-secondary half') + (rolled() ? btn('today', "Play today's table", 'btn-primary half') : btn('free', 'Keep practicing', 'btn-primary half'));
@@ -247,6 +272,7 @@ function press(m) {
   if (m === '+' || m === '-') { said += m === '+' ? 1 : -1; $('said').textContent = signed(said); return; }
   if (m === 'copy') return copy();
   if (m === 'today') return open();
+  if (m === 'ok') { read = g.hand.calls.at(-1); return words(true); }
   if (m === 'free') { mode = 'free'; document.querySelector('[name=mode][value=free]').checked = true; return open(); }
   if (g.phase === 'intro' && mode === 'daily' && rolled()) open(); // sat on the start screen past midnight
   move(m === 'c' ? `c${said}` : m);
@@ -259,29 +285,30 @@ function result() {
   const week = [6, 5, 4, 3, 2, 1, 0].map((b) => { const d = back(day, b), r = mem.days[keyOf(d)]?.done; return `<span>${b || rolled() ? d.toLocaleDateString('en-US', { weekday: 'short' }) : 'Today'}<i class="${r ? 'ok' : ''}">${vh(r ? `${r.right} of ${r.calls} right` : 'Not played')}${r ? ico('yes') : ''}</i></span>`; }).join('');
   const m = Math.ceil((new Date(new Date().setHours(24, 0, 0, 0)) - Date.now()) / 6e4);
   const luck = net > 0 ? `The cards were kind: you'd be up $${net * 10} at $10 a hand.` : net < 0 ? `The cards left you down $${-net * 10} at $10 a hand. That part is luck.` : 'You broke even on the cards.';
-  $('result').innerHTML = `<div class="score"><div><strong>${g.right}<small> of ${g.calls}</small></strong><span>right moves</span></div><div><strong>${right}<small> of 2</small></strong><span>counts</span></div></div>
+  $('result').innerHTML = `<div class="score"><div><strong>${g.right}<small> of ${g.calls}</small></strong><span>right moves</span></div>${quiz ? `<div><strong>${right}<small> of 2</small></strong><span>counts</span></div>` : ''}</div>
     <p>${slips.length ? '' : 'You played every hand the right way. '}${luck}</p>
-    ${slips.length ? `<div><h2>${slips.length === 1 ? 'One to remember' : 'Worth remembering'}</h2><ul class="slips">${slips.sort((a, b) => b.cost - a.cost).slice(0, 4).map((c) => { const s = handName(c.cards); return `<li><strong>${NAME[c.best][0].toUpperCase() + NAME[c.best].slice(1)} ${s} against ${cardName(c.up)}</strong><span class="num">${money(c.cost)}</span><span>Hand ${c.i + 1}. ${did(c)[0].toUpperCase() + did(c).slice(1)} cost you.</span></li>`; }).join('')}</ul>${slips.length > 1 ? `<p class="sum-up">All ${slips.length} slips give up about <span class="num">${money(cost)}</span> on $10 bets.</p>` : ''}</div>` : ''}
+    ${slips.length ? `<div><h2>${slips.length === 1 ? 'One to remember' : 'Worth remembering'}</h2><ul class="slips">${slips.sort((a, b) => b.cost - a.cost).slice(0, 4).map((c) => { const s = phrase(c.best, c.cards); return `<li><strong>${s[0].toUpperCase() + s.slice(1)} against ${cardName(c.up)}</strong><span class="num" title="Average cost on a $10 bet">${money(c.cost)}</span><span>${rule(c).text}</span></li>`; }).join('')}</ul>${slips.length > 1 ? `<p class="sum-up">Together those ${slips.length} mistakes cost about <span class="num">${money(cost)}</span> on average, betting $10 a hand.</p>` : ''}</div>` : ''}
     <div><h2>${n > 1 ? `${n} days in a row` : 'Day one of your streak'}</h2><div class="week">${week}</div>
       <dl class="totals"><div><dt>best streak</dt><dd>${all.best}</dd></div><div><dt>days played</dt><dd>${all.days}</dd></div><div><dt>right overall</dt><dd>${all.pct}%</dd></div></dl></div>
     <p class="back">${rolled() ? 'A new table is ready.' : `Next table in <span class="num">${m >= 60 ? `${Math.floor(m / 60)}h ` : ''}${m % 60}m</span>`}</p>`;
 }
 function copy() {
-  const row = (a) => g.results.slice(a, a + 4).map((r) => (r.calls.every((c) => c.ok) ? '🟩' : '🟨')).join('') + (g.counts[a / 4].ok ? ' ✅' : ' ▫️');
-  const text = `Breakeven table, ${day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}\n${row(0)}\n${row(4)}\n${g.right} of ${g.calls} right moves, count ${g.counts.filter((c) => c.ok).length} of 2\nhttps://breakeven.brignano.io/table/`;
+  const row = (a) => g.results.slice(a, a + 4).map((r) => (r.calls.every((c) => c.ok) ? '🟩' : '🟨')).join('') + (quiz ? (g.counts[a / 4].ok ? ' ✅' : ' ▫️') : '');
+  const text = `Breakeven table, ${day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}\n${row(0)}\n${row(4)}\n${g.right} of ${g.calls} right moves${quiz ? `, count ${g.counts.filter((c) => c.ok).length} of 2` : ''}\nhttps://breakeven.brignano.io/table/`;
   const b = document.querySelector('[data-m=copy]'), say = (s) => { b.textContent = s; setTimeout(() => { if (b.isConnected) b.textContent = 'Copy result'; }, 1800); };
   (navigator.clipboard?.writeText(text) || Promise.reject()).then(() => say('Copied'), () => say("Couldn't copy"));
 }
 
 $('acts').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (b) press(b.dataset.m); });
 document.querySelectorAll('[name=mode]').forEach((i) => i.addEventListener('change', () => { mode = i.value; open(); }));
+$('quiz').addEventListener('change', (e) => { load(); mem.quiz = quiz = e.target.checked; save(); open(); });
 $('showcount').addEventListener('change', () => words(!busy));
 // Left open overnight: bring up the new day's table, unless you're mid-hand.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && mode === 'daily' && rolled() && ['intro', 'done'].includes(g.phase)) open(); });
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.target.closest('input,[popover]')) return;
   const k = e.key.toLowerCase();
-  if (g.phase === 'play' && 'hsdp'.includes(k) && k.length === 1) { e.preventDefault(); if (t.moves().includes(k)) press(k); }
+  if (g.phase === 'play' && !paused() && 'hsdp'.includes(k) && k.length === 1) { e.preventDefault(); if (t.moves().includes(k)) press(k); }
   else if (k === 'enter' && !e.target.closest('button,a,summary')) $('acts').querySelector('.btn-primary')?.click();
 });
 open();

@@ -1,4 +1,4 @@
-// Tests for site/table/blackjack.mjs. Run: node --test tests/
+// Tests for site/table/blackjack.mjs. Run: node --test tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CLOSE, DAILY_HANDS, daily, odds, shuffled, table, total } from '../site/table/blackjack.mjs';
@@ -98,4 +98,11 @@ test('practice goes on past one shoe and restarts the count', () => {
   t.play('n');
   while (t.g.shoeNo === 0) t.play(t.moves().length ? 's' : 'n');
   assert.ok(t.g.seen <= 4);
+});
+
+test('without the count quiz a day is eight hands and nothing else', () => {
+  const shoe = daily('2027-6-1'), t = table('daily', () => shoe, false);
+  t.play('n');
+  while (t.g.phase !== 'done') { assert.ok(!t.g.phase.startsWith('count')); t.play(t.moves().length ? 's' : 'n'); }
+  assert.deepEqual([t.g.results.length, t.g.counts.length], [DAILY_HANDS, 0]);
 });

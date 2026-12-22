@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daily table: a new blackjack challenge every day · Breakeven</title>
-<meta name="description" content="Eight blackjack hands a day, the same for everyone. Find out if every move was right, keep the count, and build a streak. Free, with no betting.">
+<meta name="description" content="Eight blackjack hands a day, the same for everyone. Find out if every move was right and why, and build a streak. Free, with no betting.">
 <link rel="canonical" href="https://breakeven.brignano.io/table/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breakeven">
 <meta property="og:title" content="Play today's blackjack table">
-<meta property="og:description" content="Eight hands a day, the same for everyone. See if every move was right, keep the count, and compare with a friend.">
+<meta property="og:description" content="Eight hands a day, the same for everyone. See if every move was right, find out why, and compare with a friend.">
 <meta property="og:url" content="https://breakeven.brignano.io/table/">
 <meta property="og:image" content="https://breakeven.brignano.io/images/social-preview-home.png">
 <meta property="og:image:width" content="1200">
@@ -70,6 +70,8 @@
     <label class="cnt"><span>Show the count</span><input class="switch" type="checkbox" role="switch" id="showcount"></label>
   </div>
 
+  <div class="countbar" id="quizbar"><label><input class="switch" type="checkbox" role="switch" id="quiz"><span>Quiz me on the card count too</span></label></div>
+
   <section class="rail" id="table" aria-label="Blackjack table">
     <div class="felt">
       <svg class="print" overflow="visible" viewBox="0 0 400 130" aria-hidden="true"><path id="arc" d="M30 22Q200 92 370 22" fill="none"/><path d="M22 40Q200 116 378 40M32 -2Q200 64 368 -2" class="lines"/><text class="big"><textPath href="#arc" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text><text x="200" y="108" text-anchor="middle" class="small">Dealer stands on all 17s</text></svg>
@@ -88,15 +90,28 @@
   <div class="coach" id="coach" aria-live="polite"></div>
   <div class="acts" id="acts"></div>
   <noscript><p class="msg msg-attention">The table needs JavaScript to deal the cards.</p></noscript>
-  <details class="disclosure how"><summary>How the table works</summary>
+  <div class="how">
+  <details class="disclosure"><summary>New to blackjack?</summary>
+    <dl class="terms">
+      <div><dt>The goal</dt><dd>Beat the dealer by getting closer to 21 without going over. Going over is a bust, and you lose right away.</dd></div>
+      <div><dt>Card values</dt><dd>Jacks, queens and kings are 10. An ace is 1 or 11, whichever helps you.</dd></div>
+      <div><dt>Soft hand</dt><dd>A hand with an ace counting as 11. If the next card would take you over 21, the ace drops to 1.</dd></div>
+      <div><dt>Hit, stand</dt><dd>Hit takes another card. Stand keeps what you have and lets the dealer play.</dd></div>
+      <div><dt>Double</dt><dd>Twice the bet for exactly one more card.</dd></div>
+      <div><dt>Split</dt><dd>Turn a pair into two hands, each with its own bet.</dd></div>
+      <div><dt>The dealer</dt><dd>Has no choices. The dealer draws until reaching 17 or more, then stops. That's why the card you can see matters so much.</dd></div>
+    </dl>
+  </details>
+  <details class="disclosure"><summary>How the table works</summary>
     <ul>
       <li>Six decks. The dealer stands on all 17s and checks for blackjack first. You can double any two cards, and split once. Split aces get one card each.</li>
       <li>The date picks the shoe, so everyone starts each hand with the same cards. Shoes are chosen so that most hands make you think.</li>
       <li>A move is right when it has the best odds for your cards and the dealer's card, which is known as basic strategy. If two moves are within a penny per dollar, both are right.</li>
-      <li>The count is Hi-Lo. New to it? <a href="/count/">Learn it on Count cards</a>.</li>
+      <li>Card counting is optional. The count is Hi-Lo. <a href="/count/">Learn it on Count cards</a>.</li>
       <li>There's no betting. Dollar amounts only show how much a move matters. Your streak and scores stay in this browser.</li>
     </ul>
   </details>
+  </div>
  </div>
 </main>
 <footer class="site-footer">

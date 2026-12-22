@@ -1,4 +1,4 @@
-// Tests for site/count/hilo.mjs. Run: node --test tests/
+// Tests for site/count/hilo.mjs. Run: node --test tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tag, decksLeft, trueCount, signed, buildShoe, RANKS } from '../site/count/hilo.mjs';

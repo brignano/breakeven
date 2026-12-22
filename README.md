@@ -98,8 +98,8 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 
 [breakeven.brignano.io/table](https://breakeven.brignano.io/table/) deals eight blackjack hands a day, and everyone starts with the same cards. It runs in your browser.
 
-- **Every move is graded.** After each one you see if it was right, why, and roughly what a mistake costs on a $10 bet. You're scored on your moves, not on luck.
-- **Two count checks.** Keep the Hi-Lo count as you play, and it asks you after hands 4 and 8.
+- **It explains your mistakes.** After a wrong move the hand waits while you read what was wrong with it, why the other move is better, how often each one wins, and one rule to remember. It's written for someone still learning. You're scored on your moves, not on luck.
+- **Card counting is optional.** Turn on the quiz and it asks for the Hi-Lo count after hands 4 and 8.
 - **A reason to come back.** Your streak, best streak and accuracy are kept in your browser, and you can copy your result to send to a friend.
 - **Practice** deals as many random hands as you like, with the count shown or hidden.
 
@@ -164,7 +164,7 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 ### Daily table page
 
-`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/`. `coach.mjs` explains each move, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
+`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/*.test.mjs`. `coach.mjs` explains each move, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
 
 ### Docs
 
