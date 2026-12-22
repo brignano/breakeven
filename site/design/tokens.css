@@ -293,20 +293,28 @@
   --mark: light-dark(#b4741f, #e0a44f);
   --mark-ink: light-dark(#8a5714, #e0a44f); /* when the mark carries a label, 6.08:1 / 8.17:1 */
 
-  /* ── Product marks — one per product page ─────────────────────────────
+  /* ── Product marks — one per project ─────────────────────────────
      Each product's marketing page picks one, so Driftwood, Guidebook and
      Sites don't read as the same page with the words swapped (ADR-0011).
      Same contract as --mark: it inks the product's graphics (its glyph,
      the hero rule, the proof's stage, step numerals), never a link, text
      or state. On a product page only, it may also fill the primary button
      and wash the ground, through the -fill and -surface steps below
-     (ADR-0017). Hues sit away from cobalt (act), forest
-     (success), amber (attention) and rust (danger). All ≥ 3:1 on --bg and
+     (ADR-0017). Teal, violet and magenta sit away from every state
+     hue. Blue, green and brick sit nearer cobalt, forest and rust, so a
+     state beside them always carries its word and never uses the mark
+     (ADR-0027). Slate is the neutral one. All ≥ 3:1 on --bg and
      --card in both themes. product-page.css maps one onto --pp-mark via
      data-mark on .pp. */
   --mark-teal: light-dark(#0e7c86, #4cc0cb);
   --mark-violet: light-dark(#7148c9, #a990f2);
   --mark-magenta: light-dark(#b1366f, #ea7fb0);
+  --mark-blue: light-dark(#2677b2, #72b8f2);
+  --mark-green: light-dark(#2f8147, #7cc58c);
+  --mark-brick: light-dark(#b05139, #ee9781);
+  --mark-plum: light-dark(#945798, #d599d8);
+  --mark-olive: light-dark(#6f771f, #afb965);
+  --mark-slate: light-dark(#717178, #b0b0b9);
 
   /* ── A mark as a fill and a ground — product pages only (ADR-0017) ────
      On a product's marketing page, and nowhere else, the mark may fill the
@@ -328,6 +336,12 @@
        teal                  4.95 / 4.56   6.70 / 5.60   8.31 / 6.90
        violet                6.05 / 4.57   8.23 / 5.68   10.24 / 6.94
        magenta               5.79 / 4.57   7.83 / 5.61   9.71 / 6.91
+       blue                  4.81 / 4.61   6.61 / 5.79   8.26 / 7.33
+       green                 4.83 / 4.56   6.62 / 5.72   8.20 / 7.23
+       brick                 5.14 / 4.59   7.13 / 5.77   8.80 / 7.33
+       plum                  5.15 / 4.58   7.13 / 5.78   8.83 / 7.34
+       olive                 4.84 / 4.59   6.68 / 5.77   8.25 / 7.31
+       slate                 4.84 / 4.57   6.73 / 5.78   8.25 / 7.27
 
      Use the unprefixed four: `data-mark` points them at a product's, as it
      does --mark-current. With no attribute they are the family amber. */
@@ -347,6 +361,30 @@
   --mark-magenta-fill-hover: light-dark(#991d5b, #b23977);
   --mark-magenta-fill-pressed: light-dark(#88024d, #a1296a);
   --mark-magenta-surface: light-dark(#ffe3ec, #27141c);
+  --mark-blue-fill: light-dark(#2677b2, #2a7ab6);
+  --mark-blue-fill-hover: light-dark(#00619a, #136aa4);
+  --mark-blue-fill-pressed: light-dark(#025284, #005a90);
+  --mark-blue-surface: light-dark(#deefff, #0d1b26);
+  --mark-green-fill: light-dark(#2f8147, #34854b);
+  --mark-green-fill-hover: light-dark(#116b32, #20753c);
+  --mark-green-fill-pressed: light-dark(#005c27, #04652c);
+  --mark-green-surface: light-dark(#dff3e2, #0f1d12);
+  --mark-brick-fill: light-dark(#b05139, #b95942);
+  --mark-brick-fill-hover: light-dark(#973a24, #a74932);
+  --mark-brick-fill-pressed: light-dark(#872b14, #953821);
+  --mark-brick-surface: light-dark(#ffe7e0, #261410);
+  --mark-plum-fill: light-dark(#945798, #9d5fa1);
+  --mark-plum-fill-hover: light-dark(#7d4181, #8c4f90);
+  --mark-plum-fill-pressed: light-dark(#6e3372, #7b3f7f);
+  --mark-plum-surface: light-dark(#f8e6f8, #211521);
+  --mark-olive-fill: light-dark(#6f771f, #727b24);
+  --mark-olive-fill-hover: light-dark(#5a6102, #636b0b);
+  --mark-olive-fill-pressed: light-dark(#4c5300, #545b00);
+  --mark-olive-surface: light-dark(#ecf0d9, #191b0a);
+  --mark-slate-fill: light-dark(#717178, #75757d);
+  --mark-slate-fill-hover: light-dark(#5b5b63, #65656d);
+  --mark-slate-fill-pressed: light-dark(#4e4e55, #56565e);
+  --mark-slate-surface: light-dark(#ececef, #19191c);
   --on-mark: light-dark(#ffffff, #ffffff);
 
   /* The mark in force here (ADR-0014): the family amber until `data-mark`
@@ -413,11 +451,59 @@
   --mark-surface: var(--mark-magenta-surface);
 }
 
+[data-mark='blue'] {
+  --mark-current: var(--mark-blue);
+  --mark-fill: var(--mark-blue-fill);
+  --mark-fill-hover: var(--mark-blue-fill-hover);
+  --mark-fill-pressed: var(--mark-blue-fill-pressed);
+  --mark-surface: var(--mark-blue-surface);
+}
+
+[data-mark='green'] {
+  --mark-current: var(--mark-green);
+  --mark-fill: var(--mark-green-fill);
+  --mark-fill-hover: var(--mark-green-fill-hover);
+  --mark-fill-pressed: var(--mark-green-fill-pressed);
+  --mark-surface: var(--mark-green-surface);
+}
+
+[data-mark='brick'] {
+  --mark-current: var(--mark-brick);
+  --mark-fill: var(--mark-brick-fill);
+  --mark-fill-hover: var(--mark-brick-fill-hover);
+  --mark-fill-pressed: var(--mark-brick-fill-pressed);
+  --mark-surface: var(--mark-brick-surface);
+}
+
+[data-mark='plum'] {
+  --mark-current: var(--mark-plum);
+  --mark-fill: var(--mark-plum-fill);
+  --mark-fill-hover: var(--mark-plum-fill-hover);
+  --mark-fill-pressed: var(--mark-plum-fill-pressed);
+  --mark-surface: var(--mark-plum-surface);
+}
+
+[data-mark='olive'] {
+  --mark-current: var(--mark-olive);
+  --mark-fill: var(--mark-olive-fill);
+  --mark-fill-hover: var(--mark-olive-fill-hover);
+  --mark-fill-pressed: var(--mark-olive-fill-pressed);
+  --mark-surface: var(--mark-olive-surface);
+}
+
+[data-mark='slate'] {
+  --mark-current: var(--mark-slate);
+  --mark-fill: var(--mark-slate-fill);
+  --mark-fill-hover: var(--mark-slate-fill-hover);
+  --mark-fill-pressed: var(--mark-slate-fill-pressed);
+  --mark-surface: var(--mark-slate-surface);
+}
+
 :root {
   /* ── Type ─────────────────────────────────────────────────────────────
        --sans     Geist — body and headings, both tiers
        --mono     IBM Plex Mono — data that must read precise
-       --display  Silkscreen — MARKETING TIER ONLY (monogram, hero eyebrows)
+       --display  Geist, the heavy display treatment — both tiers (ADR-0014)
 
      NOTE: Geist is not yet installed in `life` — only brignano.io
      self-hosts it. Until added, the stack falls through to Inter and that
@@ -508,7 +594,6 @@
    face and opens the type scale. COLOUR IS IDENTICAL ACROSS TIERS — that
    is the point of this file. Tool tier is the default. */
 .tier-marketing {
-  --display: 'Silkscreen', var(--mono);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
@@ -568,6 +653,16 @@
     0 10px 28px light-dark(transparent, rgba(0, 0, 0, 0.65));
   --scrim: light-dark(rgba(17, 17, 17, 0.55), rgba(0, 0, 0, 0.68));
   --shadow: var(--shadow-1); /* legacy alias */
+
+  /* ── Icon stroke (ADR-0025) ───────────────────────────────────────────
+     One rule per kit, carried by three tokens so one icon file serves every
+     kit: --icon-stroke (width), --icon-cap, --icon-join. Defaults are today's
+     Lucide look (2, round, round); Split is 1.5 square/miter, Ledger 1.5
+     butt/miter, Larch 1.75 round. `[data-kit] svg` applies them to inline icons;
+     the files in icons/ read them with a fallback, so an <img> still draws. */
+  --icon-stroke: 2;
+  --icon-cap: round;
+  --icon-join: round;
 }
 
 :root {

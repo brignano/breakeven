@@ -57,7 +57,7 @@
       <figure class="pp-media">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="/images/calculator-dark.png">
-          <img src="/images/calculator-light.png" width="1456" height="1670" fetchpriority="high" alt="Breakeven with A♥K♥ on a Q♥7♥2♣ flop, facing 20 into 60: a green CALL verdict at 74% equity against 25% needed, with the 15 outs highlighted green in the deck">
+          <img src="/images/calculator-light.png" width="1456" height="1670" data-zoom-title="The calculator" fetchpriority="high" alt="Breakeven with A♥K♥ on a Q♥7♥2♣ flop, facing 20 into 60: a green CALL verdict at 74% equity against 25% needed, with the 15 outs highlighted green in the deck">
         </picture>
       </figure>
       <div class="pp-hero-body">
@@ -93,14 +93,14 @@
           <figure class="pp-figure">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="/images/review-spots-dark.png">
-              <img src="/images/review-spots-light.png" width="1800" height="1000" loading="lazy" alt="The Your spots tab: one row per spot facing a bet, with the street, cards, call and pot, the equity needed, your equity, what you did, and a price check such as call paid, good fold or called short">
+              <img src="/images/review-spots-light.png" width="1800" height="1000" data-zoom-title="Your spots" loading="lazy" alt="The Your spots tab: one row per spot facing a bet, with the street, cards, call and pot, the equity needed, your equity, what you did, and a price check such as call paid, good fold or called short">
             </picture>
           </figure>
           <p>Know who you're up against. See how loose, tight, passive or aggressive everyone at your table plays, with what that usually means for you.</p>
           <figure class="pp-figure">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="/images/review-players-dark.png">
-              <img src="/images/review-players-light.png" width="1800" height="560" loading="lazy" alt="The Players tab: each opponent's hands, how often they play and raise, their aggression, a style such as loose-aggressive, and what that usually means">
+              <img src="/images/review-players-light.png" width="1800" height="560" data-zoom-title="Players" loading="lazy" alt="The Players tab: each opponent's hands, how often they play and raise, their aggression, a style such as loose-aggressive, and what that usually means">
             </picture>
           </figure>
         </div>
@@ -169,5 +169,10 @@
     <p class="site-footer-small">This site counts visits with Google Analytics, which uses a cookie. <a class="link" href="https://brignano.io/api/visits?count=off">Don't count me</a>.</p>
   </div>
 </footer>
+<script type="module">
+  // The screenshots open full screen, to zoom and move. Without script they are plain pictures.
+  import { zoomable } from '/design/image-viewer.mjs';
+  zoomable(document.querySelectorAll('main picture > img'));
+</script>
 </body>
 </html>

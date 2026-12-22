@@ -44,7 +44,7 @@
  * composition, and one piece of its own interface used on the page itself.
  * This file gives the attributes that are common to all of them:
  *
- *   data-mark on .pp       teal | violet | magenta: the product's mark. It
+ *   data-mark on .pp       the project's mark (names in DESIGN.md §3). It
  *                          inks the glyph, the hero rule, the stage behind
  *                          the proof and the step numerals, and FILLS the one
  *                          primary button (--mark-fill under --on-mark).
