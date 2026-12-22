@@ -58,17 +58,27 @@ const checks = {
     console.log(w);
     assert.deepEqual([w.hidden, w.back, w.stay], [true, true, false]);
     if (win || mac) assert.ok(w.tray, 'the icon is there');
+    const gone = await until('the window to be rebuilt', 25000, () => h.last('gone'));
+    assert.ok(gone.rebuilt, 'clicking the icon builds the window again');
+    const second = start(testBuild, h.env);
+    await until('the second copy to end', 15000, () => second.ended);
+    assert.ok((await until('the first copy to answer', 25000, () => h.last('second'))).back, 'starting it again brings the window back');
+    assert.ok(!app.ended);
     const more = readFileSync('site/review/example.txt', 'utf8').replace(/Hand #(\d+)/g, (_, n) => `Hand #9${n}`);
     writeFileSync(join(h.folder, 'two.txt'), more);
     const count = (e) => parseInt(e.source, 10);
     await until('the new hands', 15000, () => count(h.last('review')) === 2 * count(first));
     await stop(app);
   },
-  async 'says so when there are no hands'() {
+  async 'says so when there are no hands, or none it can review'() {
     const h = home({ hands: false }), app = start(testBuild, h.env);
     const e = await until('the message', 40000, () => h.last('review'));
     assert.match(e.missing, /couldn’t find your hands/);
     await stop(app);
+    writeFileSync(join(h.folder, 'omaha.txt'), readFileSync('site/review/example.txt', 'utf8').replaceAll("Hold'em No Limit", 'Omaha Pot Limit'));
+    const again = start(testBuild, h.env);
+    await until('the reason', 40000, () => /^No Hold’em hands/.test(h.last('review').missing));
+    await stop(again);
   },
   async 'closes itself when PokerStars opens'() {
     const h = home(), app = start(testBuild, h.env);

@@ -174,6 +174,20 @@ fn open_outside(app: &AppHandle, url: &Url) {
     }
 }
 
+/// Runs something that may open a window, away from the thread that called. Windows can
+/// freeze if a window is built inside a click or a second start. One at a time, so two
+/// quick clicks don't both build it.
+fn away(app: &AppHandle, act: impl FnOnce(&AppHandle) + Send + 'static) {
+    let app = app.clone();
+    thread::spawn(move || one_at_a_time(|| act(&app)));
+}
+
+fn one_at_a_time(act: impl FnOnce()) {
+    static TURN: Mutex<()> = Mutex::new(());
+    let _turn = TURN.lock().unwrap();
+    act();
+}
+
 /// Clicking the icon, starting the app, or starting it again.
 fn open(app: &AppHandle) {
     let state = app.state::<Breakeven>();
@@ -310,11 +324,11 @@ fn say_goodbye(app: &AppHandle) {
 
 fn pokerstars_closed(app: &AppHandle) {
     let state = app.state::<Breakeven>();
-    if state.closing.load(SeqCst) {
-        return; // already on its way out
-    }
     state.paused.store(false, SeqCst);
     tooltip(app, "Breakeven");
+    if state.closing.load(SeqCst) {
+        return; // already on its way out, unless you choose to stay
+    }
     if app.get_webview_window("notice").is_some() {
         open(app); // you were waiting on the paused message, so here are your hands
     }
@@ -326,11 +340,7 @@ fn watch(app: AppHandle, mut system: sysinfo::System, mut was_open: bool) {
         let is_open = pokerstars::is_open(&mut system);
         if is_open != was_open {
             was_open = is_open;
-            if is_open {
-                pokerstars_opened(&app);
-            } else {
-                pokerstars_closed(&app);
-            }
+            one_at_a_time(|| if is_open { pokerstars_opened(&app) } else { pokerstars_closed(&app) });
         }
     }
 }
@@ -352,7 +362,7 @@ fn stay_open_clicked(app: &AppHandle) {
 fn main() {
     let builder = tauri::Builder::default()
         // First, so a second copy shows this one's window and ends before doing anything else.
-        .plugin(tauri_plugin_single_instance::init(|app, _, _| open(app)))
+        .plugin(tauri_plugin_single_instance::init(|app, _, _| away(app, open)))
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init());
     #[cfg(not(feature = "e2e"))]
@@ -394,20 +404,20 @@ fn main() {
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| match event.id().as_ref() {
-                    "open" => open(app),
-                    "folder" => {
+                    "open" => away(app, open),
+                    "folder" => away(app, |app| {
                         open(app);
                         if !app.state::<Breakeven>().paused.load(SeqCst) {
                             choose_folder(app);
                         }
-                    }
-                    "stay" => stay_open_clicked(app),
+                    }),
+                    "stay" => away(app, stay_open_clicked),
                     "quit" => app.exit(0),
                     _ => {}
                 })
                 .on_tray_icon_event(|tray, event| {
                     if let TrayIconEvent::Click { button: MouseButton::Left, button_state: MouseButtonState::Up, .. } = event {
-                        open(tray.app_handle());
+                        away(tray.app_handle(), open);
                     }
                 })
                 .build(app)?;

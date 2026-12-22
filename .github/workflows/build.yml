@@ -75,8 +75,8 @@ jobs:
       run:
         shell: bash
     env:
-      # The version you typed, or the tag's, without its v. Otherwise Cargo.toml's.
-      RELEASE_VERSION: ${{ inputs.version || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
+      # The version you typed, or the tag's. Other builds are numbered 0.0.x, so they can't pass for a release.
+      RELEASE_VERSION: ${{ inputs.version || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || format('v0.0.{0}', github.run_number) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v5
@@ -88,7 +88,6 @@ jobs:
           key: desktop-${{ runner.os }}-${{ hashFiles('desktop/Cargo.lock', 'desktop/Cargo.toml') }}
       - run: sh scripts/build-site.sh
       - name: Set the version
-        if: env.RELEASE_VERSION != ''
         run: echo "TAURI_CONFIG={\"version\":\"${RELEASE_VERSION#v}\"}" >> "$GITHUB_ENV"
       - name: Unit tests
         working-directory: desktop
@@ -107,8 +106,13 @@ jobs:
       - name: Build the app (macOS)
         if: runner.os == 'macOS'
         run: |
-          (cd desktop && npx --yes @tauri-apps/cli@2.13.1 build --bundles app)
+          (cd desktop && npx --yes @tauri-apps/cli@2.13.1 build --bundles app --config "$TAURI_CONFIG")
           mkdir -p dist && cp -R desktop/target/release/bundle/macos/Breakeven.app dist/
+      - name: The app says the right version
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then got=$(powershell -NoProfile -Command '(Get-Item dist/Breakeven.exe).VersionInfo.ProductVersion' | tr -d '\r')
+          else got=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' dist/Breakeven.app/Contents/Info.plist); fi
+          echo "$got"; test "$got" = "${RELEASE_VERSION#v}"
       - name: Run both on this computer
         run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
 

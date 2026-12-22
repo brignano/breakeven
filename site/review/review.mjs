@@ -49,7 +49,7 @@ async function read(files, example = false, from = null) {
   const why = leftOut(left);
   if (unreadable) why.push(`${plural(unreadable, 'file')} couldn’t be opened. Close PokerStars and try again.`);
   if (!hands.length) {
-    if (from) return notFound();
+    if (from) return notFound(why.join(' '));
     return files.length ? problem('No Hold’em hands of yours in there', why.join(' ')) : problem('No hand histories in that folder', 'PokerStars saves them as .txt files. “Where are my hands?” below shows where to look.');
   }
   st = { review: review(hands), source: example ? '' : `${plural(hands.length === 1 ? 1 : new Set(hands.map((h) => h.id)).size, 'hand')} from ${from ? `your ${from.picked ? '' : 'PokerStars '}folder.${from.emptyPick ? ' The folder you chose has no hands.' : ''}` : plural(used, 'file')}`, example, left: why, at: 0, view: st?.view ?? 'bets', show: st?.show ?? 'look', y: 0, from: from?.key };
@@ -85,7 +85,12 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
 // Reads the folder the app found: on opening, whenever the window comes back,
 // and when you pick another folder. Skipped when no file has changed.
 let lastKey = null;
-function notFound() { st = null; lastKey = null; save(); show(); $('missing').hidden = false; }
+function notFound(why = '') { // why: it found files, but nothing in them to review
+  st = null; lastKey = null; save(); show();
+  $('missing-title').textContent = why ? 'No Hold’em hands of yours yet' : 'We couldn’t find your hands';
+  $('missing-why').textContent = why; $('missing-why').hidden = !why; $('missing-how').hidden = !!why;
+  $('missing').hidden = false;
+}
 async function fromApp() {
   let found;
   try { found = await app.list(); } catch { return; } // PokerStars just opened, so the app is taking this window away
