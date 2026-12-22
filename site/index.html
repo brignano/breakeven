@@ -32,6 +32,7 @@
     else if (h === '#calculator' || h === '#review' || h === '#private' || h === '#download') location.replace('/pot-odds/' + h);
   })();
 </script>
+<script src="/visits.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -103,7 +104,7 @@
       </details>
       <details>
         <summary>Does it send my hands anywhere?</summary>
-        <p>No. The Pot odds app makes no network connections at all, and nothing you tap in Count cards or the Daily table leaves your device.</p>
+        <p>No. The Pot odds app makes no network connections at all, and your cards, counts and moves in Count cards and the Daily table stay on your device. The website only counts visits, and that someone finished a Daily table or checked a count.</p>
       </details>
       <details>
         <summary>Does Pot odds account for implied odds or reads?</summary>
@@ -130,6 +131,7 @@
       <li><a href="https://github.com/brignano/breakeven/blob/main/LICENSE">License</a></li>
     </ul>
     <p class="site-footer-small">&copy; {{YEAR}} Anthony Brignano. All rights reserved.</p>
+    <p class="site-footer-small">This site counts visits with Google Analytics, which uses a cookie. <a class="link" href="https://brignano.io/api/visits?count=off">Don't count me</a>.</p>
   </div>
 </footer>
 </body>

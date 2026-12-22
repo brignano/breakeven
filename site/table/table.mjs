@@ -1,5 +1,6 @@
-// The daily table page. Everything runs on this device: nothing is sent
-// anywhere. Rules, odds and the shoe are in blackjack.mjs.
+// The daily table page. Everything runs on this device. The only thing
+// sent is one daily_table_done event (visits.js), with no moves or score.
+// Rules, odds and the shoe are in blackjack.mjs.
 import * as bj from './blackjack.mjs';
 import { cardName, explain, handName, phrase, rule } from './coach.mjs';
 import { back, keyOf, noon, record, stats, streak } from './days.mjs';
@@ -61,7 +62,10 @@ function move(m) {
   if (mode === 'daily') {
     log.push(m); load();
     const entry = { rules: RULES, quiz, log };
-    if (g.phase === 'done') entry.done = { right: g.right, calls: g.calls, ...(quiz && { counts: g.counts.filter((c) => c.ok).length }) };
+    if (g.phase === 'done') {
+      entry.done = { right: g.right, calls: g.calls, ...(quiz && { counts: g.counts.filter((c) => c.ok).length }) };
+      window.gtag?.('event', 'daily_table_done');
+    }
     mem.days = record(mem.days, keyOf(day), entry);
     save();
   }

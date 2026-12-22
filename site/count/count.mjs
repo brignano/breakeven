@@ -1,4 +1,5 @@
-// Count cards page. Everything runs on this device: nothing is sent anywhere.
+// Count cards page. Everything runs on this device. The only thing
+// sent is one count_checked event per page load (visits.js), with no cards in it.
 // The live count is kept in this browser (localStorage) so a refresh or a
 // locked phone doesn't lose it.
 import { tag, decksLeft, trueCount, signed, buildShoe } from './hilo.mjs';
@@ -148,9 +149,11 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
   $(`g${which}`).textContent = signed(guess[which]);
 }));
 
+let counted = false; // this page load's visit event has been sent
 $('check').addEventListener('click', () => {
   const tc = trueCount(running, left());
   const ok = guess.rc === running && guess.tc === tc;
+  if (!counted) { counted = true; window.gtag?.('event', 'count_checked'); }
   loadScore();
   tries++;
   if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
