@@ -62,8 +62,8 @@ test('danger cards: the ones that fill a flush or straight against a set', () =>
 });
 
 test('amounts read as people type them', () => {
-  for (const [typed, value] of [['60', 60], ['$1,500', 1500], [' 12.50 ', 12.5], ['.5', 0.5], ['5.', 5], ['', null], ['0', 0]]) assert.equal(amount(typed), value, typed);
-  for (const bad of ['abc', '-5', '1.2.3', 'Infinity', '1e9']) assert.ok(Number.isNaN(amount(bad)), bad);
+  for (const [typed, value] of [['60', 60], ['$1,500', 1500], ['1,234,567.5', 1234567.5], [' 12.50 ', 12.5], ['.5', 0.5], ['5.', 5], ['', null], ['0', 0]]) assert.equal(amount(typed), value, typed);
+  for (const bad of ['abc', '-5', '1.2.3', 'Infinity', '1e9', '12,50', '2,5', '1,50,000']) assert.ok(Number.isNaN(amount(bad)), bad);
   assert.deepEqual([step(100, 2), step(3, -2), step(1, -2), step(null, 2), step(NaN, 2), step(0.1, 0.2)], ['102', '1', '0', '2', '2', '0.3']);
 });
 
@@ -86,6 +86,7 @@ test('the answer', () => {
   assert.equal(say({ equity: 0.1, opponents: 3 }).word, 'Fold');
   assert.equal(say({ equity: 0.1, opponents: 3 }).text, 'You beat 3 random hands 10% of the time, but you need 25%. Calling loses about $12 on average.');
   assert.match(say({ equity: 0.248 }).text, /24\.8% of the time, but you need 25\.0%/);
+  assert.match(say({ equity: 0.2498 }).text, /25\.0% of the time, right at the 25\.0% you need/);
   assert.equal(say({ call: 0 }).word, 'Check');
   assert.equal(say({ call: null }).state, 'ask');
   assert.match(say({ call: null, pot: null }).text, /Type the pot and what it costs to call to see/);

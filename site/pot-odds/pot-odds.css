@@ -39,8 +39,8 @@
 .dk svg { width: 13px; height: 13px; } .dk.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */
 .dk:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 2px; }
 .dk.out { box-shadow: 0 0 0 2px var(--success); } .dk.bad { box-shadow: 0 0 0 2px var(--danger); } /* design-exception: brignano/design#255 */
-.dk em { position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */
-.dk.bad em { background: var(--danger); }
+.dk:is(.out, .bad)::after { content: "✓" / ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */
+.dk.bad::after { content: "!" / ""; background: var(--danger); }
 .dk.used { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line-strong); } /* design-exception: brignano/design#255 */
 
 @media (max-width: 340px) { .deck { margin-inline: calc(-1 * var(--space-2)); } } /* keeps each card 24px apart to tap */
@@ -75,7 +75,7 @@
   .calc { grid-template: "table title" auto "table panel" auto "deck panel" 1fr / minmax(0, 1fr) 350px; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5) var(--space-7); }
   .calc-title { grid-area: title; } .calc .rail { grid-area: table; height: 412px; border-radius: 206px; } .calc .felt { border-radius: 188px; } .deckbox { grid-area: deck; margin-top: var(--space-2); } .panel { grid-area: panel; } /* design-exception: brignano/design#255 */
   .verdict { min-height: 150px; }
-  .deck { gap: var(--space-2); } .dk { height: 48px; flex-direction: row; gap: var(--space-1); font-size: 18px; } .dk svg { width: 15px; height: 15px; } .dk em { left: auto; right: -5px; translate: none; top: -6px; } /* design-exception: brignano/design#255 */
+  .deck { gap: var(--space-2); } .dk { height: 48px; flex-direction: row; gap: var(--space-1); font-size: 18px; } .dk svg { width: 15px; height: 15px; } .dk:is(.out, .bad)::after { left: auto; right: -5px; translate: none; top: -6px; } /* design-exception: brignano/design#255 */
 }
 
 /* ── The desktop app, below ── */

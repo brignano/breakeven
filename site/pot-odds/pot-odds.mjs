@@ -6,7 +6,7 @@ import { cardEl, ico } from '../table/cards.mjs';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'breakeven.odds';
-const NAMES = ['Your first card', 'Your second card', 'Flop card 1', 'Flop card 2', 'Flop card 3', 'Turn', 'River'];
+const NAMES = ['You, first card', 'You, second card', 'Flop card 1', 'Flop card 2', 'Flop card 3', 'Turn', 'River'];
 const SHORT = ['You', 'You', 'Flop', 'Flop', 'Flop', 'Turn', 'River'];
 const SUIT = { c: 'clubs', d: 'diamonds', h: 'hearts', s: 'spades' }, WORD = { T: '10', J: 'jack', Q: 'queen', K: 'king', A: 'ace' };
 const parts = (c) => [RANKS[c >> 2].replace('T', '10'), SUITS[c & 3]];
@@ -36,7 +36,10 @@ function drawTable(pot) {
     const c = st.slots[i];
     b.className = `slot${c === null ? ' empty' : ''}${c === null && i === st.next ? ' next' : ''}`;
     b.setAttribute('aria-label', c === null ? `${NAMES[i]}, empty${i === st.next ? ', filled next' : ''}` : `${NAMES[i]}, ${say(c)}. Take it back`);
-    if (b.dataset.card !== String(c)) b.replaceChildren(c === null ? SHORT[i] : cardEl(parts(c)));
+    if (b.dataset.card !== String(c)) {
+      b.replaceChildren(c === null ? SHORT[i] : cardEl(parts(c)));
+      b.firstElementChild?.setAttribute('aria-hidden', 'true'); // the label names the card
+    }
     b.dataset.card = c;
   });
   const n = st.opponents;
@@ -74,8 +77,6 @@ function drawDeck({ outs = [], dangers = [] } = {}) {
     const used = st.slots.includes(c), out = outs.includes(c), bad = dangers.includes(c);
     b.classList.toggle('used', used); b.classList.toggle('out', out); b.classList.toggle('bad', bad);
     b.setAttribute('aria-label', say(c) + (used ? ', on the table. Take it back' : out ? ', puts you ahead' : bad ? ', hurts you' : ''));
-    b.querySelector('em')?.remove();
-    if (out || bad) b.insertAdjacentHTML('beforeend', `<em aria-hidden="true">${out ? '✓' : '!'}</em>`);
   }
   const n = outs.length, d = dangers.length;
   const now = !st.slots.includes(null) ? 'Every card is out' : `Pick ${st.next < 2 ? 'your cards' : st.next < 5 ? 'the flop' : st.next === 5 ? 'the turn' : 'the river'}`;

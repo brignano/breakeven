@@ -9,9 +9,11 @@ export const potOdds = (pot, call) => (call > 0 ? call / (pot + call) : 0);
 export const callEv = (pot, call, equity) => equity * (pot + call) - call;
 
 // What someone typed -> a number, null if it's blank, NaN if it isn't an amount.
+// Commas only count between thousands: 12,50 is not read as 1,250.
 export function amount(text) {
-  const t = text.replace(/[$€£,\s]/g, '');
+  let t = text.replace(/[$€£\s]/g, '');
   if (!t) return null;
+  if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replaceAll(',', '');
   return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
 }
 export const step = (value, by) => String(Math.max(0, +((value || 0) + by).toFixed(2)));
@@ -127,6 +129,7 @@ export function answer({ pot, call, equity: eq, opponents }) {
   // Two numbers that round to the same percent need a decimal to make sense.
   const p = percent(eq) === percent(need) ? (x) => `${(x * 100).toFixed(1)}%` : percent;
   const said = beat.replace(percent(eq), p(eq));
+  if (p(eq) === p(need)) return { state: eq >= need ? 'ok' : 'no', word: eq >= need ? 'Call' : 'Fold', text: `${said}, right at the ${p(need)} you need. It’s too close to matter: calling about breaks even.` };
   return eq >= need
     ? { state: 'ok', word: 'Call', text: `${said}. You only need ${p(need)}, so calling makes about $${money(ev)} on average.` }
     : { state: 'no', word: 'Fold', text: `${said}, but you need ${p(need)}. Calling loses about $${money(-ev)} on average.` };
