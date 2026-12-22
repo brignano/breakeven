@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Count cards: blackjack card counting trainer · Breakeven</title>
-<meta name="description" content="A free Hi-Lo card counter and trainer for blackjack. Tap each card to keep the running and true count, or practice against a dealt shoe and check yourself.">
+<title>Count cards: learn blackjack card counting · Breakeven</title>
+<meta name="description" content="Learn to count cards in three short lessons at a blackjack table: what each card is worth, keeping the count, and when to bet more. Free, with a tap counter for home games.">
 <link rel="canonical" href="https://breakeven.brignano.io/count/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breakeven">
 <meta property="og:title" content="Count cards with Breakeven">
-<meta property="og:description" content="A free Hi-Lo card counter and trainer for blackjack. Keep the running and true count, or practice and check yourself.">
+<meta property="og:description" content="Three short lessons at a blackjack table: what each card is worth, keeping the count, and when to bet more.">
 <meta property="og:url" content="https://breakeven.brignano.io/count/">
 <meta property="og:image" content="https://breakeven.brignano.io/images/social-preview-home.png">
 <meta property="og:image:width" content="1200">
@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="/design/tokens.css">
 <link rel="stylesheet" href="/design/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/table/felt.css">
+<link rel="stylesheet" href="/table/table.css">
 <link rel="stylesheet" href="count.css">
 <script type="module" src="count.mjs"></script>
 <script src="/visits.js"></script>
@@ -37,8 +39,8 @@
       <button type="button" class="btn btn-ghost btn-icon site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
       <ul>
         <li><a href="/pot-odds/">Pot odds</a></li>
-        <li><a href="/count/" aria-current="page">Count cards</a></li>
         <li><a href="/table/">Daily table</a></li>
+        <li><a href="/count/" aria-current="page">Count cards</a></li>
         <li><a href="/#questions">FAQ</a></li>
       </ul>
     </nav>
@@ -47,85 +49,44 @@
   </div>
 </header>
 <main id="main">
-   <div class="page">
-    <div class="page-head">
-      <h1>Count cards</h1>
-      <div class="segmented" role="radiogroup" aria-label="Mode">
-        <label><input type="radio" name="view" value="live" checked>Live count</label>
-        <label><input type="radio" name="view" value="trainer">Trainer</label>
-      </div>
+ <div class="page" id="play" data-phase="play">
+  <div class="title">
+    <div><h1>Count cards</h1><p id="sub"></p></div>
+    <div class="segmented" role="radiogroup" aria-label="Count cards">
+      <label><input type="radio" name="view" value="learn" checked>Learn</label>
+      <label><input type="radio" name="view" value="counter">Counter</label>
     </div>
-    <div class="msg msg-attention"><div class="msg-content"><p class="msg-body">Made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.</p></div></div>
+  </div>
+  <ol class="track" id="track" aria-label="Lessons"></ol>
+  <div class="setup" id="setup" hidden>
+    <div><span class="lbl" aria-hidden="true">Decks</span><div class="segmented" role="radiogroup" aria-label="Decks in the shoe"><label><input type="radio" name="decks" value="1">1</label><label><input type="radio" name="decks" value="2">2</label><label><input type="radio" name="decks" value="6" checked>6</label><label><input type="radio" name="decks" value="8">8</label></div></div>
+    <div class="cluster"><button type="button" class="btn btn-secondary" id="undo">Undo</button><button type="button" class="btn btn-secondary" id="fresh">New shoe</button></div>
+  </div>
 
-    <section id="live" class="view" aria-label="Live count">
-      <div class="counts">
-        <div class="stat hero"><span class="stat-label">True count</span><span class="stat-value" id="ltc">0</span></div>
-        <div class="stat"><span class="stat-label">Running count</span><span class="stat-value" id="lrc">0</span></div>
-        <div class="stat"><span class="stat-label">Decks left</span><span class="stat-value" id="ldl">6</span></div>
+  <section class="rail" aria-label="Blackjack table">
+    <div class="felt">
+      <svg class="print" overflow="visible" viewBox="0 0 400 130" aria-hidden="true"><path id="arc" d="M30 22Q200 92 370 22" fill="none"/><path d="M22 40Q200 116 378 40M32 -2Q200 64 368 -2" class="lines"/><text class="big"><textPath href="#arc" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text><text x="200" y="108" text-anchor="middle" class="small">Dealer stands on all 17s</text></svg>
+      <div class="kit">
+        <div class="tray" aria-hidden="true"><i id="pile"></i></div>
+        <div class="rack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="shoe" aria-hidden="true"><i id="stock"></i></div>
       </div>
-      <div class="card">
-        <div class="card-head"><p class="card-title">Tap each card as it lands</p><span class="stat-delta"><span class="num" id="lseen">0</span> cards seen</span></div>
-        <div class="taps">
-          <button class="tap tap-low" data-tag="1"><span class="tv">+1</span><span class="tl">2 to 6</span></button>
-          <button class="tap" data-tag="0"><span class="tv">0</span><span class="tl">7 to 9</span></button>
-          <button class="tap tap-high" data-tag="-1"><span class="tv">−1</span><span class="tl">10 to ace</span></button>
-        </div>
-        <div class="row">
-          <div><span class="lbl">Decks in the shoe</span>
-            <div class="segmented" role="radiogroup" aria-label="Decks in the shoe"><label><input type="radio" name="ldecks" value="1">1</label><label><input type="radio" name="ldecks" value="2">2</label><label><input type="radio" name="ldecks" value="6" checked>6</label><label><input type="radio" name="ldecks" value="8">8</label></div></div>
-          <div class="cluster">
-            <button class="btn btn-secondary" id="lundo"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>Undo</button>
-            <button class="btn btn-secondary" id="lreset"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>New shoe</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="tally"><div class="sum" id="tally"></div></div>
+      <div class="mid" id="mid" aria-live="polite"></div>
+      <p class="decks" id="decks"></p>
+    </div>
+  </section>
 
-    <section id="trainer" class="view" aria-label="Trainer" hidden>
-      <div class="counts">
-        <div class="stat hero"><span class="stat-label">True count</span><span class="stat-value" id="tc">0</span></div>
-        <div class="stat"><span class="stat-label">Running count</span><span class="stat-value" id="rc">0</span></div>
-        <div class="stat"><span class="stat-label">Decks left</span><span class="stat-value" id="dl">6</span></div>
-      </div>
-      <div class="train">
-        <div class="card">
-          <div class="controls">
-            <div><span class="lbl">Mode</span>
-              <div class="segmented" role="radiogroup" aria-label="Trainer mode"><label><input type="radio" name="mode" value="watch">Watch</label><label><input type="radio" name="mode" value="practice" checked>Practice</label></div></div>
-            <div><span class="lbl">Decks</span>
-              <div class="segmented" role="radiogroup" aria-label="Decks"><label><input type="radio" name="decks" value="1">1</label><label><input type="radio" name="decks" value="2">2</label><label><input type="radio" name="decks" value="6" checked>6</label><label><input type="radio" name="decks" value="8">8</label></div></div>
-            <div><span class="lbl">Speed</span>
-              <div class="segmented" role="radiogroup" aria-label="Speed"><label><input type="radio" name="speed" value="1400">Slow</label><label><input type="radio" name="speed" value="900" checked>Normal</label><label><input type="radio" name="speed" value="450">Fast</label></div></div>
-          </div>
-          <div class="felt">
-            <div id="big" class="pcard empty">Press Deal to start</div>
-            <div class="trail" id="trail" role="group" aria-label="Last cards dealt"></div>
-          </div>
-          <div class="cluster">
-            <button class="btn btn-primary" id="deal">Deal 10 cards</button>
-            <button class="btn btn-secondary" id="shuffle"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg>New shoe</button>
-          </div>
-        </div>
-        <div class="card guess" id="quiz" hidden>
-          <p class="card-title">Your count</p>
-          <div><span class="lbl">Running count</span>
-            <div class="stepper"><button class="btn btn-secondary btn-icon" data-step="rc:-1" aria-label="Running count minus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /></svg></button><output id="grc">0</output><button class="btn btn-secondary btn-icon" data-step="rc:1" aria-label="Running count plus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="M12 5v14" /></svg></button></div></div>
-          <div><span class="lbl">True count, rounded toward zero</span>
-            <div class="stepper"><button class="btn btn-secondary btn-icon" data-step="tc:-1" aria-label="True count minus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /></svg></button><output id="gtc">0</output><button class="btn btn-secondary btn-icon" data-step="tc:1" aria-label="True count plus one"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M5 12h14" /> <path d="M12 5v14" /></svg></button></div></div>
-          <button class="btn btn-primary btn-block" id="check">Check me</button>
-          <div id="result" aria-live="polite"></div>
-          <p class="stat-delta" style="margin:0">Streak <span class="num" id="streak">0</span> · Best <span class="num" id="best">0</span> · Right <span class="num" id="score">0 of 0</span></p>
-        </div>
-      </div>
-      <details class="disclosure"><summary>How the count works</summary>
-        <table class="table rules"><thead><tr><th scope="col">Cards</th><th scope="col">Count</th><th scope="col">Why</th></tr></thead><tbody>
-          <tr><td>2 to 6</td><td class="num">+1</td><td>Low cards gone, good for you</td></tr>
-          <tr><td>7 to 9</td><td class="num">0</td><td>Ignore them</td></tr>
-          <tr><td>10 to ace</td><td class="num">−1</td><td>High cards gone</td></tr></tbody></table>
-        <p>True count = running count ÷ decks still in the shoe. At +2 or more, the shoe leans your way.</p>
-      </details>
-    </section>
-   </div>
+  <div class="coach" id="coach" aria-live="polite"></div>
+  <div class="acts" id="acts"></div>
+  <noscript><p class="msg msg-attention">The lessons need JavaScript to deal the cards.</p></noscript>
+  <div class="how">
+    <p id="note" hidden>For home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.</p>
+    <details class="disclosure"><summary>Why count cards?</summary>
+      <p>The <a class="link" href="/table/">Daily table</a> teaches which move to make. Counting tells you when to bet more. When lots of low cards have gone, the cards left are mostly 10s and aces. Those help you more than the dealer: you get paid extra for a blackjack, and the dealer has to keep drawing and goes over 21 more often.</p>
+    </details>
+  </div>
+ </div>
 </main>
 <footer class="site-footer">
   <div class="container container-wide">

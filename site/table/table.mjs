@@ -4,10 +4,10 @@
 import * as bj from './blackjack.mjs';
 import { cardName, explain, handName, phrase, rule } from './coach.mjs';
 import { back, keyOf, noon, record, stats, streak } from './days.mjs';
+import { cardEl, ico, slideFrom } from './cards.mjs';
 import { signed, decksLeft } from '../count/hilo.mjs';
 
 const $ = (id) => document.getElementById(id);
-const ico = (n) => `<svg aria-hidden="true"><use href="#${n}"/></svg>`;
 const vh = (s) => `<span class="visually-hidden">${s}</span>`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const NAME = { h: 'hit', s: 'stand', d: 'double', p: 'split' };
@@ -74,19 +74,6 @@ function move(m) {
 }
 
 // ── Cards ──
-const COL = { 2: [[50, 20], [50, 80]], 3: [[50, 20], [50, 50], [50, 80]] };
-const L = 40, R = 62, side = (ys) => ys.flatMap((y) => [[L, y], [R, y]]);
-COL[4] = side([20, 80]); COL[5] = [...COL[4], [50, 50]]; COL[6] = side([20, 50, 80]); COL[7] = [...COL[6], [50, 35]];
-COL[8] = [...COL[7], [50, 65]]; COL[9] = [...side([20, 40, 60, 80]), [50, 50]]; COL[10] = [...side([20, 40, 60, 80]), [50, 30], [50, 70]];
-function cardEl([r, s]) {
-  const el = document.createElement('div'); el.className = 'card3';
-  const use = `<svg><use href="#${s}"/></svg>`, ix = `<b>${r}</b>${use}`;
-  const mid = COL[r] ? `<div class="pips">${COL[r].map(([x, y]) => `<svg style="left:${x}%;top:${y}%${y > 50 ? ';rotate:180deg' : ''}"><use href="#${s}"/></svg>`).join('')}</div>`
-    : r === 'A' ? `<div class="pips one"><svg style="left:50%;top:50%"><use href="#${s}"/></svg></div>`
-      : `<div class="court"><div>${r}</div><div>${r}</div></div>`;
-  el.innerHTML = `<div class="flip"><div class="face${s === 'h' || s === 'd' ? ' red' : ''}"><div class="ix">${ix}</div>${mid}<div class="ix b">${ix}</div></div><div class="bk"></div></div>`;
-  return el;
-}
 const sumText = (c) => { const [n, soft] = bj.total(c); return soft && n < 21 ? `<b>${n - 10}/${n}</b>` : `<b>${n}</b>`; };
 const OUT = { win: 'You win', lose: 'Dealer wins', push: 'Push', bust: 'Bust', blackjack: 'Blackjack' };
 
@@ -147,11 +134,8 @@ function paint(anim, was) {
       const a = before.get(k), b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
       if (Math.abs(dx) + Math.abs(dy) > 1) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, {}], { duration: 220, easing: 'ease-out' });
     }
-    const s = $('stock').parentNode.getBoundingClientRect();
     const deal = (e) => {
-      const b = e.getBoundingClientRect(), from = `translate(${s.left + s.width / 2 - b.left - b.width / 2}px,${s.bottom - b.top - b.height / 2}px) scale(.55) rotate(24deg)`;
-      e.animate([{ transform: from, opacity: 0 }, { transform: from, opacity: 1, offset: .02 }, { transform: 'none', opacity: 1 }], { duration: 330, delay: at, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
-      if (e !== hole || h.shown) e.firstChild.animate([{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(180deg)', offset: .35 }, { transform: 'none' }], { duration: 380, delay: at, fill: 'backwards' });
+      slideFrom($('stock').parentNode, e, at, e !== hole || h.shown);
       at += step;
     };
     const mine = new Set(showTable ? h.hands.flatMap((x) => x.cards) : []);

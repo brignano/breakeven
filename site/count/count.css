@@ -1,44 +1,33 @@
-/* Count cards. Page layout and the pieces the design system lacks (tap buttons, playing cards). Tokens only: no hex, rgb or hsl. */
-.page { box-sizing: border-box; max-width: 60rem; margin-inline: auto; padding: var(--space-5) var(--space-4) var(--space-8); display: flex; flex-direction: column; gap: var(--space-5); }
-.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.page-head h1 { margin: 0; }
-.page .msg { margin: 0; }
-.view { display: flex; flex-direction: column; gap: var(--space-4); }
-.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-.counts .stat { padding: var(--space-3) var(--space-4); justify-content: space-between; }
-@media (max-width: 480px) { .counts .stat-label { font-size: var(--text-xs); } }
-.counts .stat-value { font-size: var(--text-2xl); line-height: 1.1; }
-.counts .hero .stat-value { color: var(--action-ink); }
-.card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-.card-title { margin: 0; }
-.lbl { display: block; font-size: var(--text-sm); color: var(--ink-soft); margin-bottom: var(--space-1); }
-.controls { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
-.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
-.taps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-.tap { min-height: 132px; border-radius: var(--radius-card); border: 1px solid var(--line-control); background: var(--card); color: var(--ink); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); touch-action: manipulation; }
-.tap:active { background: var(--surface-active); }
-.tap:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
-.tap .tv { font-family: var(--mono); font-size: var(--text-2xl); font-weight: var(--weight-medium); }
-.tap .tl { font-size: var(--text-sm); color: var(--ink-soft); }
-.tap-low { border-color: var(--success-line); background: var(--success-surface); }
-.tap-high { border-color: var(--danger-line); background: var(--danger-surface); }
-.train { display: grid; gap: var(--space-4); align-items: start; }
-@media (min-width: 1000px) { .train { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
-.felt { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; border-block: 1px solid var(--line-soft); }
-.pcard { box-sizing: border-box; width: 112px; height: 156px; border-radius: var(--radius-card); border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-2) var(--space-3); font-family: var(--mono); font-weight: var(--weight-medium); color: var(--ink); }
-.pcard .r { font-size: 26px; line-height: 1; }
-.pcard .s { font-size: 40px; line-height: 1; align-self: center; }
-.pcard.red { color: var(--danger-ink); }
-.pcard.empty { border-style: dashed; box-shadow: none; color: var(--ink-soft); align-items: center; justify-content: center; font-family: var(--sans); font-weight: normal; font-size: var(--text-sm); text-align: center; }
-.trail { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; min-height: 54px; }
-.mini { width: 40px; text-align: center; font-family: var(--mono); font-size: var(--text-sm); }
-.mini .f { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: var(--space-1) 0; color: var(--ink); }
-.mini .f.red { color: var(--danger-ink); }
-.mini .t { color: var(--ink-soft); margin-top: var(--space-1); }
-.guess { display: grid; gap: var(--space-4); }
-.stepper { display: flex; align-items: center; gap: var(--space-3); }
-.stepper output { font-family: var(--mono); font-size: var(--text-2xl); min-width: 3ch; text-align: center; color: var(--ink); }
-.hidden-val { color: var(--ink-soft) !important; }
-.rules th, .rules td { text-align: left; }
-[hidden] { display: none !important; }
-.pcard .flip { align-self: flex-end; transform: rotate(180deg); }
+/* Count cards. It sits on the Daily table's felt and layout (table/felt.css, table/table.css); this is only what those lack. Tokens only: no hex, rgb or hsl. */
+.track li { height: 44px; }
+.track button { box-sizing: border-box; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: var(--space-1); font: var(--weight-medium) var(--text-sm)/1.1 var(--sans); }
+.track button:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+.print { opacity: .28; } .print .small { display: none; }
+
+.tally { position: absolute; left: 50%; translate: -50% 0; top: 16%; }
+.sign { white-space: nowrap; text-align: center; color: var(--on-action); }
+.sign strong { display: block; font: 800 clamp(3.5rem, 22cqw, 7rem)/1 var(--sans); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.sign strong small { font-size: .4em; letter-spacing: 0; }
+
+.acts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .acts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.acts { min-height: 64px; }
+.acts.three .btn, .acts.two .btn { grid-column: auto; min-height: 64px; display: flex; flex-direction: column; gap: 0; line-height: 1.25; }
+.acts small { font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--ink-soft); }
+.lean { margin-top: var(--space-3); }
+.lean div { position: relative; height: 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-hover); }
+.lean div::before { content: ""; position: absolute; left: 50%; inset-block: -4px; border-left: 1px solid var(--line-control); }
+.lean i { position: absolute; inset-block: 0; border-radius: var(--radius-sm); background: var(--ink-soft); } .lean .you { background: var(--success); }
+.coach .lean p { display: flex; justify-content: space-between; margin-top: var(--space-1); font-size: var(--text-sm); }
+.setup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.setup .lbl { margin-right: var(--space-2); font-size: var(--text-sm); color: var(--ink-soft); }
+.how #note { margin: 0 0 var(--space-2); }
+
+/* Phones: the table keeps one size through a lesson, so the buttons stay put from card to card. */
+@media (max-width: 899px) {
+  .rail { flex: none; min-height: 0; height: clamp(264px, 100dvh - 410px, 420px); } .coach { min-height: 100px; }
+  [data-lesson="2"] .rail { height: clamp(214px, 100dvh - 460px, 370px); } [data-lesson="2"] .coach { min-height: 150px; }
+}
+@media (min-width: 900px) {
+  .setup { grid-area: track; } [data-lesson="2"] .coach { min-height: 130px; }
+  .acts.three .btn, .acts.two .btn { grid-column: auto; }
+}
