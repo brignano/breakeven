@@ -27,7 +27,8 @@
 .slot:nth-child(4), .slot:nth-child(5) { margin-left: clamp(2px, 1cqw, 10px); } /* design-exception: brignano/design#255 */
 .slot { flex: none; width: var(--size); height: calc(var(--size) * 1.42); padding: 0; border: 0; border-radius: calc(var(--size) * .1); background: none; cursor: pointer; } /* design-exception: brignano/design#255 */
 .slot .card3 { --cw: var(--size); pointer-events: none; } /* design-exception: brignano/design#255 */
-.slot [data-rank]::before { content: attr(data-rank) / ""; }
+/* Each content is set twice: older browsers drop the one with the silent alt text. */
+.slot [data-rank]::before { content: attr(data-rank); content: attr(data-rank) / ""; }
 .slot.empty { border: 1.5px dashed var(--felt-print); background: color-mix(in srgb, var(--shade) 25%, transparent); color: var(--light); font: var(--weight-medium) var(--text-xs)/1.1 var(--sans); } /* design-exception: brignano/design#255 */
 .slot.next { border: 2px solid var(--light); } /* design-exception: brignano/design#255 */
 .slot:focus-visible { outline: 3px solid var(--light); outline-offset: 2px; } /* design-exception: brignano/design#255 */
@@ -40,8 +41,8 @@
 .dk svg { width: 13px; height: 13px; } .dk.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */
 .dk:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 2px; }
 .dk.out { box-shadow: 0 0 0 2px var(--success); } .dk.bad { box-shadow: 0 0 0 2px var(--danger); } /* design-exception: brignano/design#255 */
-.dk:is(.out, .bad)::after { content: "✓" / ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */
-.dk.bad::after { content: "!" / ""; background: var(--danger); }
+.dk:is(.out, .bad)::after { content: "✓"; content: "✓" / ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */
+.dk.bad::after { content: "!"; content: "!" / ""; background: var(--danger); }
 .dk.used { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line-strong); } /* design-exception: brignano/design#255 */
 
 @media (max-width: 340px) { .deck { margin-inline: calc(-1 * var(--space-2)); } } /* keeps each card 24px apart to tap */
