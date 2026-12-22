@@ -7,7 +7,7 @@
 **Know the math before you play.**
 
 Breakeven is a free casino helper. Each tool does one job:<br>
-**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions) and **[Count cards](https://breakeven.brignano.io/count/)** for blackjack (in your browser), with more on the way.<br>
+**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions), **[Count cards](https://breakeven.brignano.io/count/)** for blackjack (in your browser), and the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), with more on the way.<br>
 [breakeven.brignano.io](https://breakeven.brignano.io)
 
 [![Latest release](https://img.shields.io/github/v/release/brignano/breakeven?label=release)](https://github.com/brignano/breakeven/releases/latest)
@@ -90,9 +90,20 @@ You can also open any hand history file, or paste a hand copied from PokerStars.
 [breakeven.brignano.io/count](https://breakeven.brignano.io/count/) is a free Hi-Lo card counter that runs in your browser, on a phone or a computer. There's nothing to install.
 
 - **Live count:** pick how many decks are in the shoe, then tap **+1** (2 to 6), **0** (7 to 9) or **−1** (10 to ace) as each card lands. It shows the true count large, beside the running count and the decks left. Undo and New shoe are one tap each.
-- **Trainer:** it deals a shoe at your speed. In Practice the counts stay hidden. After every 10 cards you enter your running and true count and check yourself.
+- **Trainer:** it deals a shoe at your speed. In Practice the counts stay hidden. After every 10 cards you enter your running and true count and check yourself. Your streak, best streak and score are kept in your browser.
 
 It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Nothing you tap leaves your device.
+
+## Daily table (blackjack)
+
+[breakeven.brignano.io/table](https://breakeven.brignano.io/table/) deals eight blackjack hands a day, and everyone starts with the same cards. It runs in your browser.
+
+- **Every move is graded.** After each one you see if it was right, why, and roughly what a mistake costs on a $10 bet. You're scored on your moves, not on luck.
+- **Two count checks.** Keep the Hi-Lo count as you play, and it asks you after hands 4 and 8.
+- **A reason to come back.** Your streak, best streak and accuracy are kept in your browser, and you can copy your result to send to a friend.
+- **Practice** deals as many random hands as you like, with the count shown or hidden.
+
+There's no betting, no account, and nothing leaves your device.
 
 ## FAQ
 
@@ -102,14 +113,17 @@ Breakeven only reads finished hands from the files PokerStars writes itself. It 
 **Can I use Count cards at a casino?**
 It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.
 
+**Is the Daily table gambling?**
+No. There's no betting and nothing to win or buy. You're scored on whether each move was right, not on how the cards fell.
+
 **Does it send my hands anywhere?**
-No. The Pot odds app makes no network connections at all, and nothing you tap in Count cards leaves your device.
+No. The Pot odds app makes no network connections at all, and nothing you tap in Count cards or the Daily table leaves your device.
 
 **Does Pot odds account for implied odds or reads?**
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
 
 **Which games does it support?**
-Pot odds covers Texas Hold'em, in cash games and tournaments, and its hand history review reads PokerStars hands. Count cards covers blackjack with the Hi-Lo count. Earlier releases were called Poker Helper.
+Pot odds covers Texas Hold'em, in cash games and tournaments, and its hand history review reads PokerStars hands. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.
 
 ## For developers
 
@@ -138,13 +152,18 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 - `index.html` is the home page: what Breakeven is, one card per tool, and the FAQ for every tool. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
 - `pot-odds/` is the Pot odds page (the desktop app's product page).
 - `count/` is Count cards (below).
-- Every page carries the same header (Pot odds, Count cards, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
+- `table/` is the Daily table (below).
+- Every page carries the same header (Pot odds, Count cards, Daily table, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
 - `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
-- The home page and Count cards share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
+- The home page, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 
 ### Count cards page
 
 `site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and is tested with `node --test tests/hilo.test.mjs`. `count.mjs` is the page.
+
+### Daily table page
+
+`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/`. `coach.mjs` explains each move, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
 
 ### Docs
 

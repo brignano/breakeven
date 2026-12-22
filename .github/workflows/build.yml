@@ -43,13 +43,13 @@ jobs:
         run: |
           bad=$(grep -rn 'brignano/design@' site/ || true)
           test -z "$bad" || { echo "site/ loads the design system from a CDN: $bad"; exit 1; }
-      - name: No literal colours in the web pages
-        run: "! grep -rnEi --include=*.html --include=*.css --exclude-dir=design '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/"
+      - name: No literal colours in the web pages (the table's artwork keeps its own in felt.css)
+        run: "! grep -rnEi --include=*.html --include=*.css --exclude-dir=design --exclude=felt.css '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Web tests (Count cards, shared header)
-        run: node --test tests/hilo.test.mjs tests/site.test.mjs
+      - name: Web tests (Count cards, Daily table, shared header)
+        run: node --test tests/hilo.test.mjs tests/blackjack.test.mjs tests/coach.test.mjs tests/site.test.mjs
       - name: site/design/ is the pinned design release, unchanged
         run: |
           tmp=$(mktemp -d)

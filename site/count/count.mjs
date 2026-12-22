@@ -47,9 +47,25 @@ let dealt = 0;
 let running = 0;
 let timer = null;
 const guess = { rc: 0, tc: 0 };
+// The score is kept in this browser, so there's something to come back to.
+const SCORE = 'breakeven.count.trainer';
 let right = 0;
 let tries = 0;
 let streak = 0;
+let best = 0;
+// Read again before each check: another tab may have added to it.
+function loadScore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORE) || 'null');
+    if (saved && [saved.right, saved.tries, saved.streak, saved.best].every(Number.isInteger)) ({ right, tries, streak, best } = saved);
+  } catch { /* storage blocked: start fresh */ }
+}
+loadScore();
+function paintScore() {
+  $('streak').textContent = streak;
+  $('best').textContent = best;
+  $('score').textContent = `${right} of ${tries}`;
+}
 
 const left = () => decksLeft(+val('decks'), dealt);
 const practice = () => val('mode') === 'practice';
@@ -135,8 +151,9 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
 $('check').addEventListener('click', () => {
   const tc = trueCount(running, left());
   const ok = guess.rc === running && guess.tc === tc;
+  loadScore();
   tries++;
-  if (ok) { right++; streak++; } else streak = 0;
+  if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
   const box = document.createElement('div'); box.className = ok ? 'msg msg-success' : 'msg msg-danger';
   const content = document.createElement('div'); content.className = 'msg-content';
   const title = document.createElement('p'); title.className = 'msg-title'; title.textContent = ok ? 'Spot on' : 'Not quite';
@@ -144,8 +161,8 @@ $('check').addEventListener('click', () => {
   body.textContent = `Running count ${signed(running)} ÷ ${left()} decks left = true count ${signed(tc)}.`;
   content.append(title, body); box.append(content);
   $('result').replaceChildren(box);
-  $('streak').textContent = streak;
-  $('score').textContent = `${right} of ${tries}`;
+  paintScore();
+  try { localStorage.setItem(SCORE, JSON.stringify({ right, tries, streak, best })); } catch { /* fine */ }
   document.querySelectorAll('.mini .t').forEach((e) => { e.hidden = false; });
 });
 
@@ -154,3 +171,4 @@ $('shuffle').addEventListener('click', newShoe);
 document.querySelectorAll('input[name=decks]').forEach((i) => i.addEventListener('change', newShoe));
 document.querySelectorAll('input[name=mode]').forEach((i) => i.addEventListener('change', paintTrainer));
 newShoe();
+paintScore();

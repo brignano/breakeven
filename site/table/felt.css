@@ -1,0 +1,93 @@
+/* The drawn table: felt, wood, card stock, chips. It's a picture of a real
+   object, so its colours and shapes are its own and stay the same in light and
+   dark. Nothing outside the table may use them. The only literal colours in
+   site/ (CI checks).
+   The marked lines wait on brignano/design#255. */
+.rail, .card3 {
+  --felt: #17694a; /* design-exception: brignano/design#255 */
+  --felt-lit: #23875f; /* design-exception: brignano/design#255 */
+  --felt-deep: #0b3f2c; /* design-exception: brignano/design#255 */
+  --felt-print: #d9c48a; /* design-exception: brignano/design#255 */
+  --rail: #3b241a; /* design-exception: brignano/design#255 */
+  --rail-lit: #6b4633; /* design-exception: brignano/design#255 */
+  --rail-deep: #1d110c; /* design-exception: brignano/design#255 */
+  --stock: #fdfcf8; /* design-exception: brignano/design#255 */
+  --stock-edge: #d5d1c6; /* design-exception: brignano/design#255 */
+  --pip-black: #17171b; /* design-exception: brignano/design#255 */
+  --pip-red: #b3201f; /* design-exception: brignano/design#255 */
+  --back: #7d1f2a; /* design-exception: brignano/design#255 */
+  --back-line: #e6c9b8; /* design-exception: brignano/design#255 */
+  --acrylic: #0f1512; /* design-exception: brignano/design#255 */
+  --rack: #0a0a0b; /* design-exception: brignano/design#255 */
+  --rack-lit: #2c2c30; /* design-exception: brignano/design#255 */
+  --chip-red: #b3201f; /* design-exception: brignano/design#255 */
+  --chip-green: #1f6b45; /* design-exception: brignano/design#255 */
+  --chip-black: #222226; /* design-exception: brignano/design#255 */
+  --chip-white: #dcd5c4; /* design-exception: brignano/design#255 */
+  --acrylic-lit: #2a3430; /* design-exception: brignano/design#255 */
+  --stock-gap: #b9b3a4; /* design-exception: brignano/design#255 */
+  --stock-shade: #f1eee4; /* design-exception: brignano/design#255 */
+  --light: #ffffff; /* design-exception: brignano/design#255 */
+  --shade: #000000; /* design-exception: brignano/design#255 */
+}
+
+/* ── The table ── */
+.rail { flex: 1 1 auto; min-height: 350px; max-height: 600px; display: flex; padding: 13px; border-radius: 30px 30px 50% 50% / 30px 30px 17% 17%; /* design-exception: brignano/design#255 */
+  background: linear-gradient(180deg, var(--rail-lit), var(--rail) 14%, var(--rail) 78%, var(--rail-deep)); /* design-exception: brignano/design#255 */
+  box-shadow: inset 0 2px 2px color-mix(in srgb, var(--light) 28%, transparent), inset 0 -6px 10px color-mix(in srgb, var(--shade) 45%, transparent), 0 1px 2px color-mix(in srgb, var(--shade) 30%, transparent), 0 14px 28px -10px color-mix(in srgb, var(--shade) 50%, transparent); } /* design-exception: brignano/design#255 */
+.felt { position: relative; container-type: size; flex: 1; border-radius: 19px 19px 50% 50% / 19px 19px 16.5% 16.5%; overflow: hidden; /* design-exception: brignano/design#255 */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+    radial-gradient(90% 70% at 50% 42%, var(--felt-lit), var(--felt) 55%, var(--felt-deep)); /* design-exception: brignano/design#255 */
+  box-shadow: inset 0 5px 14px color-mix(in srgb, var(--shade) 60%, transparent), inset 0 0 0 1.5px color-mix(in srgb, var(--shade) 40%, transparent); } /* design-exception: brignano/design#255 */
+.print { position: absolute; left: 0; right: 0; top: 47%; translate: 0 -50%; width: min(100%, 560px); margin-inline: auto; fill: var(--felt-print); opacity: .8; } /* design-exception: brignano/design#255 */
+.print .big { font: 700 19px var(--sans); letter-spacing: 2.5px; } .print .small { font: 500 12.5px var(--sans); }
+.print .lines { fill: none; stroke: var(--felt-print); stroke-width: 1.2; opacity: .7; } /* design-exception: brignano/design#255 */
+/* Short table (most phones): the labels sit on the print, so it steps back while a hand is out. */
+@container (max-height: 400px) { .print .small { display: none; } [data-phase="play"] .print, [data-phase="over"] .print { opacity: .28; } }
+.kit { position: absolute; inset: 0 12px auto; display: flex; justify-content: space-between; align-items: flex-start; }
+.rack { margin-top: -2px; height: 24px; padding: 3px 7px 5px; display: flex; gap: 4px; border-radius: 0 0 8px 8px; background: linear-gradient(var(--rack), var(--rack-lit)); box-shadow: 0 2px 4px color-mix(in srgb, var(--shade) 45%, transparent); } /* design-exception: brignano/design#255 */
+.rack i { width: clamp(16px, 6cqw, 30px); border-radius: 3px; --c: var(--chip-red); background: linear-gradient(180deg, color-mix(in srgb, var(--shade) 45%, transparent), color-mix(in srgb, var(--light) 30%, transparent) 35%, transparent 55%, color-mix(in srgb, var(--shade) 50%, transparent)), repeating-linear-gradient(90deg, var(--c) 0 3px, color-mix(in srgb, var(--light) 75%, transparent) 3px 4px); background-color: var(--c); } /* design-exception: brignano/design#255 */
+.rack i:nth-child(2), .rack i:nth-child(5) { --c: var(--chip-green); } .rack i:nth-child(3), .rack i:nth-child(4) { --c: var(--chip-black); } .rack i:nth-child(6) { --c: var(--chip-white); } /* design-exception: brignano/design#255 */
+.tray, .shoe { position: relative; width: 46px; height: 62px; margin-top: 8px; border-radius: 6px; background: linear-gradient(160deg, var(--acrylic-lit), var(--acrylic)); box-shadow: 0 4px 8px color-mix(in srgb, var(--shade) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--light) 20%, transparent); } /* design-exception: brignano/design#255 */
+.tray i, .shoe i { position: absolute; inset: auto 6px 5px; height: 0; border-radius: 2px; background: repeating-linear-gradient(0deg, var(--stock) 0 1.5px, var(--stock-gap) 1.5px 2.5px); transition: height .4s var(--ease); } /* design-exception: brignano/design#255 */
+.tray { background: linear-gradient(160deg, color-mix(in srgb, var(--light) 16%, transparent), color-mix(in srgb, var(--shade) 35%, transparent)); } /* design-exception: brignano/design#255 */
+.shoe::after { content: ""; position: absolute; inset: auto 4px -6px; height: 9px; border-radius: 0 0 4px 4px; background: var(--back); border: 1px solid var(--stock); } /* design-exception: brignano/design#255 */
+.decks { position: absolute; margin: 0; right: 4px; top: 80px; width: 62px; white-space: pre-line; text-align: center; font: var(--weight-medium) 12px/1.2 var(--sans); color: var(--light); } /* design-exception: brignano/design#255 */
+
+.seat { position: absolute; inset-inline: 0; display: flex; justify-content: center; }
+.dealer { top: 34px; } .me { bottom: 16px; }
+.hands { display: flex; gap: 22px; } /* design-exception: brignano/design#255 */
+.hand { display: flex; flex-direction: column; align-items: center; gap: 6px; } /* design-exception: brignano/design#255 */
+.me .hand { flex-direction: column-reverse; }
+.row { display: flex; height: calc(var(--cw) * 1.42); } /* design-exception: brignano/design#255 */
+.hand { --cw: clamp(58px, min(19cqw, 20.5cqh), 104px); --lap: .5; }
+.hands.two .hand { --cw: clamp(54px, min(17cqw, 20.5cqh), 96px); --lap: .66; }
+.hand.many { --lap: .66; } .hands.two .hand.many { --lap: .76; }
+.off { opacity: .62; }
+.sum { min-height: 26px; padding: 2px 10px; border-radius: 13px; background: color-mix(in srgb, var(--shade) 58%, transparent); color: var(--light); font-size: 14px; line-height: 22px; font-weight: var(--weight-medium); white-space: nowrap; } /* design-exception: brignano/design#255 */
+.sum:empty { visibility: hidden; } .sum b { font-family: var(--mono); font-weight: 600; }
+.hand.live .sum { box-shadow: 0 0 0 2px var(--light); } /* design-exception: brignano/design#255 */
+
+.card3 { position: relative; flex: none; width: var(--cw); height: calc(var(--cw) * 1.42); perspective: 600px; } /* design-exception: brignano/design#255 */
+.card3 + .card3 { margin-left: calc(var(--cw) * var(--lap) * -1); } /* design-exception: brignano/design#255 */
+.dealer .hand:not(.many) .card3 + .card3 { margin-left: 6px; } /* design-exception: brignano/design#255 */
+.flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .35s var(--ease); }
+.down .flip { transform: rotateY(180deg); }
+.face, .bk { position: absolute; inset: 0; border-radius: calc(var(--cw) * .075); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; } /* design-exception: brignano/design#255 */
+.face { background: linear-gradient(145deg, var(--light), var(--stock) 60%, var(--stock-shade)); color: var(--pip-black); fill: currentColor; box-shadow: 0 0 0 .7px var(--stock-edge), 0 1px 1px color-mix(in srgb, var(--shade) 35%, transparent), 0 5px 9px -2px color-mix(in srgb, var(--shade) 50%, transparent); } /* design-exception: brignano/design#255 */
+.face.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */
+.bk { transform: rotateY(180deg); border: calc(var(--cw) * .06) solid var(--stock); background: repeating-linear-gradient(45deg, var(--back-line) 0 1px, transparent 1px 6px), repeating-linear-gradient(-45deg, var(--back-line) 0 1px, transparent 1px 6px), var(--back); box-shadow: 0 5px 9px -2px color-mix(in srgb, var(--shade) 50%, transparent); } /* design-exception: brignano/design#255 */
+.ix { position: absolute; left: 4%; top: 4%; width: 23%; display: grid; justify-items: center; font: 700 calc(var(--cw) * .25)/.95 var(--sans); letter-spacing: -.06em; } /* design-exception: brignano/design#255 */
+.ix svg { width: calc(var(--cw) * .17); height: calc(var(--cw) * .17); } /* design-exception: brignano/design#255 */
+.ix.b { left: auto; top: auto; right: 4%; bottom: 4%; rotate: 180deg; }
+.pips svg { position: absolute; width: 16%; aspect-ratio: 1; translate: -50% -50%; }
+.pips.one svg { width: 46%; }
+.court { position: absolute; inset: 12% 29%; border: 1px solid currentColor; border-radius: 3px; overflow: hidden; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--felt-print) 40%, transparent) 0 2px, transparent 2px 5px); } /* design-exception: brignano/design#255 */
+.court div { position: absolute; inset: 0 0 50%; display: grid; place-items: center; font: 800 calc(var(--cw) * .36)/1 var(--sans); } /* design-exception: brignano/design#255 */
+.court div + div { inset: 50% 0 0; rotate: 180deg; border-bottom: 1px solid currentColor; }
+
+@media (min-width: 900px) {
+  .rail { height: 600px; padding: 18px; border-radius: 36px 36px 50% 50% / 36px 36px 30% 30%; } .felt { border-radius: 22px 22px 50% 50% / 22px 22px 29% 29%; } /* design-exception: brignano/design#255 */
+  .dealer { top: 44px; } .me { bottom: 26px; } .rack { height: 32px; } .tray, .shoe { width: 64px; height: 84px; margin-top: 14px; } .kit { inset-inline: 26px; } .decks { right: 24px; top: 110px; width: 70px; font-size: 14px; } /* design-exception: brignano/design#255 */
+}
+@media (prefers-reduced-motion: reduce) { .flip, .tray i, .shoe i { transition: none; } }
