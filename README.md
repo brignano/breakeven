@@ -150,11 +150,11 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 `site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch and FAQ, so change both together.
 
 - `index.html` is the home page: what Breakeven is, one card per tool, and the FAQ for every tool. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
-- `pot-odds/` is the Pot odds page (the desktop app's product page).
+- `pot-odds/` is the Pot odds page (the desktop app's product page). Its screenshots open full screen with the design system's image viewer.
 - `count/` is Count cards (below).
 - `table/` is the Daily table (below).
 - Every page carries the same header (Pot odds, Count cards, Daily table, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
-- `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
+- `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`, `image-viewer.mjs`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
 - `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Two events say someone came back to play: `daily_table_done` (once a day) and `count_checked` (once per page load). Neither carries cards, moves or scores. The footer says so and links the opt-out.
 - The home page, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 

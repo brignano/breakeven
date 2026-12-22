@@ -26,3 +26,7 @@
 /* product-page.css styles `.pp-figure > img`; ours sit inside <picture>. */
 .pp-figure picture, .pp-figure img { display: block; width: 100%; height: auto; }
 .pp-figure img { border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+
+/* The page's scroll-padding already clears the sticky header (components.css);
+   product-page.css adds its own margin on top, which would overshoot. */
+.pp-chapter, .pp-close { scroll-margin-top: 0; }

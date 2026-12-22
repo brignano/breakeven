@@ -22,8 +22,9 @@ env:
   # app's colours. Bump it and replace the file together (README: "Design system").
   DESIGN_TOKENS: v0.9.0
   # The @brignano/design npm release site/design/ is copied from (tokens.css,
-  # components.css, product-page.css): every web page. Bump all three together.
-  SITE_DESIGN: 0.18.0
+  # components.css, product-page.css, image-viewer.mjs): every web page. Bump all
+  # four together.
+  SITE_DESIGN: 0.22.0
 
 jobs:
   test:
@@ -54,7 +55,7 @@ jobs:
         run: |
           tmp=$(mktemp -d)
           (cd "$tmp" && npm pack "@brignano/design@${SITE_DESIGN}" --silent >/dev/null && tar xzf brignano-design-*.tgz)
-          for f in tokens.css components.css product-page.css; do diff -u "$tmp/package/$f" "site/design/$f"; done
+          for f in tokens.css components.css product-page.css image-viewer.mjs; do diff -u "$tmp/package/$f" "site/design/$f"; done
 
   build:
     needs: test
