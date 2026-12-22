@@ -178,13 +178,16 @@ fn open_outside(app: &AppHandle, url: &Url) {
 /// freeze if a window is built inside a click or a second start. One at a time, so two
 /// quick clicks don't both build it.
 fn away(app: &AppHandle, act: impl FnOnce(&AppHandle) + Send + 'static) {
+    if app.try_state::<Breakeven>().is_none() {
+        return; // started twice in the same moment: the first copy is still opening its own window
+    }
     let app = app.clone();
     thread::spawn(move || one_at_a_time(|| act(&app)));
 }
 
 fn one_at_a_time(act: impl FnOnce()) {
     static TURN: Mutex<()> = Mutex::new(());
-    let _turn = TURN.lock().unwrap();
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     act();
 }
 
@@ -410,7 +413,8 @@ fn main() {
                     "open" => away(app, open),
                     "folder" => away(app, |app| {
                         open(app);
-                        if !app.state::<Breakeven>().paused.load(SeqCst) {
+                        let state = app.state::<Breakeven>();
+                        if !state.paused.load(SeqCst) && !state.closing.load(SeqCst) {
                             choose_folder(app);
                         }
                     }),
