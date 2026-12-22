@@ -1,6 +1,6 @@
 # Working on Breakeven
 
-Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, the Pot odds page, and Count cards and the Daily table for blackjack.
+Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, the Pot odds page, and the Daily table (which move to make) and Count cards (when to bet more) for blackjack.
 
 ## Commands
 
@@ -13,6 +13,7 @@ Breakeven is a free casino helper: a platform of tools, never only pot odds. Tod
 - **Screenshots live only in `docs/images/`.** `scripts/build-site.sh` copies them into the gitignored `_site/`. Never add a copy under `site/`.
 - **Design tokens.** `DESIGN_TOKENS` in `.github/workflows/build.yml` names the `brignano/design` release. Bumping it also means replacing `assets/tokens.css` (the desktop app's colours). The web pages use `site/design/`, pinned by `SITE_DESIGN`; bump its four files together. CI checks both. No literal colours in `site/` either, except `site/table/felt.css` (the drawn table's own colours).
 - **Daily table.** Everyone gets the same cards from the date, so a change to the shuffle, the rules or `worth()` in `site/table/blackjack.mjs` changes the day's cards for everyone. Bump `RULES` in `table.mjs` with it. There is no betting: it grades moves, not winnings (ADR 0008).
+- **Count cards shares the table.** `/count/` uses `site/table/cards.mjs`, `felt.css` and `table.css`. Check both pages after changing any of them.
 - **One header.** Every page has the same site-header, always with `tier-marketing` on it (even on tool-tier Count cards) so its height never changes; only `aria-current` moves (`tests/site.test.mjs`). A new tool goes in the header on every page and on the home page's tool cards.
 - Proposals and decisions: see `proposals/README.md` and `decisions/README.md`. Product page design: `proposals/product-page.md`, ADR 0005; the platform home and one header: ADR 0007.
 

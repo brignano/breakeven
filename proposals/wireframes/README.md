@@ -13,3 +13,4 @@ link and needs his explicit OK before the build starts.
 | Shared header and platform home (Artifact only) | #39 | [Artifact](https://claude.ai/artifact/KakZoGDPE3RYaJr9vmfHt5) | approved 2026-12-20 |
 | Daily table (playable preview, Artifact only) | #45 | [Artifact](https://claude.ai/artifact/UNPFV3FWXLeThP6BYuKiBV) | approved 2026-12-22, as built in PR 46 |
 | Daily table, explaining mistakes (the working page, in place of a wireframe) | #47 | [PR 48](https://github.com/brignano/breakeven/pull/48) | approved 2026-12-22, as built in PR 48 |
+| Count cards lessons (playable preview, Artifact only) | #54 | [Artifact](https://claude.ai/artifact/8PvfCvsDysoictWM9XBWLL) | approved 2026-12-22 |

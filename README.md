@@ -7,7 +7,7 @@
 **Know the math before you play.**
 
 Breakeven is a free casino helper. Each tool does one job:<br>
-**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions), **[Count cards](https://breakeven.brignano.io/count/)** for blackjack (in your browser), and the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), with more on the way.<br>
+**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions), the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), and **[Count cards](https://breakeven.brignano.io/count/)**, three short lessons in blackjack card counting (in your browser), with more on the way.<br>
 [breakeven.brignano.io](https://breakeven.brignano.io)
 
 [![Latest release](https://img.shields.io/github/v/release/brignano/breakeven?label=release)](https://github.com/brignano/breakeven/releases/latest)
@@ -85,15 +85,6 @@ You can also open any hand history file, or paste a hand copied from PokerStars.
 
 **[Read the full guide →](docs/usage.md)**: every input, how outs and danger cards are worked out, and what each price check and player stat means.
 
-## Count cards (blackjack)
-
-[breakeven.brignano.io/count](https://breakeven.brignano.io/count/) is a free Hi-Lo card counter that runs in your browser, on a phone or a computer. There's nothing to install.
-
-- **Live count:** pick how many decks are in the shoe, then tap **+1** (2 to 6), **0** (7 to 9) or **−1** (10 to ace) as each card lands. It shows the true count large, beside the running count and the decks left. Undo and New shoe are one tap each.
-- **Trainer:** it deals a shoe at your speed. In Practice the counts stay hidden. After every 10 cards you enter your running and true count and check yourself. Your streak, best streak and score are kept in your browser.
-
-It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Your cards and counts stay on your device.
-
 ## Daily table (blackjack)
 
 [breakeven.brignano.io/table](https://breakeven.brignano.io/table/) deals eight blackjack hands a day, and everyone starts with the same cards. It runs in your browser.
@@ -104,6 +95,15 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 - **Practice** deals as many random hands as you like, with the count shown or hidden.
 
 There's no betting and no account, and your cards and moves stay on your device.
+
+## Count cards (blackjack)
+
+[breakeven.brignano.io/count](https://breakeven.brignano.io/count/) teaches you to count cards at the same table, in your browser. The Daily table is about which move to make. Counting tells you when to bet more.
+
+- **Learn** is three short lessons. Say what each card is worth, keep the count as cards come faster, then decide when the count and the decks left make it worth betting more. A wrong answer shows you why.
+- **Counter** is for home games. Tap **+1** (2 to 6), **0** (7 to 9) or **−1** (10 to ace) as each card lands. It shows the true count, the running count, the decks left and who the cards favor. Undo and New shoe are one tap each, and your count survives a refresh.
+
+It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Your cards and counts stay on your device.
 
 ## FAQ
 
@@ -153,18 +153,18 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 - `pot-odds/` is the Pot odds page (the desktop app's product page). Its screenshots open full screen with the design system's image viewer.
 - `count/` is Count cards (below).
 - `table/` is the Daily table (below).
-- Every page carries the same header (Pot odds, Count cards, Daily table, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
+- Every page carries the same header (Pot odds, Daily table, Count cards, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
 - `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`, `image-viewer.mjs`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
 - `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Two events say someone came back to play: `daily_table_done` (once a day) and `count_checked` (once per page load). Neither carries cards, moves or scores. The footer says so and links the opt-out.
 - The home page, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 
 ### Count cards page
 
-`site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and is tested with `node --test tests/hilo.test.mjs`. `count.mjs` is the page.
+`site/count/` is the first piece of Breakeven on the web ([proposal](proposals/web-first.md)). `hilo.mjs` holds the counting maths and `lessons.mjs` what the lessons ask and say ([proposal](proposals/count-lessons.md)); both are tested with `node --test tests/*.test.mjs`. `count.mjs` is the page. It uses the Daily table's `cards.mjs`, `felt.css` and `table.css`, so a change to those shows on both pages.
 
 ### Daily table page
 
-`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/*.test.mjs`. `coach.mjs` explains each move, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
+`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/*.test.mjs`. `coach.mjs` explains each move, `cards.mjs` draws and deals the cards, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
 
 ### Docs
 

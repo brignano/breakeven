@@ -27,7 +27,7 @@ test('the current page is marked in the nav', () => {
 
 test('nav links go to pages, not sections of one page', () => {
   const hrefs = [...header(read('index.html')).matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ['/pot-odds/', '/count/', '/table/', '/#questions']);
+  assert.deepEqual(hrefs, ['/pot-odds/', '/table/', '/count/', '/#questions']);
 });
 
 test('the sitemap lists every page', () => {
