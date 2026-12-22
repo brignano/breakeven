@@ -76,6 +76,18 @@
     </div>
   </section>
 
+  <!-- Only in the tray app, which finds the hands itself. -->
+  <p id="loading" class="none" hidden>Reading your hands…</p>
+  <section id="missing" class="missing" hidden aria-labelledby="missing-title">
+    <h1 id="missing-title">We couldn’t find your hands</h1>
+    <p id="missing-why" hidden></p>
+    <p id="missing-how">In PokerStars, open <strong>Settings → Playing History → Hand History</strong> and turn on saving. If you save them somewhere else, choose that folder.</p>
+    <div class="pick">
+      <button type="button" class="btn btn-primary" id="look-again">Look again</button>
+      <button type="button" class="btn btn-secondary" id="pick-folder">Choose folder</button>
+    </div>
+  </section>
+
   <section id="result" class="result" hidden aria-label="Your review">
     <div class="top">
       <div class="segmented" role="radiogroup" aria-label="View">

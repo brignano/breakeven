@@ -1,0 +1,8 @@
+{
+  "identifier": "website",
+  "description": "The website, in the main window, may list and read hand history files and ask you to pick another folder. No other site can.",
+  "windows": ["main"],
+  "local": false,
+  "remote": { "urls": ["https://breakeven.brignano.io/*"] },
+  "permissions": ["allow-hands-list", "allow-hands-read", "allow-hands-choose"]
+}

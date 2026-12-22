@@ -19,6 +19,9 @@ body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-
 .wordmark { font-family: var(--display); font-weight: 800; letter-spacing: var(--tracking-display); }
 .site-brand { color: var(--ink); text-decoration: none; }
 
+/* In the tray app you already have the download (desktop/src/main.rs sets data-app). */
+[data-app] .site-actions, [data-app] #download { display: none; }
+
 /* Footer: brand line, a row of links, the small print. */
 .site-footer .site-footer-legal { margin-top: 0; padding-top: 0; border-top: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }

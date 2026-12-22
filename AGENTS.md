@@ -1,14 +1,16 @@
 # Working on Breakeven
 
-Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, Pot odds (the poker calculator, then the desktop app's story), Review hands (PokerStars bets worth a second look), and the Daily table (which move to make) and Count cards (when to bet more) for blackjack.
+Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a tray app (`desktop/`, Rust and Tauri) that opens the website and finds your PokerStars hands, the old desktop calculator it replaces (`breakeven.py`, one file, standard library only), and the website (`site/`): a home page listing the tools, Pot odds (the poker calculator, then the desktop app's story), Review hands (PokerStars bets worth a second look), and the Daily table (which move to make) and Count cards (when to bet more) for blackjack.
 
 ## Commands
 
 - Tests: `pip install pytest && pytest -q`
+- Tray app: `cd desktop && cargo test --features e2e` (after `sh scripts/build-site.sh`)
 - Product page, built and served locally: `sh scripts/build-site.sh && npx --yes serve _site`
 
 ## Keep docs and context in sync
 
+- **The tray app (`desktop/`) opens the live website.** People keep old copies of it, so never remove or change what `window.breakevenApp` offers (list, read, choose); only add, and check it's there first. It reads hand files only, never writes, never looks at PokerStars' window, and never reads a hand while PokerStars is open (ADR 0011). `node tests/desktop.mjs` runs it; CI does so on Windows and Mac.
 - **README and the page say the same things.** A PR that changes a feature, the FAQ, the download names or the screenshots updates `README.md` and the site together (`site/index.html` for the pitch and FAQ, `site/pot-odds/index.html` for Pot odds). The PR body lists both, or says why only one changed.
 - **Screenshots live only in `docs/images/`.** `scripts/build-site.sh` copies them into the gitignored `_site/`. Never add a copy under `site/`.
 - **Design tokens.** `DESIGN_TOKENS` in `.github/workflows/build.yml` names the `brignano/design` release. Bumping it also means replacing `assets/tokens.css` (the desktop app's colours). The web pages use `site/design/`, pinned by `SITE_DESIGN`; bump its four files together. CI checks both. No literal colours in `site/` either, except `site/table/felt.css` (the drawn table's own colours).
