@@ -92,7 +92,7 @@ You can also open any hand history file, or paste a hand copied from PokerStars.
 - **Live count:** pick how many decks are in the shoe, then tap **+1** (2 to 6), **0** (7 to 9) or **−1** (10 to ace) as each card lands. It shows the true count large, beside the running count and the decks left. Undo and New shoe are one tap each.
 - **Trainer:** it deals a shoe at your speed. In Practice the counts stay hidden. After every 10 cards you enter your running and true count and check yourself. Your streak, best streak and score are kept in your browser.
 
-It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Nothing you tap leaves your device.
+It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table. Your cards and counts stay on your device.
 
 ## Daily table (blackjack)
 
@@ -103,7 +103,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 - **A reason to come back.** Your streak, best streak and accuracy are kept in your browser, and you can copy your result to send to a friend.
 - **Practice** deals as many random hands as you like, with the count shown or hidden.
 
-There's no betting, no account, and nothing leaves your device.
+There's no betting and no account, and your cards and moves stay on your device.
 
 ## FAQ
 
@@ -117,7 +117,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 No. There's no betting and nothing to win or buy. You're scored on whether each move was right, not on how the cards fell.
 
 **Does it send my hands anywhere?**
-No. The Pot odds app makes no network connections at all, and nothing you tap in Count cards or the Daily table leaves your device.
+No. The Pot odds app makes no network connections at all, and your cards, counts and moves in Count cards and the Daily table stay on your device. The website only counts visits, and that someone finished a Daily table or checked a count.
 
 **Does Pot odds account for implied odds or reads?**
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
@@ -155,6 +155,7 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 - `table/` is the Daily table (below).
 - Every page carries the same header (Pot odds, Count cards, Daily table, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
 - `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
+- `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Two events say someone came back to play: `daily_table_done` (once a day) and `count_checked` (once per page load). Neither carries cards, moves or scores. The footer says so and links the opt-out.
 - The home page, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 
 ### Count cards page

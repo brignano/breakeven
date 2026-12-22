@@ -34,3 +34,21 @@ test('the sitemap lists every page', () => {
   const map = read('sitemap.xml');
   for (const u of ['/', '/pot-odds/', '/count/', '/table/']) assert.ok(map.includes(`<loc>https://breakeven.brignano.io${u}</loc>`), u);
 });
+
+test('every page counts visits, and every footer says so with a way out', () => {
+  for (const p of Object.keys(pages)) assert.ok(read(p).includes('<script src="/visits.js"></script>'), p);
+  for (const p of Object.keys(pages).filter((p) => p !== '404.html')) assert.match(read(p), /counts visits with Google Analytics[\s\S]*?https:\/\/brignano\.io\/api\/visits\?count=off/, p);
+});
+
+test('visits.js sends nothing off the public site or from an opted-out browser', () => {
+  const run = (hostname, cookie) => {
+    const added = [];
+    const window = {};
+    new Function('window', 'location', 'document', read('visits.js'))(window, { hostname }, { cookie, createElement: () => ({}), head: { append: (s) => added.push(s.src) } });
+    return added.length;
+  };
+  assert.equal(run('breakeven.brignano.io', ''), 1);
+  assert.equal(run('breakeven.brignano.io', '_ga=1; visits=off'), 0);
+  assert.equal(run('preview.workers.dev', ''), 0);
+  assert.equal(run('localhost', ''), 0);
+});
