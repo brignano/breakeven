@@ -53,10 +53,14 @@ let right = 0;
 let tries = 0;
 let streak = 0;
 let best = 0;
-try {
-  const saved = JSON.parse(localStorage.getItem(SCORE) || 'null');
-  if (saved && [saved.right, saved.tries, saved.streak, saved.best].every(Number.isInteger)) ({ right, tries, streak, best } = saved);
-} catch { /* storage blocked: start fresh */ }
+// Read again before each check: another tab may have added to it.
+function loadScore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORE) || 'null');
+    if (saved && [saved.right, saved.tries, saved.streak, saved.best].every(Number.isInteger)) ({ right, tries, streak, best } = saved);
+  } catch { /* storage blocked: start fresh */ }
+}
+loadScore();
 function paintScore() {
   $('streak').textContent = streak;
   $('best').textContent = best;
@@ -147,6 +151,7 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
 $('check').addEventListener('click', () => {
   const tc = trueCount(running, left());
   const ok = guess.rc === running && guess.tc === tc;
+  loadScore();
   tries++;
   if (ok) { right++; streak++; best = Math.max(best, streak); } else streak = 0;
   const box = document.createElement('div'); box.className = ok ? 'msg msg-success' : 'msg msg-danger';

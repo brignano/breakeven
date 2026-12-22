@@ -2,7 +2,7 @@
 // anywhere. Rules, odds and the shoe are in blackjack.mjs.
 import * as bj from './blackjack.mjs';
 import { cardName, handName, why } from './coach.mjs';
-import { back, keyOf, noon, stats, streak } from './days.mjs';
+import { back, keyOf, noon, record, stats, streak } from './days.mjs';
 import { signed, decksLeft } from '../count/hilo.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -16,8 +16,9 @@ const NAME = { h: 'hit', s: 'stand', d: 'double', p: 'split' };
 // it. done is that day's score. Bump RULES when blackjack.mjs changes how a
 // saved log would play out: an unfinished table then starts again.
 const KEY = 'breakeven.table', RULES = 1;
-let mem = { days: {} };
-try { const m = JSON.parse(localStorage.getItem(KEY)); if (m?.days) mem = m; } catch { /* blocked: play without it */ }
+let mem = { days: {} }, log = [];
+// Read again before every use: another tab may have finished a day since.
+const load = () => { try { const m = JSON.parse(localStorage.getItem(KEY)); if (m?.days) mem = m; } catch { /* blocked: play without it */ } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch { /* fine */ } };
 
 // The date this table was dealt for. It stays put if you play past midnight, so
@@ -32,7 +33,7 @@ const cards = new Map(); // card id -> element, so cards move instead of redrawi
 function open() {
   timers.forEach(clearTimeout); timers = []; busy = false; said = 0;
   $('dealer').replaceChildren(); $('me').replaceChildren(); cards.clear();
-  day = noon(new Date());
+  day = noon(new Date()); log = []; load();
   const key = keyOf(day);
   if (mode === 'daily') {
     const shoe = bj.daily(key);
@@ -40,7 +41,8 @@ function open() {
     for (const k in mem.days) if (k !== key) delete mem.days[k].log; // only today needs its moves
     const saved = mem.days[key];
     if (saved && saved.rules !== RULES && !saved.done) delete mem.days[key];
-    for (const m of mem.days[key]?.log || []) t.play(m);
+    log = [...(mem.days[key]?.log || [])];
+    for (const m of log) t.play(m);
   } else {
     const r = Math.random() * 1e9 | 0;
     t = bj.table('free', (n) => bj.shuffled(r + n));
@@ -53,9 +55,10 @@ function move(m) {
   const was = g.phase;
   if (!t.play(m)) return;
   if (mode === 'daily') {
-    const d = mem.days[keyOf(day)] ||= { rules: RULES, log: [] };
-    d.log.push(m);
-    if (g.phase === 'done') d.done = { right: g.right, calls: g.calls, counts: g.counts.filter((c) => c.ok).length };
+    log.push(m); load();
+    const entry = { rules: RULES, log };
+    if (g.phase === 'done') entry.done = { right: g.right, calls: g.calls, counts: g.counts.filter((c) => c.ok).length };
+    mem.days = record(mem.days, keyOf(day), entry);
     save();
   }
   if (m === 'n') said = 0;

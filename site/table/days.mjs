@@ -23,3 +23,9 @@ export function stats(days) {
   const right = done.reduce((a, [, v]) => a + v.done.right, 0), calls = done.reduce((a, [, v]) => a + v.done.calls, 0);
   return { days: done.length, best, pct: calls ? Math.round((100 * right) / calls) : 0 };
 }
+
+// Adds this table's progress to what's saved now, which another tab may have
+// changed since. A finished day is never replaced by one still being played.
+export function record(days, key, entry) {
+  return days[key]?.done && !entry.done ? days : { ...days, [key]: entry };
+}

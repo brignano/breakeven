@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { odds, total, val } from '../site/table/blackjack.mjs';
 import { handName, why, wins } from '../site/table/coach.mjs';
-import { back, keyOf, noon, stats, streak } from '../site/table/days.mjs';
+import { back, keyOf, noon, record, stats, streak } from '../site/table/days.mjs';
 
 const say = (hand, up) => {
   const cards = hand.split(' ').map((r) => [r, 's']);
@@ -64,4 +64,11 @@ test('totals: best streak, days played, share of right moves', () => {
   const days = { '2027-1-30': done, '2027-1-31': done, '2027-2-1': done, '2027-2-5': { done: { right: 3, calls: 10 } }, '2027-2-6': { log: ['n'] } };
   assert.deepEqual(stats(days), { days: 4, best: 3, pct: 75 });
   assert.deepEqual(stats({}), { days: 0, best: 0, pct: 0 });
+});
+
+test('saving a day keeps what another tab saved', () => {
+  const now = { '2027-1-4': done, '2027-1-5': done }, playing = { log: ['n'] };
+  assert.deepEqual(record(now, '2027-1-6', playing), { ...now, '2027-1-6': playing });
+  assert.equal(record(now, '2027-1-5', playing), now); // finished in another tab: it stays finished
+  assert.deepEqual(record({ '2027-1-5': playing }, '2027-1-5', done), { '2027-1-5': done });
 });
