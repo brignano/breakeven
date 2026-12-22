@@ -59,7 +59,7 @@ Every release is built in public from this repository by GitHub Actions ([`build
 
 ## Review your hands in your browser
 
-[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) reads your PokerStars hand histories on your device. Choose the folder PokerStars keeps them in (the page tells you where), or a few files.
+[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) reads your PokerStars hand histories on your device. Close PokerStars first, because [its rules](docs/usage.md#playing-by-the-rules) ban tools like this one while it's open. Then choose the folder PokerStars keeps them in (the page tells you where), or a few files.
 
 - **Your bets** starts with the calls and folds worth a second look, costliest first, with what you paid and how often you'd win. **Every bet** shows the rest. Tap one to open it in Pot odds.
 - **Players** says how everyone at your table plays and what to do about it, from every hand you opened that they were in. Under 20 hands is too early to tell.
@@ -79,7 +79,7 @@ The **+BB / −BB** buttons step amounts a big blind at a time, and **New hand**
 
 ## Review sessions in the desktop app
 
-Leave Breakeven open while you play, or open it afterwards. It finds PokerStars' hand history folder on its own and keeps count: *Tracking PokerStars · 42 hands this session*. Click **Review session**.
+Open Breakeven after you play, once PokerStars is closed ([why](docs/usage.md#playing-by-the-rules)). It finds PokerStars' hand history folder on its own and shows what you played: *Tracking PokerStars · 42 hands this session*. Click **Review session**.
 
 **Your spots** lists every time you faced a bet and checks the price you paid. Select a row to load that exact spot into the calculator.
 
@@ -122,7 +122,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 ## FAQ
 
 **Is Pot odds allowed on PokerStars?**
-The Pot odds page is for practice and for going over hands later: many poker sites ban software that advises you *during* a hand. Review hands and the desktop app only read finished hands from the files PokerStars writes itself. They never read the PokerStars window or memory, and never look at a hand in progress. Trackers built on your own hand histories are a long-accepted category, but Breakeven isn't on PokerStars' list of approved tools, so check their current rules before keeping either open beside a real-money table. If in doubt, review after you play. [More on playing by the rules](docs/usage.md#playing-by-the-rules).
+Not while PokerStars is open. [Its rules](https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt02c85850f029e8fb/tpt-reference-guide.pdf) ban tools that analyze your hands or tell you what to do while its software is running, even if you aren't at a table, and it can warn players who have one open. Close PokerStars first, then use Pot odds, Review hands or the desktop app. Review hands and the desktop app only read finished hands from the files PokerStars writes itself. They never read the PokerStars window or memory, and never look at a hand in progress. [More on playing by the rules](docs/usage.md#playing-by-the-rules).
 
 **Can I use Count cards at a casino?**
 It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.

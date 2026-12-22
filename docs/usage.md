@@ -15,7 +15,7 @@ The full guide. For a quick tour, see the [README](../README.md).
 Your hand stays in your browser. **New hand** clears the cards and amounts. 
 ## Reviewing your hands in your browser
 
-[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) opens the hand histories PokerStars saves on your computer (see [where they are](#tracking-your-pokerstars-hands)). Hold'em hands only, in English.
+[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) opens the hand histories PokerStars saves on your computer (see [where they are](#tracking-your-pokerstars-hands)). Close PokerStars first ([why](#playing-by-the-rules)). Hold'em hands only, in English.
 
 - **Choose your folder** reads every `.txt` file in it and the folders inside. The folder is hidden on both systems. On Windows, paste its path into the box at the bottom of the window. On a Mac, press Command, Shift and G, then paste. **Choose files** opens just the ones you pick. Your browser may call this an upload, but nothing leaves your device.
 - **Your bets** uses the same [price checks](#your-spots) as the desktop app, in plainer words. *Folding gave up a good price* and *This call cost too much* are worth a look. *This river call cost too much* is a plain mistake, because no cards were left to come. The costliest come first. Tap a bet to open it in Pot odds.
@@ -53,12 +53,12 @@ The verdict uses pot odds alone. It doesn't count implied odds (what you could w
 
 ## Tracking your PokerStars hands
 
-Start Breakeven and it keeps track for you. PokerStars saves each hand to a text file a few seconds after the hand ends, and Breakeven picks those files up every few seconds from where PokerStars keeps them:
+Start Breakeven after you play, once PokerStars is closed ([why](#playing-by-the-rules)). PokerStars saves each hand to a text file, and Breakeven picks those files up from where PokerStars keeps them:
 
 - **Windows:** `%LOCALAPPDATA%\PokerStars\HandHistory\<your name>`
 - **Mac:** `~/Library/Application Support/PokerStars/HandHistory/<your name>`
 
-The line under the title shows what it has: *Tracking PokerStars · 42 hands this session · 3,180 in your history*. Hands from the 12 hours before you opened the app count as this session too, so you can play first and open Breakeven afterwards. If it says the folder wasn't found, turn on **Settings → Playing History → Hand History** in PokerStars. To use a different folder, start Breakeven with `BREAKEVEN_HAND_HISTORY=/path/to/folder`.
+The line under the title shows what it has: *Tracking PokerStars · 42 hands this session · 3,180 in your history*. Hands from the 12 hours before you opened the app count as this session. If it says the folder wasn't found, turn on **Settings → Playing History → Hand History** in PokerStars. To use a different folder, start Breakeven with `BREAKEVEN_HAND_HISTORY=/path/to/folder`.
 
 Click **Review session** to see the session's hands. You can also use **Open file…** for any hand history file, or copy a hand from PokerStars and click **Paste hand**.
 
@@ -94,4 +94,4 @@ Under 20 hands, the numbers are mostly noise, so the player is greyed out and ma
 
 Review hands and the desktop app read only finished hands from the files PokerStars itself writes, and the Pot odds page reads nothing but what you type and tap. Breakeven never reads the PokerStars window, its memory, or its logs, and it never looks at a hand while it's being played.
 
-Poker sites ban software that advises you during a hand (real-time assistance), and they close accounts for it. Trackers that build player stats from your own hand histories are a long-standing, accepted category, but PokerStars keeps its own list of approved tools, and Breakeven isn't on it. Before you keep Breakeven open beside a real-money table, check PokerStars' current rules on third-party tools. If in doubt, review after you play.
+Close PokerStars before you open Breakeven. [PokerStars' rules for outside tools](https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt02c85850f029e8fb/tpt-reference-guide.pdf), updated in September 2026, ban tools that analyze hand histories or tell you what to do while its software is open. They go by whether PokerStars is running, not whether you're at a table, and they say players can be warned even when that part of a tool is switched off. Other poker sites ban advice during a hand (real-time assistance) and close accounts for it, so check their rules too.
