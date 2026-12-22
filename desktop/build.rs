@@ -18,6 +18,9 @@ fn copy(from: &Path, to: &Path) {
 
 fn main() {
     let dist = Path::new("dist");
+    // Collected afresh every time (a missing file always counts as changed), because test
+    // and release builds share this folder and need different pages.
+    println!("cargo:rerun-if-changed=always");
     let _ = fs::remove_dir_all(dist);
     if env::var_os("CARGO_FEATURE_E2E").is_some() {
         copy(Path::new("../_site"), dist); // run scripts/build-site.sh first
