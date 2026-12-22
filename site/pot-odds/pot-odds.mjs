@@ -39,6 +39,8 @@ function drawTable(pot) {
     if (b.dataset.card !== String(c)) {
       b.replaceChildren(c === null ? SHORT[i] : cardEl(parts(c)));
       b.firstElementChild?.setAttribute('aria-hidden', 'true'); // the label names the card
+      // Draw the ranks from CSS: as text, "KKKK" is what voice control takes the button to be called.
+      for (const e of b.querySelectorAll('.ix b, .court div')) { e.dataset.rank = e.textContent; e.textContent = ''; }
     }
     b.dataset.card = c;
   });

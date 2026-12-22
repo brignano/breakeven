@@ -27,6 +27,7 @@
 .slot:nth-child(4), .slot:nth-child(5) { margin-left: clamp(2px, 1cqw, 10px); } /* design-exception: brignano/design#255 */
 .slot { flex: none; width: var(--size); height: calc(var(--size) * 1.42); padding: 0; border: 0; border-radius: calc(var(--size) * .1); background: none; cursor: pointer; } /* design-exception: brignano/design#255 */
 .slot .card3 { --cw: var(--size); pointer-events: none; } /* design-exception: brignano/design#255 */
+.slot [data-rank]::before { content: attr(data-rank) / ""; }
 .slot.empty { border: 1.5px dashed var(--felt-print); background: color-mix(in srgb, var(--shade) 25%, transparent); color: var(--light); font: var(--weight-medium) var(--text-xs)/1.1 var(--sans); } /* design-exception: brignano/design#255 */
 .slot.next { border: 2px solid var(--light); } /* design-exception: brignano/design#255 */
 .slot:focus-visible { outline: 3px solid var(--light); outline-offset: 2px; } /* design-exception: brignano/design#255 */
