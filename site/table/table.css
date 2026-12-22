@@ -22,6 +22,14 @@
 .coach h2 { margin: 0; font-size: var(--text-lg); line-height: 1.35; display: flex; align-items: center; gap: var(--space-2); }
 .coach h2 svg { width: 18px; height: 18px; flex: none; } .coach .ok { color: var(--success-ink); } .coach .miss { color: var(--attention-ink); }
 .coach p { margin: 2px 0 0; color: var(--ink-soft); line-height: 1.45; }
+.coach p + p { margin-top: var(--space-2); }
+.bars { margin: var(--space-3) 0 0; display: grid; gap: var(--space-1); }
+.bars div { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; } .bars dt { font-size: var(--text-sm); color: var(--ink-soft); }
+.bars dd { margin: 0; position: relative; padding: var(--space-1) var(--space-2); font-size: var(--text-sm); color: var(--ink); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface-hover); }
+.bars i { position: absolute; inset: 0 auto 0 0; background: var(--line-strong); } .bars div:first-child i { background: var(--success-line); }
+.bars dd > span { position: relative; }
+.coach .rule-of { margin-top: var(--space-3); color: var(--ink); }
+.terms { margin: 0; } .terms div + div { margin-top: var(--space-3); } .terms dt { font-weight: var(--weight-semibold); color: var(--ink); } .terms dd { margin: 0; }
 .acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); min-height: 52px; }
 .acts .btn { min-height: 52px; font-size: var(--text-lg); padding-inline: var(--space-1); touch-action: manipulation; }
 .acts .wide { grid-column: 1 / -1; } .acts .half { grid-column: span 2; }

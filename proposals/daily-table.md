@@ -1,6 +1,6 @@
 # A daily table people come back to
 
-Status: done · Issue: #45 · ADR: [0008](../decisions/0008-daily-table-grades-moves.md)
+Status: done · Issues: #45, #47 · ADR: [0008](../decisions/0008-daily-table-grades-moves.md)
 
 ## Why
 
@@ -8,7 +8,7 @@ Count cards has a trainer, but nothing brings you back: its streak was lost on r
 
 ## What it is
 
-A page at `/table/`. Eight blackjack hands, the same starting cards for everyone that day. Each move is graded as you make it, with the reason and what a mistake costs on a $10 bet. Two Hi-Lo count checks. At the end: right moves, counts, the mistakes worth remembering, your streak, and a result to copy. A Practice switch deals random hands without end.
+A page at `/table/`. Eight blackjack hands, the same starting cards for everyone that day. Each move is graded as you make it. After a wrong one the hand waits on an explanation for beginners. Two Hi-Lo count checks, if you turn them on. At the end: right moves, counts, the mistakes worth remembering, your streak, and a result to copy. A Practice switch deals random hands without end.
 
 Tried first as a playable preview: [Breakeven daily table](https://claude.ai/artifact/UNPFV3FWXLeThP6BYuKiBV).
 
@@ -18,6 +18,9 @@ Tried first as a playable preview: [Breakeven daily table](https://claude.ai/art
 - **Shoes worth playing.** Of the shuffles a date can give, the first one is used where no hand is over before it starts and at least six make you think.
 - **Graded by odds, not a lookup.** `blackjack.mjs` works out the value of every move, treating each draw as a fresh deck. The tests check all 280 cells of the published chart. Moves within a penny per dollar both count as right.
 - **Kept in the browser.** The day's moves are saved as you make them, so a refresh picks up where you were. Nothing is sent anywhere.
+
+- **Mistakes teach one rule.** The coach says what was wrong with your move, why the other is better, how often each wins (or loses, when they win about equally), and the rule of thumb for that spot. The tests check every rule and every comparison against the odds, for all hands of two or three cards.
+- **The count quiz is off until you turn it on.** Someone learning the moves shouldn't be asked to count as well. A table already under way keeps the choice it started with.
 
 ## Limits we keep
 

@@ -85,7 +85,8 @@ export const daily = (key) => { for (let k = 0; ; k++) { const s = shuffled(hash
 
 // ── One session at the table. Every change goes through play(move). ──
 // Moves: n next, h hit, s stand, d double, p split, c<number> count, cx skip.
-export function table(mode, shoeFor) {
+// quiz: stop for a count check after hands 4 and 8.
+export function table(mode, shoeFor, quiz = true) {
   const g = { mode, phase: 'intro', shoeNo: 0, i: -1, hand: null, results: [], counts: [], running: 0, seen: 0, right: 0, calls: 0 };
   let shoe = shoeFor(0), front, back, extra;
   const see = (c) => { g.running += tag(c[0]); g.seen++; return c; };
@@ -133,8 +134,8 @@ export function table(mode, shoeFor) {
   };
   const play = (m) => {
     if (m === 'n') {
-      if (g.phase === 'over' && mode === 'daily' && (g.i + 1) % 4 === 0) g.phase = 'count';
-      else if (g.phase === 'counted' && g.i + 1 === DAILY_HANDS) g.phase = 'done';
+      if (g.phase === 'over' && mode === 'daily' && quiz && (g.i + 1) % 4 === 0) g.phase = 'count';
+      else if (mode === 'daily' && ['over', 'counted'].includes(g.phase) && g.i + 1 === DAILY_HANDS) g.phase = 'done';
       else if (['intro', 'over', 'counted'].includes(g.phase)) deal();
       return true;
     }
@@ -161,3 +162,21 @@ export function table(mode, shoeFor) {
   };
   return { g, play, moves };
 }
+
+// ── How often a move wins the hand outright, playing on well after it. ──
+// Ties aren't wins. Hit, stand and double only.
+const standWins = (t, up) => { const d = dealer(up); return t > 21 ? 0 : Object.keys(d).reduce((a, k) => a + (k === 'bust' || +k < t ? d[k] : 0), 0); };
+const hitWins = (t, s, up) => once(`w${t}${s}${up}`, () => P.reduce((a, [v, p]) => {
+  const [n, m] = add(t, s, v);
+  return a + p * (n >= 21 || stand(n, up) >= hit(n, m, up) ? standWins(n, up) : hitWins(n, m, up));
+}, 0));
+export const wins = (cards, up, move) => {
+  const [t, s] = total(cards), u = val(up);
+  if (move === 's') return standWins(t, u);
+  return move === 'h' ? hitWins(t, s, u) : P.reduce((a, [v, p]) => a + p * standWins(add(t, s, v)[0], u), 0);
+};
+// How often it loses: whatever is left after wins and ties. Winning, losing and
+// tying are worth 1, -1 and 0, so losses are the wins less what the move is worth.
+export const losses = (cards, up, move) => wins(cards, up, move) - odds(cards, up, false)[move] / (move === 'd' ? 2 : 1);
+// How often the next card takes this hand over 21.
+export const busts = (cards) => { const [t, s] = total(cards); return P.reduce((a, [v, p]) => a + (add(t, s, v)[0] > 21 ? p : 0), 0); };
