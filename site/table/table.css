@@ -56,6 +56,7 @@
 @media (min-width: 900px) {
   .page { max-width: 72rem; min-height: 0; padding: var(--space-5) var(--space-4) var(--space-7); display: grid; grid-template: "table title" auto "table track" auto "table coach" auto "table acts" auto "table how" 1fr / minmax(0, 1fr) 21rem; gap: var(--space-4) var(--space-6); }
   .title { grid-area: title; } .title h1 { font-size: var(--text-2xl); } .track, .countbar { grid-area: track; } .coach { grid-area: coach; min-height: 104px; } .acts { grid-area: acts; } .how { grid-area: how; }
+  #quizbar { margin-top: var(--space-7); } /* same row as the hand numbers, below them */
   .rail, .result { grid-area: table; }
   .acts .kbd { display: inline-block; } .acts .btn:not(.wide) { grid-column: span 2; } .result { max-width: 40rem; }
 }

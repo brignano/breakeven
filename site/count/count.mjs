@@ -155,7 +155,7 @@ function show() {
   document.querySelector(`[name=view][value=${learn ? 'learn' : 'counter'}]`).checked = true;
   $('track').hidden = !learn; $('setup').hidden = $('note').hidden = learn;
   $('sub').textContent = learn ? 'Three short lessons' : 'Tap each card as it lands';
-  if (learn) begin(step); else { delete $('play').dataset.lesson; locked = false; three('tap'); counter(); }
+  if (learn) begin(step); else { save(LEARN, { ...load(LEARN), view, passed }); delete $('play').dataset.lesson; locked = false; three('tap'); counter(); }
 }
 
 const DO = {
