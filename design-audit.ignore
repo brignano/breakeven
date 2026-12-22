@@ -8,3 +8,5 @@ proposals/
 # Vendored copies of @brignano/design (desktop app colours and the site's design/)
 assets/tokens.css
 site/design/
+# The drawn blackjack table: a picture, not interface. Goes when brignano/design#255 closes.
+site/table/felt.css
