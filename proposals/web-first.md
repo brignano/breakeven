@@ -20,7 +20,7 @@ flowchart LR
 - **One header.** Each tool gets its own path (`/count/`, `/pot-odds/`) under one shared site-header, and the home page lists every tool. (This replaced the app-shell sidebar first planned here: ADR 0007, #39.)
 - **Tray app (phase 4).** An icon beside the clock (menu bar on a Mac), built with Tauri. Its window opens the live website, and only that website can ask it for hand history files (ADR 0011). This replaces the paired localhost bridge first planned here.
 - **Finding the hands.** The app looks in the places PokerStars normally uses, then for the folder set in PokerStars' own settings file. It asks only when neither has hands, and remembers the answer.
-- **While PokerStars is open,** Breakeven closes itself, because [PokerStars' rules](https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt02c85850f029e8fb/tpt-reference-guide.pdf) ban hand analysis tools while its software runs. It checks the list of running programs, never PokerStars' window.
+- **While PokerStars is open,** Breakeven closes itself unless the player turned on "Stay open with PokerStars", because [PokerStars' rules](https://cms.rationalcdn.com/v3/assets/blteecf9626d9a38b03/blt02c85850f029e8fb/tpt-reference-guide.pdf) ban hand analysis tools while its software runs. The setting is off at first and behind a warning, and it only keeps the icon: no hand is graded until PokerStars closes. The app checks the list of running programs, never PokerStars' window.
 - **Folder choice before the tray.** You choose the hand history folder or some files each time, with the browser's ordinary folder input, which works in Chrome, Edge, Firefox and Safari. Chrome's newer folder picker (File System Access API), planned here first, could have remembered the folder, but it [refuses](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc) everything inside `%LOCALAPPDATA%` and `~/Library`, which is where PokerStars keeps hands (#59). Remembering and following the folder is the tray app's job.
 
 ## Phases
@@ -34,5 +34,5 @@ flowchart LR
 ## Limits we keep
 
 - Breakeven never reads casino or poker-client windows, screens or sites. It only reads hand history files the client already wrote, after hands finish.
-- Poker sites ban real-time assistance. PokerStars' rules (September 2026) go further and ban analyzing hand histories while its software is open, so the tray app closes then.
+- Poker sites ban real-time assistance. PokerStars' rules (September 2026) go further and ban analyzing hand histories while its software is open, so the tray app closes then, or pauses if the player chose to keep it open.
 - Counting cards with a device is banned at many casino tables. Count cards says it's for home games and practice.
