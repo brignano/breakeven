@@ -1,6 +1,6 @@
 # A daily table people come back to
 
-Status: building · Issue: #45 · ADR: [0008](../decisions/0008-daily-table-grades-moves.md)
+Status: done · Issue: #45 · ADR: [0008](../decisions/0008-daily-table-grades-moves.md)
 
 ## Why
 

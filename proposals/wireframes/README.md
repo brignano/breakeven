@@ -11,4 +11,4 @@ link and needs his explicit OK before the build starts.
 |---|---|---|---|
 | [Count cards](count-cards.html) (Live count, Trainer) | #35 | [Artifact](https://claude.ai/artifact/S5BKapLD1rgDRoBVEmmCyp) | approved 2026-12-20 |
 | Shared header and platform home (Artifact only) | #39 | [Artifact](https://claude.ai/artifact/KakZoGDPE3RYaJr9vmfHt5) | approved 2026-12-20 |
-| Daily table (playable preview, Artifact only) | #45 | [Artifact](https://claude.ai/artifact/UNPFV3FWXLeThP6BYuKiBV) | Anthony called it "very neat" 2026-12-22; built for review in PR 46, his OK on the design is his merge there |
+| Daily table (playable preview, Artifact only) | #45 | [Artifact](https://claude.ai/artifact/UNPFV3FWXLeThP6BYuKiBV) | approved 2026-12-22, as built in PR 46 |
