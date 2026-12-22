@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" class="tier-marketing">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pot odds: equity calculator for Texas Hold'em · Breakeven</title>
-<meta name="description" content="A free pot odds and equity calculator for Texas Hold'em that also reviews your PokerStars sessions.">
+<title>Pot odds: should you call? Poker calculator · Breakeven</title>
+<meta name="description" content="Should you call? A free poker calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
 <link rel="canonical" href="https://breakeven.brignano.io/pot-odds/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breakeven">
 <meta property="og:title" content="Pot odds with Breakeven: know the price of every call">
-<meta property="og:description" content="A free pot odds and equity calculator for Texas Hold'em that also reviews your PokerStars sessions.">
+<meta property="og:description" content="Should you call? A free poker calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
 <meta property="og:url" content="https://breakeven.brignano.io/pot-odds/">
 <meta property="og:image" content="https://breakeven.brignano.io/images/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -24,10 +24,12 @@
 <link rel="stylesheet" href="/design/components.css">
 <link rel="stylesheet" href="/design/product-page.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/table/felt.css">
 <link rel="stylesheet" href="pot-odds.css">
+<script type="module" src="pot-odds.mjs"></script>
 <script src="/visits.js"></script>
 </head>
-<body class="pp">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- The one Breakeven header (issue 39). Same markup on every page, always marketing tier so its height never changes; only aria-current moves. -->
 <header class="site-header tier-marketing">
@@ -48,48 +50,52 @@
 </header>
 
 <main id="main">
-  <section class="pp-hero" data-layout="split">
-    <div class="pp-wrap">
-      <div class="pp-hero-head">
-        <span class="pp-status" data-state="open">Poker · Free for Windows and Mac</span>
-        <h1 class="pp-thesis">Know the price of every call.</h1>
+  <section class="calc" id="calculator" aria-labelledby="calc-title">
+    <div class="calc-title"><h1 id="calc-title">Pot odds</h1><p>Should you call? Put your hand on the table and find out.</p></div>
+    <div class="rail" role="group" aria-label="Poker table"><div class="felt">
+      <div class="oval"></div>
+      <div id="seats" aria-hidden="true"></div>
+      <div class="potline"><div class="chips" id="chips" aria-hidden="true"></div><div class="sum" id="potsum">Pot</div></div>
+      <div class="board" id="board"></div>
+      <div class="mine" id="mine"></div>
+    </div></div>
+    <div class="deckbox" role="group" aria-labelledby="deckhead">
+      <div class="deckhead"><h2 id="deckhead">Pick your cards</h2><span id="deckhint">Tap a card to put it on the table</span></div>
+      <div class="deck" id="deck"></div>
+    </div>
+    <div class="panel">
+      <div class="verdict" id="verdict" data-state="ask" aria-live="polite"><h2>Pick your two cards</h2><p>Then type the pot and what it costs to call.</p></div>
+      <button type="button" class="btn btn-secondary" id="example" hidden>Show me an example</button>
+      <noscript><p class="msg msg-attention">The calculator needs JavaScript to deal the cards.</p></noscript>
+      <div class="pair">
+        <div><label for="pot">Pot, with their bet</label><div class="stepper"><button type="button" data-step="pot:-1" aria-label="Pot down one big blind">−</button><input id="pot" inputmode="decimal" autocomplete="off" placeholder="0"><button type="button" data-step="pot:1" aria-label="Pot up one big blind">+</button></div></div>
+        <div><label for="call">You have to call</label><div class="stepper"><button type="button" data-step="call:-1" aria-label="Call down one big blind">−</button><input id="call" inputmode="decimal" autocomplete="off" placeholder="0"><button type="button" data-step="call:1" aria-label="Call up one big blind">+</button></div></div>
       </div>
-      <figure class="pp-media">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/images/calculator-dark.png">
-          <img src="/images/calculator-light.png" width="1456" height="1670" data-zoom-title="The calculator" fetchpriority="high" alt="Breakeven with A♥K♥ on a Q♥7♥2♣ flop, facing 20 into 60: a green CALL verdict at 74% equity against 25% needed, with the 15 outs highlighted green in the deck">
-        </picture>
-      </figure>
-      <div class="pp-hero-body">
-        <p class="pp-subhead">A free pot odds and equity calculator for Texas Hold'em that also reviews your PokerStars sessions. Enter the pot and the bet, and it tells you instantly whether calling pays.</p>
-        <p class="pp-actions"><a class="pp-button" href="#download">Download</a><a class="pp-button is-secondary" href="https://github.com/brignano/breakeven">View on GitHub</a></p>
-        <p class="pp-note">Windows · Mac with Apple Silicon (M1 and later) · No account, no internet connection.</p>
+      <div class="pair">
+        <div role="group" aria-labelledby="against"><span class="lbl" id="against">Players against you</span><div class="stepper"><button type="button" id="fewer" aria-label="One player fewer">−</button><output id="opponents">1</output><button type="button" id="more" aria-label="One player more">+</button></div></div>
+        <button type="button" class="btn btn-primary" id="fresh">New hand</button>
+      </div>
+      <div class="how">
+        <details class="disclosure"><summary>How does it decide?</summary>
+          <p>It plays your hand out 5,000 times against random cards to see how often you win. Then it compares that with the price: calling $20 to win $60 pays if you win at least 25% of the time. People who bet usually hold better than random cards, so treat a close call as a maybe.</p>
+        </details>
+        <details class="disclosure"><summary>Set the big blind</summary>
+          <label for="blind">The − and + buttons move the pot and the call by this much.</label>
+          <div class="stepper"><input id="blind" inputmode="decimal" autocomplete="off" placeholder="1"></div>
+        </details>
+        <p>For practice and going over hands later. Many poker sites ban tools that advise you during a hand, so check the rules before using it at a real-money table.</p>
       </div>
     </div>
   </section>
 
+  <div class="pp tier-marketing">
   <ol class="pp-story">
-    <li class="pp-chapter" id="calculator">
-      <div class="pp-wrap">
-        <p class="pp-label">The calculator</p>
-        <div class="pp-chapter-body">
-          <h2>A verdict, not a formula.</h2>
-          <p>Type the pot and what it costs to call, then click your cards in the deck. Breakeven shows the pot odds and the equity you need, then runs 5,000 simulated hands to find yours.</p>
-          <ul class="pp-points">
-            <li><h3>A clear verdict</h3><p>✓ CALL or ✕ FOLD, with your equity, the equity you need and the EV of calling.</p></li>
-            <li><h3>Outs and danger cards</h3><p>The cards that put you ahead turn green, and the ones that help them turn red.</p></li>
-            <li><h3>No button to press</h3><p>It updates as you type and runs 5,000 simulated hands.</p></li>
-          </ul>
-        </div>
-      </div>
-    </li>
-
     <li class="pp-chapter" id="review">
       <div class="pp-wrap">
-        <p class="pp-label">Session review</p>
+        <p class="pp-label">Free for Windows and Mac</p>
         <div class="pp-chapter-body">
-          <h2>Every spot you faced a bet, graded.</h2>
-          <p>Breakeven picks up your PokerStars hand histories on its own and checks the price you paid: calls that paid, calls that didn't, and folds worth a second look.</p>
+          <h2>Go over your whole session.</h2>
+          <p>The desktop app has the same calculator and reviews your PokerStars sessions too. It picks up your PokerStars hand histories on its own and checks the price you paid: calls that paid, calls that didn't, and folds worth a second look.</p>
           <figure class="pp-figure">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="/images/review-spots-dark.png">
@@ -111,10 +117,10 @@
       <div class="pp-wrap">
         <p class="pp-label">Private and free</p>
         <div class="pp-chapter-body">
-          <h2>Your hands never leave your computer.</h2>
+          <h2>Your hands stay with you.</h2>
           <ul class="pp-points">
             <li><h3>No account</h3><p>No sign-up and no subscription.</p></li>
-            <li><h3>No network connections</h3><p>Breakeven makes none at all.</p></li>
+            <li><h3>Nothing sent</h3><p>The app makes no network connections. This page only counts visits, never your cards or amounts.</p></li>
             <li><h3>Open source</h3><p>MIT license, built in public by GitHub Actions, so you can check what went into every release.</p></li>
           </ul>
         </div>
@@ -126,7 +132,7 @@
   <section class="pp-close" id="download">
     <div class="pp-wrap">
       <div>
-        <h2>Download Breakeven.</h2>
+        <h2>Download the app.</h2>
         <p class="pp-subhead">Free. Nothing else to install.</p>
       </div>
       <div class="pp-panel">
@@ -151,6 +157,7 @@
       </div>
     </div>
   </section>
+  </div>
 </main>
 
 <footer class="site-footer">

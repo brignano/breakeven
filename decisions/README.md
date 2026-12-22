@@ -16,3 +16,4 @@ the one it replaces. The PR that adds or supersedes an ADR updates this index.
 | [0007](0007-platform-home-one-header.md) | A platform home page and one header on every page | accepted | 2026-12-20 |
 | [0008](0008-daily-table-grades-moves.md) | The daily table grades moves, and the date picks the cards | accepted | 2026-12-22 |
 | [0009](0009-count-cards-teaches-at-the-table.md) | Count cards teaches at the Daily table's felt | accepted | 2026-12-22 |
+| [0010](0010-one-set-of-screens.md) | The website and the desktop app share one set of screens | accepted | 2026-12-22 |

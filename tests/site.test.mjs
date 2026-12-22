@@ -57,6 +57,6 @@ test('the Pot odds screenshots open in the image viewer', () => {
   const html = read('pot-odds/index.html');
   assert.match(html, /import \{ zoomable \} from '\/design\/image-viewer\.mjs'/);
   const shots = html.match(/<picture>[\s\S]*?<\/picture>/g);
-  assert.equal(shots.length, 3);
+  assert.equal(shots.length, 2);
   for (const s of shots) assert.match(s, /data-zoom-title="[^"]+"/);
 });

@@ -1,6 +1,6 @@
 # Breakeven goes web first, with a tray companion
 
-Status: accepted · Issue: #37 · Phase 1: #35 · ADR: [0006](../decisions/0006-web-first-tray-companion.md)
+Status: building · Issue: #37 · Phase 1: #35 · Phase 2: #56 · ADR: [0006](../decisions/0006-web-first-tray-companion.md)
 
 ## Why
 
@@ -23,11 +23,11 @@ flowchart LR
 
 ## Phases
 
-1. Count cards on the web (#35): the shell, Live count and Trainer. **This PR.**
-2. Pot odds on the web: port the calculator and its tests to JS, with Monte Carlo in a Web Worker. Wireframe first.
+1. Count cards on the web (#35): the shell, Live count and Trainer. Done.
+2. Pot odds on the web (#56): the calculator and its tests ported to JS at the green table, with Monte Carlo in a Web Worker. Done, from [this preview](https://claude.ai/artifact/TmA8QkjbgYty4ydjQnEmn4).
 3. Session review and players in the browser, from a folder picker or upload. Wireframe first.
 4. Tray companion. An ADR on the language comes first (Go recommended over Python plus a tray dependency).
-5. Retire the Tkinter app: a last desktop release that points to the web.
+5. Replace the Tkinter app: the download opens the web tools' own screens in its own window (ADR [0010](../decisions/0010-one-set-of-screens.md)).
 
 ## Limits we keep
 

@@ -1,12 +1,91 @@
-/* The Pot odds page: the few rules product-page.css lacks. Tokens only: no hex, rgb or hsl. */
+/* The Pot odds page: the calculator, then the desktop app's story and downloads.
+   Tokens only: no hex, rgb or hsl. The table and cards take their colours from
+   table/felt.css. */
+
+/* ── The calculator ── */
+.calc { box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding: var(--space-3) var(--space-3) var(--space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.calc *, .calc *::before { box-sizing: border-box; min-width: 0; }
+.calc [hidden] { display: none; }
+.calc-title h1 { margin: 0; font-size: var(--text-xl); line-height: 1.2; letter-spacing: var(--tracking-title); }
+.calc-title p { margin: 0; color: var(--ink-soft); font-size: var(--text-sm); }
+
+/* A poker table is an oval; felt.css draws the blackjack one. */
+.calc .rail { flex: none; min-height: 0; max-height: none; height: 272px; border-radius: 130px; } /* design-exception: brignano/design#255 */
+.calc .felt { border-radius: 117px; } /* design-exception: brignano/design#255 */
+.oval { position: absolute; inset: 9% 6%; border: 1.5px solid var(--felt-print); border-radius: 100vmax; opacity: .3; pointer-events: none; } /* design-exception: brignano/design#255 */
+.villain { position: absolute; translate: -50% 0; display: flex; }
+.villain .card3 { --cw: min(8cqw, 10cqh); } /* design-exception: brignano/design#255 */
+.villain .card3 + .card3 { margin-left: calc(var(--cw) * -.6); rotate: 9deg; } /* design-exception: brignano/design#255 */
+.potline { position: absolute; left: 50%; top: 20.5%; translate: -50% 0; display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.chips { position: relative; width: 26px; height: 30px; }
+.chips:empty { display: none; }
+.chips i { position: absolute; left: 0; width: 26px; height: 15px; border-radius: 50%; border: 3px dashed var(--chip-white); background: var(--chip-red); box-shadow: 0 2px 0 var(--shade); } /* design-exception: brignano/design#255 */
+.chips i:nth-child(3n + 2) { background: var(--chip-green); } .chips i:nth-child(3n) { background: var(--chip-black); } /* design-exception: brignano/design#255 */
+.chips i:nth-child(1) { bottom: 0; } .chips i:nth-child(2) { bottom: 4px; } .chips i:nth-child(3) { bottom: 8px; } .chips i:nth-child(4) { bottom: 12px; } .chips i:nth-child(5) { bottom: 16px; }
+.board, .mine { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: clamp(4px, 1.2cqw, 10px); } /* design-exception: brignano/design#255 */
+.board { top: 35%; --size: min(13cqw, 18.5cqh); } .mine { bottom: 4%; --size: min(17cqw, 22cqh); }
+.slot:nth-child(4), .slot:nth-child(5) { margin-left: clamp(2px, 1cqw, 10px); } /* design-exception: brignano/design#255 */
+.slot { flex: none; width: var(--size); height: calc(var(--size) * 1.42); padding: 0; border: 0; border-radius: calc(var(--size) * .1); background: none; cursor: pointer; } /* design-exception: brignano/design#255 */
+.slot .card3 { --cw: var(--size); pointer-events: none; } /* design-exception: brignano/design#255 */
+.slot.empty { border: 1.5px dashed var(--felt-print); background: color-mix(in srgb, var(--shade) 25%, transparent); color: var(--light); font: var(--weight-medium) var(--text-xs)/1.1 var(--sans); } /* design-exception: brignano/design#255 */
+.slot.next { border: 2px solid var(--light); } /* design-exception: brignano/design#255 */
+.slot:focus-visible { outline: 3px solid var(--light); outline-offset: 2px; } /* design-exception: brignano/design#255 */
+
+/* The deck. Thirteen across even on a phone, so every suit reads as one row. */
+.deckhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-3); margin-bottom: var(--space-3); }
+.deckhead h2 { margin: 0; font-size: var(--text-base); } .deckhead span { font-size: var(--text-sm); color: var(--ink-soft); }
+.deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); }
+.dk { position: relative; height: 46px; padding: 0; border: 0; border-radius: var(--radius-sm); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--stock); color: var(--pip-black); fill: currentColor; box-shadow: 0 0 0 1px var(--stock-edge), 0 2px 3px color-mix(in srgb, var(--shade) 25%, transparent); font: 700 16px/1 var(--sans); } /* design-exception: brignano/design#255 */
+.dk svg { width: 13px; height: 13px; } .dk.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */
+.dk:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 2px; }
+.dk.out { box-shadow: 0 0 0 2px var(--success); } .dk.bad { box-shadow: 0 0 0 2px var(--danger); } /* design-exception: brignano/design#255 */
+.dk em { position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */
+.dk.bad em { background: var(--danger); }
+.dk.used { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line-strong); } /* design-exception: brignano/design#255 */
+
+@media (max-width: 340px) { .deck { margin-inline: calc(-1 * var(--space-2)); } } /* keeps each card 24px apart to tap */
+
+/* The answer and the amounts. */
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-content: start; }
+.verdict { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); }
+.verdict h2 { margin: 0; display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xl); line-height: 1.2; letter-spacing: var(--tracking-title); }
+.verdict h2 svg { width: 26px; height: 26px; }
+.verdict p { margin: var(--space-1) 0 0; line-height: 1.45; }
+.verdict:not([data-state="ask"]) h2 { font-size: var(--text-3xl); font-weight: 800; line-height: 1.1; letter-spacing: var(--tracking-display); }
+.verdict[data-state="ok"] { background: var(--success-surface); border-color: var(--success-line); } .verdict[data-state="ok"] h2 { color: var(--success-ink); }
+.verdict[data-state="no"] { background: var(--danger-surface); border-color: var(--danger-line); } .verdict[data-state="no"] h2 { color: var(--danger-ink); }
+.odds { position: relative; height: 14px; margin: var(--space-3) 0 26px; border-radius: var(--radius-sm); background: var(--line-strong); }
+.odds i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--ink-soft); }
+[data-state="ok"] .odds i { background: var(--success); } [data-state="no"] .odds i { background: var(--danger); }
+.odds b { position: absolute; inset-block: -5px; width: 3px; margin-left: -1px; background: var(--ink); }
+.odds span { position: absolute; top: 20px; translate: -50% 0; font-size: var(--text-sm); color: var(--ink); white-space: nowrap; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: end; }
+.pair .btn { min-height: 46px; justify-content: center; }
+.panel label, .lbl { display: block; margin-bottom: var(--space-1); font-size: var(--text-sm); color: var(--ink-soft); }
+.stepper { display: flex; border: 1px solid var(--line-control); border-radius: var(--radius-control); background: var(--card); }
+.stepper:has(input:focus) { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+.stepper input, .stepper output { flex: 1; width: 100%; height: 44px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); text-align: center; font: var(--weight-medium) var(--text-lg)/44px var(--mono); }
+.stepper button { flex: none; width: 44px; height: 44px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--ink); font-size: var(--text-lg); cursor: pointer; }
+.stepper button:hover { background: var(--surface-hover); } .stepper button:disabled { color: var(--disabled-ink); cursor: default; background: transparent; }
+.stepper button:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+.how > p { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.how .stepper { max-width: 10rem; margin-bottom: var(--space-3); }
+
+@media (min-width: 900px) {
+  .calc { grid-template: "table title" auto "table panel" auto "deck panel" 1fr / minmax(0, 1fr) 350px; gap: var(--space-3) var(--space-5); padding: var(--space-4) var(--space-5) var(--space-7); }
+  .calc-title { grid-area: title; } .calc .rail { grid-area: table; height: 412px; border-radius: 206px; } .calc .felt { border-radius: 188px; } .deckbox { grid-area: deck; margin-top: var(--space-2); } .panel { grid-area: panel; } /* design-exception: brignano/design#255 */
+  .verdict { min-height: 150px; }
+  .deck { gap: var(--space-2); } .dk { height: 48px; flex-direction: row; gap: var(--space-1); font-size: 18px; } .dk svg { width: 15px; height: 15px; } .dk em { left: auto; right: -5px; translate: none; top: -6px; } /* design-exception: brignano/design#255 */
+}
+
+/* ── The desktop app, below ── */
+.pp { border-top: 1px solid var(--line); }
+
 
 /* Breakeven's one primary action is cobalt on every page, like the header's
    Download button (product-page.css starts at ink; ADR-0017 lets a product
    set its own fill). */
 .pp { --pp-fill: var(--action); --pp-fill-hover: var(--action-hover); --pp-fill-pressed: var(--action-pressed); --pp-on-fill: var(--on-action); }
-
-/* Hero screenshot is tall; keep it from dominating a wide screen. */
-.pp-media > picture > img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
 
 /* The unsigned-app help in the download panel. */
 .faq-inline { border-block: 1px solid var(--line); margin-top: var(--space-5); }

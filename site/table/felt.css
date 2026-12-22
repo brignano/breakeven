@@ -3,7 +3,7 @@
    dark. Nothing outside the table may use them. The only literal colours in
    site/ (CI checks).
    The marked lines wait on brignano/design#255. */
-.rail, .card3 {
+.rail, .card3, .dk {
   --felt: #17694a; /* design-exception: brignano/design#255 */
   --felt-lit: #23875f; /* design-exception: brignano/design#255 */
   --felt-deep: #0b3f2c; /* design-exception: brignano/design#255 */

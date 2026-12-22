@@ -2,7 +2,19 @@
 
 The full guide. For a quick tour, see the [README](../README.md).
 
-## The calculator
+## Pot odds in your browser
+
+[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) works on a phone or a computer, with nothing to install.
+
+- **Cards.** Tap cards in the deck to fill your hand, then the flop, turn and river. The bright slot is filled next. Tap a card on the table, or the same card in the deck, to take it back.
+- **Pot, with their bet.** Everything in the middle, including the bet you're facing. It can't be less than your call.
+- **You have to call.** What you would put in. Type 0 if it's free to stay in. **−** and **+** move an amount by the big blind (1 until you set it).
+- **The answer.** **Call**, **Fold** or **Check**, how often you beat random hands, how often you need to, and what calling makes or loses on average. The mark on the bar is what you need.
+- **Cards to come.** On the flop and turn, ✓ marks cards that put you ahead and ! marks cards that hurt you, by the same rules as the desktop app's outs and danger cards.
+
+Your hand stays in your browser. **New hand** clears the cards and amounts. Tracking and session review need the desktop app, and the rest of this guide is about that.
+
+## The desktop calculator
 
 | Input | Meaning |
 |---|---|
@@ -68,6 +80,6 @@ Under 20 hands, the numbers are mostly noise, so the player is greyed out and ma
 
 ## Playing by the rules
 
-Breakeven reads only finished hands from the files PokerStars itself writes. It never reads the PokerStars window, its memory, or its logs, and it never looks at a hand while it's being played.
+The desktop app reads only finished hands from the files PokerStars itself writes, and the Pot odds page reads nothing but what you type and tap. It never reads the PokerStars window, its memory, or its logs, and it never looks at a hand while it's being played.
 
 Poker sites ban software that advises you during a hand (real-time assistance), and they close accounts for it. Trackers that build player stats from your own hand histories are a long-standing, accepted category, but PokerStars keeps its own list of approved tools, and Breakeven isn't on it. Before you keep Breakeven open beside a real-money table, check PokerStars' current rules on third-party tools. If in doubt, review after you play.
