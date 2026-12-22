@@ -27,8 +27,9 @@ function home({ hands = true, settings } = {}) {
   const folder = join(local, 'PokerStars/HandHistory/me'), log = join(dir, 'log.jsonl');
   for (const d of [local, config, folder]) mkdirSync(d, { recursive: true });
   if (hands) copyFileSync('site/review/example.txt', join(folder, 'one.txt'));
-  if (settings) { mkdirSync(join(config, 'io.brignano.breakeven'), { recursive: true }); writeFileSync(join(config, 'io.brignano.breakeven/settings.json'), JSON.stringify(settings)); }
-  const env = { ...process.env, HOME: dir, CFFIXED_USER_HOME: dir, LOCALAPPDATA: local, APPDATA: config, XDG_CONFIG_HOME: config, WEBVIEW2_USER_DATA_FOLDER: join(dir, 'webview'), BREAKEVEN_E2E: log };
+  const saved = join(dir, 'settings.json');
+  if (settings) writeFileSync(saved, JSON.stringify(settings));
+  const env = { ...process.env, HOME: dir, CFFIXED_USER_HOME: dir, LOCALAPPDATA: local, APPDATA: config, XDG_CONFIG_HOME: config, WEBVIEW2_USER_DATA_FOLDER: join(dir, 'webview'), BREAKEVEN_E2E: log, BREAKEVEN_E2E_SETTINGS: saved };
   const events = () => (existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
   return { dir, folder, env, events, last: (event) => events().filter((e) => e.event === event).at(-1) };
 }

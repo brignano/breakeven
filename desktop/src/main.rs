@@ -376,7 +376,10 @@ fn main() {
             #[cfg(feature = "e2e")]
             e2e::allow(app)?;
 
+            #[cfg(not(feature = "e2e"))]
             let settings_file = app.path().app_config_dir()?.join("settings.json");
+            #[cfg(feature = "e2e")]
+            let settings_file = e2e::settings_file(); // Windows ignores the check's pretend home folder here
             let settings = Settings::load(&settings_file);
             let stay_open = CheckMenuItem::with_id(app, "stay", "Stay open with PokerStars", true, settings.stay_open, None::<&str>)?;
             let menu = Menu::with_items(

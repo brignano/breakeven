@@ -50,6 +50,10 @@ pub fn allow(app: &App) -> tauri::Result<()> {
     app.add_capability(["allow-hands-list", "allow-hands-read", "allow-hands-choose", "allow-e2e-report"].iter().fold(CapabilityBuilder::new("e2e").window("main"), |c, p| c.permission(*p)))
 }
 
+pub fn settings_file() -> std::path::PathBuf {
+    env::var_os("BREAKEVEN_E2E_SETTINGS").expect("run this build with tests/desktop.mjs").into()
+}
+
 fn log(line: &str) {
     if let Some(file) = env::var_os("BREAKEVEN_E2E") {
         let _ = writeln!(OpenOptions::new().create(true).append(true).open(file).unwrap(), "{line}");
