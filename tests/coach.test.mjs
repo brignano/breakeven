@@ -47,6 +47,9 @@ test('every explanation is whole, and what it says is true of that hand', () => 
     if (/weak card\. The dealer has/.test(all)) assert.ok(val(s.up) >= 2 && val(s.up) <= 6, at);
     if (/You win more than you lose/.test(all)) assert.ok(s.o.d > 0, at);
     if (/more than half the time as it is/.test(all)) assert.ok(wins(s.cards, s.up, 's') > 0.5, at);
+    if (/free try/.test(all)) assert.ok(soft && harm(s.cards) <= 0, at);
+    if (/settle for/.test(all)) assert.ok(soft && s.o.h > s.o.s, at);
+    if (s.did === 'h' && !s.ok && busts(s.cards) > 0 && s.best !== 'd') assert.match(x.trouble, /lose on the spot/, at);
     if (/isn't a sure winner/.test(all)) assert.ok(wins(s.cards, s.up, 's') <= 0.5 && harm(s.cards) > 0, at);
     if (/Two hands|Two hands starting/.test(all)) assert.equal(s.best, 'p', at);
     if (/most cards would take you over/.test(all)) assert.ok(busts(s.cards) > 0.5, at);

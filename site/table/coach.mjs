@@ -65,6 +65,7 @@ function reason(b, c, up) {
     if (n >= 17) return `${n} isn't a strong hand, but most cards would take you over 21, so keep what you have.`;
     return `The dealer's ${u} is a weak card. The dealer has to keep drawing to 17, and goes over 21 about ${over} of the time. Let that happen.`;
   }
+  if (soft && n >= 17) return `${n} isn't enough to settle for against ${cardName(up)}. One more card can't take you over 21, because the ace can count as 1, so try to improve.`;
   if (soft) return `The ace can count as 1 or 11, so one more card can't take you over 21. It's a free try at a better hand.`;
   if (n <= 11) return `No card can take you over 21, so there's no risk in taking one.${n >= 9 && c.length === 2 ? ` Doubling isn't worth it against ${cardName(up)}.` : ''}`;
   if (n === 12 && weak) return `Only a 10, jack, queen or king takes you over 21, and the dealer's ${u} isn't quite weak enough to wait on.`;
@@ -76,7 +77,7 @@ function trouble({ did, best, cards: c, up }) {
   const [n, soft] = total(c), u = val(up);
   if (did === 'h') {
     if (best === 'd') return "Hitting isn't a bad move, but it leaves money behind.";
-    if (best === 'p') return `Hitting keeps you stuck with ${soft ? 'one hand' : n} when you could start again.`;
+    if (best === 'p' && (soft || n < 12)) return 'Hitting plays them as one hand, when two would do better.';
     return soft ? `Hitting gives up ${n}, and most cards don't make it better.` : `About ${pct(busts(c))} of cards take ${n} over 21, and then you lose on the spot.`;
   }
   if (did === 's') {
