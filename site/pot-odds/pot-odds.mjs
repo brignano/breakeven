@@ -138,3 +138,5 @@ $('example').addEventListener('click', () => {
   fill(); update(); $('fresh').focus({ preventScroll: true });
 });
 fill(); update();
+// Opened from Review hands in this tab: offer the way back.
+try { $('back').hidden = !sessionStorage.getItem('breakeven.review'); } catch { /* storage is blocked */ }

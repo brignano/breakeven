@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review your PokerStars hands · Breakeven</title>
+<meta name="description" content="See which calls and folds deserve a second look. Open your PokerStars hand histories in your browser: free, and your hands never leave your device.">
+<link rel="canonical" href="https://breakeven.brignano.io/review/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breakeven">
+<meta property="og:title" content="Review your poker hands with Breakeven">
+<meta property="og:description" content="See which calls and folds deserve a second look. Open your PokerStars hand histories in your browser: free, and your hands never leave your device.">
+<meta property="og:url" content="https://breakeven.brignano.io/review/">
+<meta property="og:image" content="https://breakeven.brignano.io/images/social-preview-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Breakeven: know the math before you play">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<!-- @brignano/design 0.22.0, copied unchanged from the npm package into /design/ (CI checks them). -->
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/table/felt.css">
+<link rel="stylesheet" href="review.css">
+<script type="module" src="review.mjs"></script>
+<script src="/visits.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- The one Breakeven header (issue 39). Same markup on every page, always marketing tier so its height never changes; only aria-current moves. -->
+<header class="site-header tier-marketing">
+  <div class="site-header-inner container container-wide">
+    <a class="site-brand" href="/"><img src="/icon.svg" alt=""><span class="wordmark">BREAKEVEN</span></a>
+    <nav class="site-nav" id="site-menu" popover aria-label="Main">
+      <button type="button" class="btn btn-ghost btn-icon site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+      <ul>
+        <li><a href="/pot-odds/">Pot odds</a></li>
+        <li><a href="/review/" aria-current="page">Review hands</a></li>
+        <li><a href="/table/">Daily table</a></li>
+        <li><a href="/count/">Count cards</a></li>
+        <li><a href="/#questions">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="site-actions"><a class="btn btn-primary btn-sm" href="/pot-odds/#download">Download</a></div>
+    <button type="button" class="btn btn-ghost btn-icon site-menu-button" popovertarget="site-menu" aria-label="Menu"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
+  </div>
+</header>
+
+<main id="main" class="review">
+  <section id="start" class="start" aria-labelledby="start-title">
+    <div class="rail" aria-hidden="true"><div class="felt"><div class="fan" id="fan"></div></div></div>
+    <div class="start-body">
+      <h1 id="start-title">Review your hands</h1>
+      <p>Open your PokerStars hand histories. You’ll see every bet you faced, which ones deserve a second look, and how the other players play.</p>
+      <div id="problem" role="alert"></div>
+      <noscript><p class="msg msg-attention">Reviewing hands needs JavaScript.</p></noscript>
+      <div class="pick">
+        <button type="button" class="btn btn-primary" id="folder">Choose your folder</button>
+        <button type="button" class="btn btn-secondary" id="files">Choose files</button>
+        <button type="button" class="btn btn-ghost" id="example">Show me an example</button>
+      </div>
+      <p class="on-phone">Your hands are saved on the computer you play on, so open this page there.</p>
+      <p class="quiet">Your hands are read on this device and never sent anywhere. Your browser may still call it an “upload” when it asks.</p>
+      <details class="disclosure"><summary>Where are my hands?</summary>
+        <p>PokerStars saves them on your computer once <strong>Settings → Playing History → Hand History</strong> is on. Copy the folder for your computer:</p>
+        <div class="path"><div><b>Windows</b><code id="path-win">%LOCALAPPDATA%\PokerStars\HandHistory</code></div><button type="button" class="btn btn-secondary btn-sm" data-copy="path-win">Copy<span class="visually-hidden"> the Windows folder</span></button></div>
+        <p>Choose your folder, paste that into the box at the bottom, and press Enter.</p>
+        <div class="path"><div><b>Mac</b><code id="path-mac">~/Library/Application Support/PokerStars/HandHistory</code></div><button type="button" class="btn btn-secondary btn-sm" data-copy="path-mac">Copy<span class="visually-hidden"> the Mac folder</span></button></div>
+        <p>Choose your folder, press Command, Shift and G together, paste, and press Return.</p>
+        <p>In some countries the folder name starts with PokerStars and a few more letters, such as PokerStars.UK.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="result" class="result" hidden aria-label="Your review">
+    <div class="top">
+      <div class="segmented" role="radiogroup" aria-label="View">
+        <label><input type="radio" name="view" value="bets" checked>Your bets</label>
+        <label><input type="radio" name="view" value="players">Players</label>
+      </div>
+      <p id="source"></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="again">Open other hands</button>
+    </div>
+    <div id="bets">
+      <header>
+        <div><h1 id="heading" tabindex="-1"></h1><p id="summary"></p></div>
+        <div class="segmented" role="radiogroup" aria-label="Show" id="filter">
+          <label><input type="radio" name="show" value="look" checked>Worth a look</label>
+          <label><input type="radio" name="show" value="all">Every bet</label>
+        </div>
+      </header>
+      <div class="days" id="days" role="group" aria-label="Session"><button type="button" class="btn btn-secondary btn-sm" id="earlier">Earlier session</button><button type="button" class="btn btn-secondary btn-sm" id="later">Later session</button></div>
+      <ul id="spots"></ul>
+      <p id="none" class="none" hidden></p>
+      <details class="disclosure"><summary>How does it decide?</summary>
+        <p>It plays each hand out 5,000 times against random cards to see how often you’d win, then compares that with the price of the call. People who bet usually hold better than random cards, so a fold that gave up a good price is worth a look, not always a mistake. The costliest come first. Tap a bet to open it in Pot odds.</p>
+      </details>
+    </div>
+    <div id="players" hidden>
+      <header><div><h1 id="who">Who you’re up against</h1><p>Read from every hand you opened that they were in.</p></div></header>
+      <ul id="people"></ul>
+      <details class="disclosure" id="few"><summary id="few-title"></summary><ul id="fewer"></ul></details>
+    </div>
+    <details class="disclosure" id="skipped"><summary>Some things were left out</summary><ul id="why"></ul></details>
+  </section>
+  <p id="status" class="visually-hidden" role="status"></p>
+</main>
+
+<footer class="site-footer">
+  <div class="container container-wide">
+    <div class="site-footer-legal">
+      <a class="site-brand" href="/"><img src="/icon.svg" alt=""><span class="wordmark">BREAKEVEN</span></a>
+      <span>Free tools for poker and blackjack.</span>
+    </div>
+    <ul class="footer-links" aria-label="More">
+      <li><a href="https://github.com/brignano/breakeven">GitHub</a></li>
+      <li><a href="https://github.com/brignano/breakeven/blob/main/docs/usage.md">Guide</a></li>
+      <li><a href="https://github.com/brignano/breakeven/releases">Releases</a></li>
+      <li><a href="https://github.com/brignano/breakeven/blob/main/LICENSE">License</a></li>
+    </ul>
+    <p class="site-footer-small">&copy; {{YEAR}} Anthony Brignano. All rights reserved.</p>
+    <p class="site-footer-small">This site counts visits with Google Analytics, which uses a cookie. <a class="link" href="https://brignano.io/api/visits?count=off">Don't count me</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

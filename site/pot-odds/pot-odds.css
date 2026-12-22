@@ -37,8 +37,7 @@
 .deckhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-3); margin-bottom: var(--space-3); }
 .deckhead h2 { margin: 0; font-size: var(--text-base); } .deckhead span { font-size: var(--text-sm); color: var(--ink-soft); }
 .deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); }
-.dk { position: relative; height: 46px; padding: 0; border: 0; border-radius: var(--radius-sm); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--stock); color: var(--pip-black); fill: currentColor; box-shadow: 0 0 0 1px var(--stock-edge), 0 2px 3px color-mix(in srgb, var(--shade) 25%, transparent); font: 700 16px/1 var(--sans); } /* design-exception: brignano/design#255 */
-.dk svg { width: 13px; height: 13px; } .dk.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */
+.dk { cursor: pointer; }
 .dk:focus-visible { outline: 3px solid var(--action-ink); outline-offset: 2px; }
 .dk.out { box-shadow: 0 0 0 2px var(--success); } .dk.bad { box-shadow: 0 0 0 2px var(--danger); } /* design-exception: brignano/design#255 */
 .dk:is(.out, .bad)::after { content: "✓"; content: "✓" / ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; background: var(--success-fill, var(--success)); color: var(--bg); font: 700 10px/1 var(--sans); } /* design-exception: brignano/design#255 */

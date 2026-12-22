@@ -12,7 +12,19 @@ The full guide. For a quick tour, see the [README](../README.md).
 - **The answer.** **Call**, **Fold** or **Check**, how often you beat random hands, how often you need to, and what calling makes or loses on average. The mark on the bar is what you need.
 - **Cards to come.** On the flop and turn, ✓ marks cards that put you ahead and ! marks cards that hurt you, by the same rules as the desktop app's outs and danger cards.
 
-Your hand stays in your browser. **New hand** clears the cards and amounts. Tracking and session review need the desktop app, and the rest of this guide is about that.
+Your hand stays in your browser. **New hand** clears the cards and amounts. 
+## Reviewing your hands in your browser
+
+[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) opens the hand histories PokerStars saves on your computer (see [where they are](#tracking-your-pokerstars-hands)). Hold'em hands only, in English.
+
+- **Choose your folder** reads every `.txt` file in it and the folders inside. The folder is hidden on both systems. On Windows, paste its path into the box at the bottom of the window. On a Mac, press Command, Shift and G, then paste. **Choose files** opens just the ones you pick. Your browser may call this an upload, but nothing leaves your device.
+- **Your bets** uses the same [price checks](#your-spots) as the desktop app, in plainer words. *Folding gave up a good price* and *This call cost too much* are worth a look. *This river call cost too much* is a plain mistake, because no cards were left to come. The costliest come first. Tap a bet to open it in Pot odds.
+- **Players** is everyone in that session, read from every hand you opened. *Plays a lot* means 28% of hands or more. *Bets a lot* or *bets hard* means at least 1.5 bets or raises per call after the flop.
+- **Earlier session** and **Later session** appear when there's more than one. A break of six hours or more starts a new one.
+
+Anything it couldn't use is listed at the bottom, with why. Closing the tab clears everything.
+
+The rest of this guide is about the desktop app.
 
 ## The desktop calculator
 
@@ -80,6 +92,6 @@ Under 20 hands, the numbers are mostly noise, so the player is greyed out and ma
 
 ## Playing by the rules
 
-The desktop app reads only finished hands from the files PokerStars itself writes, and the Pot odds page reads nothing but what you type and tap. It never reads the PokerStars window, its memory, or its logs, and it never looks at a hand while it's being played.
+Review hands and the desktop app read only finished hands from the files PokerStars itself writes, and the Pot odds page reads nothing but what you type and tap. Breakeven never reads the PokerStars window, its memory, or its logs, and it never looks at a hand while it's being played.
 
 Poker sites ban software that advises you during a hand (real-time assistance), and they close accounts for it. Trackers that build player stats from your own hand histories are a long-standing, accepted category, but PokerStars keeps its own list of approved tools, and Breakeven isn't on it. Before you keep Breakeven open beside a real-money table, check PokerStars' current rules on third-party tools. If in doubt, review after you play.

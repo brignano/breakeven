@@ -1,0 +1,59 @@
+/* Review hands: the start screen, the bets and the players. Tokens only: no hex,
+   rgb or hsl. The table and cards take their colours from table/felt.css. */
+.review { box-sizing: border-box; max-width: 860px; margin-inline: auto; padding: var(--space-4) var(--space-3) var(--space-7); }
+.review *, .review *::before { box-sizing: border-box; min-width: 0; }
+.review [hidden] { display: none; }
+.review ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.review h1 { margin: 0; font-size: var(--text-2xl); line-height: 1.15; letter-spacing: var(--tracking-title); text-wrap: balance; }
+.review h1:focus { outline: none; } /* focused only to be read out after the files load */
+
+/* Before you've opened anything. */
+.start { display: grid; gap: var(--space-5); }
+.start p { margin: 0; line-height: 1.5; }
+.start-body { display: grid; gap: var(--space-3); align-content: center; }
+.start .rail { flex: none; min-height: 0; max-height: none; height: 168px; border-radius: 84px; } /* design-exception: brignano/design#255 */
+.start .felt { border-radius: 71px; } /* design-exception: brignano/design#255 */
+.fan { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.fan .card3 { --cw: min(15cqw, 44cqh); --lap: .42; } /* design-exception: brignano/design#255 */
+.fan .card3:nth-child(1) { rotate: -9deg; translate: 0 5%; } .fan .card3:nth-child(2) { rotate: -4deg; } .fan .card3:nth-child(4) { rotate: 4deg; } .fan .card3:nth-child(5) { rotate: 9deg; translate: 0 5%; }
+.pick { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pick .btn { min-height: 46px; }
+.quiet { font-size: var(--text-sm); color: var(--ink-soft); }
+.on-phone { display: none; }
+@media (max-width: 700px) { .pick { display: grid; } .pick .btn { justify-content: center; } }
+@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; } #folder { display: none; } }
+.start .disclosure > * + * { margin-top: var(--space-2); }
+.path { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--card); }
+.path b { display: block; font-size: var(--text-sm); } .path code { font: var(--text-sm)/1.4 var(--mono); overflow-wrap: anywhere; }
+.path .btn { flex: none; }
+
+/* What it found. */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-5); }
+.top p { margin: 0 0 0 auto; font-size: var(--text-sm); color: var(--ink-soft); }
+.result header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.result header p { margin: var(--space-1) 0 0; color: var(--ink-soft); }
+.days { display: flex; justify-content: space-between; margin-bottom: var(--space-3); }
+.result .disclosure { margin-top: var(--space-4); } .result .disclosure + .disclosure { margin-top: 0; }
+.none { margin: 0; padding: var(--space-5) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); color: var(--ink-soft); }
+.spot { display: grid; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); color: inherit; text-decoration: none; }
+.spot:hover { background: var(--surface-hover); } .spot:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 2px; }
+.mini { display: flex; gap: 3px; } /* design-exception: brignano/design#255 */
+.mini .dk { width: 27px; height: 39px; font-size: 14px; } .mini .dk:nth-child(2) { margin-right: 9px; } /* design-exception: brignano/design#255 */
+.spot strong { display: flex; align-items: center; gap: var(--space-1); } .spot strong svg { flex: none; width: 16px; height: 16px; }
+[data-state="success"] strong { color: var(--success-ink); } [data-state="attention"] strong { color: var(--attention-ink); } [data-state="danger"] strong { color: var(--danger-ink); }
+.spot p { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.who { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card); display: grid; gap: var(--space-2) var(--space-4); }
+.who p { margin: 0; } .who b { font-size: var(--text-lg); overflow-wrap: anywhere; } .who span, .who .tip { font-size: var(--text-sm); color: var(--ink-soft); } .who .style { font-weight: var(--weight-medium); }
+.rates { display: grid; gap: var(--space-2); align-content: space-evenly; }
+.rate { display: grid; grid-template-columns: 8rem 1fr 3rem; gap: var(--space-2); align-items: center; }
+.rate i { display: block; height: 8px; border-radius: var(--radius-sm); background: var(--line-strong); overflow: hidden; } .rate i i { background: var(--ink-soft); }
+.rate span:last-child { font-family: var(--mono); text-align: right; }
+#why { list-style: disc; padding-left: var(--space-5); }
+@media (max-width: 560px) { .top p { order: 1; width: 100%; margin: 0; } .top .btn { margin-left: auto; } }
+@media (min-width: 700px) {
+  .review { padding-block: var(--space-5) var(--space-8); }
+  .start .rail { height: 230px; border-radius: 115px; } .start .felt { border-radius: 97px; } /* design-exception: brignano/design#255 */
+  .fan .card3 { --cw: 88px; --lap: .3; } /* design-exception: brignano/design#255 */
+  .spot { grid-template-columns: 226px 1fr; }
+  .who { grid-template-columns: 1fr 1fr; }
+}

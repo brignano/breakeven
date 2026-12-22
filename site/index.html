@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Breakeven: free tools for poker and blackjack</title>
-<meta name="description" content="Breakeven is a free casino helper: a pot odds calculator for Texas Hold'em, and a daily practice table and card counting lessons for blackjack.">
+<meta name="description" content="Breakeven is a free casino helper: a pot odds calculator and hand review for Texas Hold'em, and a daily practice table and card counting lessons for blackjack.">
 <link rel="canonical" href="https://breakeven.brignano.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breakeven">
 <meta property="og:title" content="Breakeven: know the math before you play">
-<meta property="og:description" content="Free tools for poker and blackjack: a pot odds calculator for Texas Hold'em, and a daily practice table and card counting lessons for blackjack.">
+<meta property="og:description" content="Free tools for poker and blackjack: a pot odds calculator and hand review for Texas Hold'em, and a daily practice table and card counting lessons for blackjack.">
 <meta property="og:url" content="https://breakeven.brignano.io/">
 <meta property="og:image" content="https://breakeven.brignano.io/images/social-preview-home.png">
 <meta property="og:image:width" content="1200">
@@ -44,6 +44,7 @@
       <button type="button" class="btn btn-ghost btn-icon site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
       <ul>
         <li><a href="/pot-odds/">Pot odds</a></li>
+        <li><a href="/review/">Review hands</a></li>
         <li><a href="/table/">Daily table</a></li>
         <li><a href="/count/">Count cards</a></li>
         <li><a href="/#questions">FAQ</a></li>
@@ -58,7 +59,7 @@
   <section class="home-hero">
     <p class="eyebrow">Free tools for the table</p>
     <h1>Know the math before you play.</h1>
-    <p class="lede">Breakeven is a free casino helper. Each tool does one job: pot odds for poker, a daily table and card counting lessons for blackjack, and more on the way.</p>
+    <p class="lede">Breakeven is a free casino helper. Each tool does one job: pot odds and hand review for poker, a daily table and card counting lessons for blackjack, and more on the way.</p>
   </section>
 
   <section class="grid tools" aria-label="Tools">
@@ -66,7 +67,13 @@
       <p class="card-meta">Poker</p>
       <h2 class="card-title"><a href="/pot-odds/">Pot odds</a></h2>
       <p class="card-body">Know if you should call. Put your cards on the table, type the pot and the bet, and it tells you whether calling pays.</p>
-      <p class="tool-where">In your browser, plus a Windows and Mac app that reviews your PokerStars sessions</p>
+      <p class="tool-where">In your browser, plus a Windows and Mac app</p>
+    </article>
+    <article class="card card-link">
+      <p class="card-meta">Poker</p>
+      <h2 class="card-title"><a href="/review/">Review hands</a></h2>
+      <p class="card-body">Know which bets to look at again. Open your PokerStars hands to see the calls and folds that cost you, and how the other players play.</p>
+      <p class="tool-where">In your browser</p>
     </article>
     <article class="card card-link">
       <p class="card-meta">Blackjack</p>
@@ -92,7 +99,7 @@
     <div class="faq accordion">
       <details class="disclosure">
         <summary>Is Pot odds allowed on PokerStars?</summary>
-        <p>The Pot odds page is for practice and for going over hands later: many poker sites ban software that advises you <em>during</em> a hand. The desktop app only reads finished hands from the files PokerStars writes itself. It never reads the PokerStars window or memory, and never looks at a hand in progress. Trackers built on your own hand histories are a long-accepted category, but Breakeven isn't on PokerStars' list of approved tools, so check their current rules before keeping either open beside a real-money table. If in doubt, review after you play. <a class="link" href="https://github.com/brignano/breakeven/blob/main/docs/usage.md#playing-by-the-rules">More on playing by the rules</a>.</p>
+        <p>The Pot odds page is for practice and for going over hands later: many poker sites ban software that advises you <em>during</em> a hand. Review hands and the desktop app only read finished hands from the files PokerStars writes itself. They never read the PokerStars window or memory, and never look at a hand in progress. Trackers built on your own hand histories are a long-accepted category, but Breakeven isn't on PokerStars' list of approved tools, so check their current rules before keeping either open beside a real-money table. If in doubt, review after you play. <a class="link" href="https://github.com/brignano/breakeven/blob/main/docs/usage.md#playing-by-the-rules">More on playing by the rules</a>.</p>
       </details>
       <details class="disclosure">
         <summary>Can I use Count cards at a casino?</summary>
@@ -104,7 +111,7 @@
       </details>
       <details class="disclosure">
         <summary>Does it send my hands anywhere?</summary>
-        <p>No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. The website only counts visits, and that someone finished a Daily table, checked a count or got a Pot odds answer.</p>
+        <p>No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. Hand histories you open are read in your browser, and kept only until you close the tab. The website only counts visits, and that someone finished a Daily table, checked a count, got a Pot odds answer or reviewed their hands.</p>
       </details>
       <details class="disclosure">
         <summary>Does Pot odds account for implied odds or reads?</summary>
@@ -112,7 +119,7 @@
       </details>
       <details class="disclosure">
         <summary>Which games does it support?</summary>
-        <p>Pot odds covers Texas Hold'em, in cash games and tournaments, and its hand history review reads PokerStars hands. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.</p>
+        <p>Pot odds covers Texas Hold'em, in cash games and tournaments, and Review hands reads PokerStars Hold'em hands. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.</p>
       </details>
     </div>
   </section>
