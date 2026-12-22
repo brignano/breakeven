@@ -1,6 +1,6 @@
 # Working on Breakeven
 
-Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, Pot odds (the poker calculator, then the desktop app's story), and the Daily table (which move to make) and Count cards (when to bet more) for blackjack.
+Breakeven is a free casino helper: a platform of tools, never only pot odds. Today that's a desktop pot odds and equity calculator (`breakeven.py`, one file, standard library only) and the website (`site/`): a home page listing the tools, Pot odds (the poker calculator, then the desktop app's story), Review hands (PokerStars bets worth a second look), and the Daily table (which move to make) and Count cards (when to bet more) for blackjack.
 
 ## Commands
 
@@ -15,6 +15,7 @@ Breakeven is a free casino helper: a platform of tools, never only pot odds. Tod
 - **Daily table.** Everyone gets the same cards from the date, so a change to the shuffle, the rules or `worth()` in `site/table/blackjack.mjs` changes the day's cards for everyone. Bump `RULES` in `table.mjs` with it. There is no betting: it grades moves, not winnings (ADR 0008).
 - **Count cards shares the table.** `/count/` uses `site/table/cards.mjs`, `felt.css` and `table.css`. Check both pages after changing any of them.
 - **Pot odds has its maths twice.** `site/pot-odds/poker.mjs` is a port of `breakeven.py`. Fix a maths bug in both, with a test in both, until the desktop app is replaced (ADR 0010). It shares `site/table/cards.mjs` and `felt.css` too.
+- **So does Review hands.** `site/review/hands.mjs` ports the parser, price checks and player stats; `tests/hands/expected.json` holds both to the same results (`python3 tests/hands/expected.py` rewrites it). It only reads finished hands from files the player opens, and player names go into the page as text, never as HTML.
 - **One header.** Every page has the same site-header, always with `tier-marketing` on it (even on tool-tier Count cards) so its height never changes; only `aria-current` moves (`tests/site.test.mjs`). A new tool goes in the header on every page and on the home page's tool cards.
 - Proposals and decisions: see `proposals/README.md` and `decisions/README.md`. Product page design: `proposals/product-page.md`, ADR 0005; the platform home and one header: ADR 0007.
 

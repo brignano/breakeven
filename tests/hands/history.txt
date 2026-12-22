@@ -1,0 +1,141 @@
+﻿PokerStars Hand #254343322345:  Hold'em No Limit ($0.01/$0.02 USD) - 2025/01/01 12:00:00 ET
+Table 'Alcyone II' 6-max Seat #3 is the button
+Seat 1: player1 ($2.00 in chips)
+Seat 2: Hero ($2.13 in chips)
+Seat 3: btn guy ($1.00 in chips)
+Seat 4: sb player ($2.00 in chips)
+Seat 5: bbplayer ($2.00 in chips)
+Seat 6: player6 ($2.00 in chips) is sitting out
+sb player: posts small blind $0.01
+bbplayer: posts big blind $0.02
+*** HOLE CARDS ***
+Dealt to Hero [Ah Kh]
+player1: raises $0.04 to $0.06
+Hero: calls $0.06
+btn guy: folds
+sb player: folds
+bbplayer: calls $0.04
+*** FLOP *** [Qh Jh 2c]
+bbplayer: checks
+player1: bets $0.10
+Hero: raises $0.20 to $0.30
+bbplayer: folds
+player1: calls $0.20
+*** TURN *** [Qh Jh 2c] [3s]
+player1: bets $1.64 and is all-in
+Hero: calls $1.64
+*** RIVER *** [Qh Jh 2c 3s] [Th]
+*** SHOW DOWN ***
+Hero: shows [Ah Kh] (a royal flush)
+player1: shows [Qd Qc] (three of a kind, Queens)
+Hero collected $3.95 from pot
+*** SUMMARY ***
+Total pot $4.07 | Rake $0.12
+Board [Qh Jh 2c 3s Th]
+Seat 2: Hero showed [Ah Kh] and won ($3.95) with a royal flush
+
+
+
+PokerStars Hand #254343322400: Tournament #3700000000, $1.00+$0.10 USD Hold'em No Limit - Level III (25/50) - 2025/01/01 12:30:00 ET
+Table '3700000000 1' 9-max Seat #1 is the button
+Seat 1: alice (1500 in chips)
+Seat 2: Hero (2,000 in chips)
+Seat 3: bob (1500 in chips)
+alice: posts the ante 5
+Hero: posts the ante 5
+bob: posts the ante 5
+Hero: posts small blind 25
+bob: posts big blind 50
+*** HOLE CARDS ***
+Dealt to Hero [7c 2d]
+alice: raises 100 to 150
+Hero: folds
+bob: folds
+Uncalled bet (100) returned to alice
+alice collected 140 from pot
+*** SUMMARY ***
+Total pot 140 | Rake 0
+Seat 1: alice (button) collected (140)
+
+PokerStars Hand #254343322500: Pot Limit Omaha ($0.01/$0.02 USD) - 2025/01/01 13:00:00 ET
+
+PokerStars Zoom Hand #254343322600:  Hold'em No Limit (€0.05/€0.10) - 2025/01/02 01:10:00 CET [2025/01/01 19:10:00 ET]
+Table 'Halley' 6-max Seat #1 is the button
+Seat 1: Hero (€10 in chips)
+Seat 2: Hero: two (€10.05 in chips)
+Seat 3: __proto__ (€0.35 in chips)
+Seat 4: late poster (€10 in chips)
+Hero: two: posts small blind €0.05
+__proto__: posts big blind €0.10
+late poster: posts small & big blinds €0.15
+*** HOLE CARDS ***
+Dealt to Hero [Td 9d]
+late poster: checks
+Hero: raises €0.20 to €0.30
+Hero: two: folds
+__proto__: raises €0.05 to €0.35 and is all-in
+late poster: calls €0.25
+Hero: calls €0.05
+*** FLOP *** [8d 7c 2s]
+late poster: bets €9.60 and is all-in
+Hero: calls €9.60
+*** TURN *** [8d 7c 2s] [6h]
+*** RIVER *** [8d 7c 2s 6h] [Kc]
+*** SHOW DOWN ***
+Hero: shows [Td 9d] (a straight, Six to Ten)
+Hero collected €19.20 from side pot
+Hero collected €1.05 from main pot
+*** SUMMARY ***
+Total pot €20.30 | Rake €0.05
+
+
+PokerStars Hand #254343322700:  Hold'em No Limit ($5/$10 USD) - 2025/01/02 20:00:00 ET
+Table 'Big' 2-max Seat #1 is the button
+Seat 1: Hero ($1,250.50 in chips)
+Seat 2: whale ($4,000 in chips)
+Hero: posts small blind $5
+whale: posts big blind $10
+*** HOLE CARDS ***
+Dealt to Hero [Ac 5c]
+Hero: calls $5
+whale: checks
+*** FLOP *** [Kc 9c 2d]
+whale: checks
+Hero: checks
+*** TURN *** [Kc 9c 2d] [3h]
+whale: bets $20
+Hero: calls $20
+*** RIVER *** [Kc 9c 2d 3h] [Js]
+whale: bets $2,000
+Hero: calls $1,220.50 and is all-in
+Uncalled bet ($779.50) returned to whale
+*** SHOW DOWN ***
+whale collected $2,501 from pot
+*** SUMMARY ***
+Total pot $2,501 | Rake $0
+
+
+PokerStars Hand #254343322800:  Hold'em No Limit ($5/$10 USD) - 2025/01/02 20:05:00 ET
+Table 'Big' 2-max Seat #1 is the button
+Seat 1: other ($1,250.50 in chips)
+Seat 2: whale ($4,000 in chips)
+other: posts small blind $5
+whale: posts big blind $10
+*** HOLE CARDS ***
+other: folds
+Uncalled bet ($5) returned to whale
+whale collected $10 from pot
+
+PokerStars Hand #254343322900:  Hold'em No Limit ($5/$10 USD) - 2025/01/02 20:06:00 ET
+Seat 1: Hero ($100 in chips)
+Seat 2: whale ($400 in chips)
+*** HOLE CARDS ***
+Dealt to Hero [Ac 5c]
+*** FLOP *** [Kc 9c
+
+PokerStars Hand #254343323000:  Hold'em No Limit ($5/$10 USD) - 2025/01/02 20:07:00 ET
+Seat 1: Hero ($100 in chips)
+Seat 2: whale ($400 in chips)
+*** HOLE CARDS ***
+Dealt to Hero [Ac 5c]
+*** FLOP *** [Kc 9x 2d]

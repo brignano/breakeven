@@ -106,3 +106,7 @@
   .dealer { top: 44px; } .me { bottom: 26px; } .rack { height: 32px; } .tray, .shoe { width: 64px; height: 84px; margin-top: 14px; } .kit { inset-inline: 26px; } .decks { right: 24px; top: 110px; width: 70px; font-size: 14px; } /* design-exception: brignano/design#255 */
 }
 @media (prefers-reduced-motion: reduce) { .flip, .tray i, .shoe i { transition: none; } }
+
+/* A small flat card: rank over suit. The Pot odds deck, and the cards beside each bet in Review hands. */
+.dk { position: relative; height: 46px; padding: 0; border: 0; border-radius: var(--radius-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--stock); color: var(--pip-black); fill: currentColor; box-shadow: 0 0 0 1px var(--stock-edge), 0 2px 3px color-mix(in srgb, var(--shade) 25%, transparent); font: 700 16px/1 var(--sans); } /* design-exception: brignano/design#255 */
+.dk svg { width: 13px; height: 13px; } .dk.red { color: var(--pip-red); } /* design-exception: brignano/design#255 */

@@ -39,6 +39,7 @@
       <button type="button" class="btn btn-ghost btn-icon site-menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu" autofocus><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
       <ul>
         <li><a href="/pot-odds/" aria-current="page">Pot odds</a></li>
+        <li><a href="/review/">Review hands</a></li>
         <li><a href="/table/">Daily table</a></li>
         <li><a href="/count/">Count cards</a></li>
         <li><a href="/#questions">FAQ</a></li>
@@ -51,7 +52,7 @@
 
 <main id="main">
   <section class="calc" id="calculator" aria-labelledby="calc-title">
-    <div class="calc-title"><h1 id="calc-title">Pot odds</h1><p>Should you call? Put your hand on the table and find out.</p></div>
+    <div class="calc-title"><p id="back" hidden><a class="link" href="/review/">Back to your review</a></p><h1 id="calc-title">Pot odds</h1><p>Should you call? Put your hand on the table and find out.</p></div>
     <div class="rail" role="group" aria-label="Poker table"><div class="felt">
       <div class="oval"></div>
       <div id="seats" aria-hidden="true"></div>
@@ -95,7 +96,7 @@
         <p class="pp-label">Free for Windows and Mac</p>
         <div class="pp-chapter-body">
           <h2>Go over your whole session.</h2>
-          <p>The desktop app has the same calculator and reviews your PokerStars sessions too. It picks up your PokerStars hand histories on its own and checks the price you paid: calls that paid, calls that didn't, and folds worth a second look.</p>
+          <p>See the calls that paid, the calls that didn't, and the folds worth a second look. <a class="link" href="/review/">Review hands</a> does it in your browser: you open your PokerStars hand histories. The desktop app has the same calculator and picks them up on its own.</p>
           <figure class="pp-figure">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="/images/review-spots-dark.png">
@@ -120,7 +121,7 @@
           <h2>Your hands stay with you.</h2>
           <ul class="pp-points">
             <li><h3>No account</h3><p>No sign-up and no subscription.</p></li>
-            <li><h3>Nothing sent</h3><p>The app makes no network connections. This page only counts visits, never your cards or amounts.</p></li>
+            <li><h3>Nothing sent</h3><p>The app makes no network connections. This page only counts visits and answers, never your cards or amounts.</p></li>
             <li><h3>Open source</h3><p>MIT license, built in public by GitHub Actions, so you can check what went into every release.</p></li>
           </ul>
         </div>

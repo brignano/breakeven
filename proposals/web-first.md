@@ -1,6 +1,6 @@
 # Breakeven goes web first, with a tray companion
 
-Status: building · Issue: #37 · Phase 1: #35 · Phase 2: #56 · ADRs: [0006](../decisions/0006-web-first-tray-companion.md), [0010](../decisions/0010-one-set-of-screens.md)
+Status: building · Issue: #37 · Phase 1: #35 · Phase 2: #56 · Phase 3: #59 · ADRs: [0006](../decisions/0006-web-first-tray-companion.md), [0010](../decisions/0010-one-set-of-screens.md)
 
 ## Why
 
@@ -19,13 +19,13 @@ flowchart LR
 - **Static and local.** Static files on the existing `breakeven` Worker, with no accounts and no backend, so it costs $0. Settings and counts stay in the browser (localStorage). Pages make no network requests with your data.
 - **One header.** Each tool gets its own path (`/count/`, `/pot-odds/`) under one shared site-header, and the home page lists every tool. (This replaced the app-shell sidebar first planned here: ADR 0007, #39.)
 - **Tray bridge (phase 4).** The companion listens on `127.0.0.1` only, answers only `https://breakeven.brignano.io`, pairs once with a 6-digit code, and serves read-only data. Chrome and Edge ask before a public site can reach a local address (Local Network Access), so the page explains that prompt first.
-- **Folder picker before the tray.** Chrome and Edge can read a folder you pick (File System Access API). Other browsers get a one-time upload.
+- **Folder choice before the tray.** You choose the hand history folder or some files each time, with the browser's ordinary folder input, which works in Chrome, Edge, Firefox and Safari. Chrome's newer folder picker (File System Access API), planned here first, could have remembered the folder, but it [refuses](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc) everything inside `%LOCALAPPDATA%` and `~/Library`, which is where PokerStars keeps hands (#59). Remembering and following the folder is the tray app's job.
 
 ## Phases
 
 1. Count cards on the web (#35): the shell, Live count and Trainer. Done.
 2. Pot odds on the web (#56): the calculator and its tests ported to JS at the green table, with Monte Carlo in a Web Worker. Done, from [this preview](https://claude.ai/artifact/TmA8QkjbgYty4ydjQnEmn4).
-3. Session review and players in the browser, from a folder picker or upload. Wireframe first.
+3. Review hands on the web (#59): the bets worth a second look and the players, from a folder or files you choose. Done, from the same preview.
 4. Tray app: an icon that opens the web tools' own screens in the app's own window, and reads the hand history folder. An ADR on the language, the web view and the packaging comes first, tried on Windows and Mac.
 5. Retire the Tkinter app once the tray app covers it.
 

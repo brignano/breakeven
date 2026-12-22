@@ -333,3 +333,9 @@ def test_watcher_picks_up_new_hands(tmp_path):
     # Old history counts toward reads of players, not toward this session.
     later = HandWatcher([tmp_path], now=time.time() + 10 ** 6)
     assert later.poll() == [] and len(later.snapshot()[0]) == 2
+
+
+def test_website_parser_is_held_to_these_results():
+    # hands.test.mjs checks the website's parser against the same file.
+    from hands.expected import HERE, expected
+    assert (HERE / "expected.json").read_text("utf-8") == expected(), "run python3 tests/hands/expected.py"
