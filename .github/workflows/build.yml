@@ -52,8 +52,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Web tests (Count cards, Daily table, shared header)
-        run: node --test tests/hilo.test.mjs tests/lessons.test.mjs tests/blackjack.test.mjs tests/coach.test.mjs tests/site.test.mjs
+      - name: Web tests (Pot odds, Count cards, Daily table, shared header)
+        run: node --test tests/poker.test.mjs tests/hilo.test.mjs tests/lessons.test.mjs tests/blackjack.test.mjs tests/coach.test.mjs tests/site.test.mjs
       - name: site/design/ is the pinned design release, unchanged
         run: |
           tmp=$(mktemp -d)

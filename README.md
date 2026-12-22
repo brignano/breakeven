@@ -7,7 +7,7 @@
 **Know the math before you play.**
 
 Breakeven is a free casino helper. Each tool does one job:<br>
-**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (a Windows and Mac app that also reviews your PokerStars sessions), the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), and **[Count cards](https://breakeven.brignano.io/count/)**, three short lessons in blackjack card counting (in your browser), with more on the way.<br>
+**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (in your browser, plus a Windows and Mac app that also reviews your PokerStars sessions), the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), and **[Count cards](https://breakeven.brignano.io/count/)**, three short lessons in blackjack card counting (in your browser), with more on the way.<br>
 [breakeven.brignano.io](https://breakeven.brignano.io)
 
 [![Latest release](https://img.shields.io/github/v/release/brignano/breakeven?label=release)](https://github.com/brignano/breakeven/releases/latest)
@@ -53,7 +53,11 @@ Every release is built in public from this repository by GitHub Actions ([`build
 
 </details>
 
-## The calculator
+## Pot odds in your browser
+
+[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) is the calculator at a poker table, on your phone or computer. Tap your cards and the board in the deck, type the pot and what it costs to call, and it says **Call**, **Fold** or **Check** and why in one or two sentences. On the flop and turn it marks the cards that put you ahead (✓) and the ones that hurt you (!). Nothing is filled in for you, and your hand survives a refresh. Session review is only in the desktop app for now.
+
+## The desktop calculator
 
 1. Type the **pot** (including the bet you're facing) and what it costs **to call**.
 2. Click your two cards in the deck, then the flop, turn and river as they come. Cards are optional, and the pot odds work without them.
@@ -108,7 +112,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 ## FAQ
 
 **Is Pot odds allowed on PokerStars?**
-Breakeven only reads finished hands from the files PokerStars writes itself. It never reads the PokerStars window or memory, and never looks at a hand in progress. Poker sites ban software that advises you *during* a hand, and trackers built on your own hand histories are a long-accepted category. Breakeven isn't on PokerStars' list of approved tools, though, so check their current rules before keeping it open beside a real-money table. If in doubt, review after you play. [More on playing by the rules](docs/usage.md#playing-by-the-rules).
+The Pot odds page is for practice and for going over hands later: many poker sites ban software that advises you *during* a hand. The desktop app only reads finished hands from the files PokerStars writes itself. It never reads the PokerStars window or memory, and never looks at a hand in progress. Trackers built on your own hand histories are a long-accepted category, but Breakeven isn't on PokerStars' list of approved tools, so check their current rules before keeping either open beside a real-money table. If in doubt, review after you play. [More on playing by the rules](docs/usage.md#playing-by-the-rules).
 
 **Can I use Count cards at a casino?**
 It's made for home games and practice. Many casinos, and some states, ban using a phone or any device to count at the table.
@@ -117,7 +121,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 No. There's no betting and nothing to win or buy. You're scored on whether each move was right, not on how the cards fell.
 
 **Does it send my hands anywhere?**
-No. The Pot odds app makes no network connections at all, and your cards, counts and moves in Count cards and the Daily table stay on your device. The website only counts visits, and that someone finished a Daily table or checked a count.
+No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. The website only counts visits, and that someone finished a Daily table, checked a count or got a Pot odds answer.
 
 **Does Pot odds account for implied odds or reads?**
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
@@ -150,13 +154,17 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 `site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch and FAQ, so change both together.
 
 - `index.html` is the home page: what Breakeven is, one card per tool, and the FAQ for every tool. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
-- `pot-odds/` is the Pot odds page (the desktop app's product page). Its screenshots open full screen with the design system's image viewer.
+- `pot-odds/` is Pot odds (below): the calculator, then the desktop app's story and downloads. The app's screenshots open full screen with the design system's image viewer.
 - `count/` is Count cards (below).
 - `table/` is the Daily table (below).
 - Every page carries the same header (Pot odds, Daily table, Count cards, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
 - `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`, `image-viewer.mjs`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
-- `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Two events say someone came back to play: `daily_table_done` (once a day) and `count_checked` (once per page load). Neither carries cards, moves or scores. The footer says so and links the opt-out.
+- `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Three events say someone used a tool: `daily_table_done` (once a day), `count_checked` and `odds_checked` (once per page load). None carries cards, amounts, moves or scores. The footer says so and links the opt-out.
 - The home page, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
+
+### Pot odds page
+
+`site/pot-odds/` ([proposal](proposals/web-first.md), phase 2). `poker.mjs` is a port of the maths in `breakeven.py` plus the words the page shows, tested with `node --test tests/*.test.mjs`. `equity-worker.mjs` runs the simulations off the page's thread, and `pot-odds.mjs` is the page. It draws the cards and felt with the Daily table's `cards.mjs` and `felt.css`. A change to the maths goes in both `breakeven.py` and `poker.mjs` until the desktop app is replaced.
 
 ### Count cards page
 
