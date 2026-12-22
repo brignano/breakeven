@@ -1,10 +1,10 @@
 # Breakeven goes web first, with a tray companion
 
-Status: building · Issue: #37 · Phase 1: #35 · Phase 2: #56 · ADR: [0006](../decisions/0006-web-first-tray-companion.md)
+Status: building · Issue: #37 · Phase 1: #35 · Phase 2: #56 · ADRs: [0006](../decisions/0006-web-first-tray-companion.md), [0010](../decisions/0010-one-set-of-screens.md)
 
 ## Why
 
-Breakeven started as one desktop app. It is becoming a casino helper with more tools, and a new download for every tool doesn't scale. A page also works on a phone. Anthony's direction (2026-12-20): every tool runs in the browser with manual entry and nothing pre-filled. The download shrinks to a tray companion that only connects the browser to things on your computer, such as PokerStars hand history files.
+Breakeven started as one desktop app. It is becoming a casino helper with more tools, and a new download for every tool doesn't scale. A page also works on a phone. Anthony's direction (2026-12-20): every tool runs in the browser with manual entry and nothing pre-filled. The download shrinks to a tray icon that opens the same screens in its own window (2026-12-22, ADR 0010) and connects them to things on your computer, such as PokerStars hand history files.
 
 ## How it works
 
@@ -26,8 +26,8 @@ flowchart LR
 1. Count cards on the web (#35): the shell, Live count and Trainer. Done.
 2. Pot odds on the web (#56): the calculator and its tests ported to JS at the green table, with Monte Carlo in a Web Worker. Done, from [this preview](https://claude.ai/artifact/TmA8QkjbgYty4ydjQnEmn4).
 3. Session review and players in the browser, from a folder picker or upload. Wireframe first.
-4. Tray companion. An ADR on the language comes first (Go recommended over Python plus a tray dependency).
-5. Replace the Tkinter app: the download opens the web tools' own screens in its own window (ADR [0010](../decisions/0010-one-set-of-screens.md)).
+4. Tray app: an icon that opens the web tools' own screens in the app's own window, and reads the hand history folder. An ADR on the language, the web view and the packaging comes first, tried on Windows and Mac.
+5. Retire the Tkinter app once the tray app covers it.
 
 ## Limits we keep
 

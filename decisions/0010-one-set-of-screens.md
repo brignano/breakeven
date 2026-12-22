@@ -10,7 +10,7 @@ The desktop calculator looks like a settings form next to the website's card tab
 ## Decision
 
 - Each tool is built once, as a web page. Pot odds comes first, at the Daily table's felt (#56).
-- The download will open those same screens in its own window and add what a browser can't do, such as following the PokerStars hand history folder. This replaces the windowless tray in ADR 0006. Its other decisions stand.
+- The download still becomes a tray icon, as in ADR 0006, but it is no longer windowless: the icon opens those same screens in the app's own window. The app adds what a browser can't do, such as following the PokerStars hand history folder. ADR 0006's other decisions stand.
 - The manual outs buttons are dropped on the web: outs are counted from the cards.
 - `breakeven.py` stays as it is until the web covers session review.
 
