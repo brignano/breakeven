@@ -49,7 +49,7 @@ jobs:
         with:
           node-version: "22"
       - name: Web tests (Count cards, Daily table, shared header)
-        run: node --test tests/hilo.test.mjs tests/blackjack.test.mjs tests/site.test.mjs
+        run: node --test tests/hilo.test.mjs tests/blackjack.test.mjs tests/coach.test.mjs tests/site.test.mjs
       - name: site/design/ is the pinned design release, unchanged
         run: |
           tmp=$(mktemp -d)

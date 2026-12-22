@@ -163,7 +163,7 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 ### Daily table page
 
-`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/blackjack.test.mjs`. `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
+`site/table/` ([proposal](proposals/daily-table.md)). `blackjack.mjs` holds the rules, the odds and the shoe picked from the date, tested against the published strategy chart with `node --test tests/`. `coach.mjs` explains each move, `days.mjs` keeps dates and streaks, and `table.mjs` is the page. `felt.css` holds the colours of the table itself, the only literal colours in `site/`. Changing the rules or the shuffle changes everyone's cards for the day: bump `RULES` in `table.mjs` with it.
 
 ### Docs
 

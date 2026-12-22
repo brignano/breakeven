@@ -13,7 +13,7 @@ Date: 2026-12-22
 - It scores whether each move was right, never winnings. There is no betting.
 - The visitor's local date seeds the shoe in the browser. There's no server, so there's no leaderboard, and a determined person could look ahead. That's fine for a practice game.
 - Scores and streaks live in this browser only (`localStorage`). Clearing it, or changing device, starts again.
-- The drawn table keeps its own colours and shapes in `site/table/felt.css`, the one file the literal-colour check and the design audit skip, until brignano/design#255 gives them a home.
+- The drawn table keeps its own colours and shapes in `site/table/felt.css`, the one file the literal-colour check skips and the design audit excepts line by line, until brignano/design#255 gives them a home.
 
 ## Consequences
 
