@@ -9,11 +9,8 @@
 .pp-media > picture > img { display: block; width: 100%; height: auto; max-height: 640px; object-fit: contain; }
 
 /* The unsigned-app help in the download panel. */
-.faq-inline { border-block: 1px solid var(--line); padding: var(--space-4) 0; margin-top: var(--space-5); }
-.faq-inline summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--ink); }
-.faq-inline summary:focus-visible { outline: 2px solid var(--action-ink); outline-offset: 4px; }
-.faq-inline p, .faq-inline ul { margin: var(--space-3) 0 0; color: var(--ink-soft); max-width: 62ch; }
-.faq-inline ul { padding-left: var(--space-5); }
+.faq-inline { border-block: 1px solid var(--line); margin-top: var(--space-5); }
+.faq-inline > ul { padding-left: var(--space-6); }
 
 /* On a phone, which can't run Breakeven, the download panel leads with
    "Send yourself the link" so the visit isn't lost (issue 34). */

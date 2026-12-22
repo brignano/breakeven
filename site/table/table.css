@@ -7,7 +7,7 @@
 .title h1 { margin: 0; font-size: var(--text-xl); line-height: 1.2; letter-spacing: var(--tracking-title); }
 .title p { margin: 0; color: var(--ink-soft); font-size: var(--text-sm); }
 
-.track { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); }
 .track li { flex: 1; height: 28px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); display: grid; place-items: center; font: var(--weight-medium) var(--text-xs)/1 var(--mono); color: var(--ink-soft); }
 .track li.ct { flex: 1.7; font-family: var(--sans); border-style: dashed; }
 .track svg, .week svg { width: 14px; height: 14px; }
@@ -21,7 +21,7 @@
 .coach { min-height: 74px; }
 .coach h2 { margin: 0; font-size: var(--text-lg); line-height: 1.35; display: flex; align-items: center; gap: var(--space-2); }
 .coach h2 svg { width: 18px; height: 18px; flex: none; } .coach .ok { color: var(--success-ink); } .coach .miss { color: var(--attention-ink); }
-.coach p { margin: 2px 0 0; color: var(--ink-soft); line-height: 1.45; }
+.coach p { margin: var(--space-1) 0 0; color: var(--ink-soft); line-height: 1.45; }
 .coach p + p { margin-top: var(--space-2); }
 .bars { margin: var(--space-3) 0 0; display: grid; gap: var(--space-1); }
 .bars div { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; } .bars dt { font-size: var(--text-sm); color: var(--ink-soft); }
@@ -44,8 +44,8 @@
 .slips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
 .slips li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line-strong); }
 .slips span { color: var(--ink-soft); font-size: var(--text-base); } .slips .num { color: var(--ink); }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; color: var(--ink-soft); font-size: var(--text-sm); }
-.week i { display: grid; place-items: center; height: 36px; margin-top: 4px; border: 1px solid var(--line-strong); border-radius: var(--radius-control); font: 500 var(--text-sm) var(--mono); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-1); text-align: center; color: var(--ink-soft); font-size: var(--text-sm); }
+.week i { display: grid; place-items: center; height: 36px; margin-top: var(--space-1); border: 1px solid var(--line-strong); border-radius: var(--radius-control); font: 500 var(--text-sm) var(--mono); }
 .back { border-top: 1px solid var(--line-strong); padding-top: var(--space-3); color: var(--ink-soft); }
 .totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-4) 0 0; }
 .totals div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
