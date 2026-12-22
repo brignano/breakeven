@@ -86,6 +86,10 @@ jobs:
             ~/.cargo/git
             desktop/target
           key: desktop-${{ runner.os }}-${{ hashFiles('desktop/Cargo.lock', 'desktop/Cargo.toml') }}
+      # nodejs.org's Node runs as a single copied file, which tests/desktop.mjs needs. The Mac's own doesn't.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: sh scripts/build-site.sh
       - name: Set the version
         run: echo "TAURI_CONFIG={\"version\":\"${RELEASE_VERSION#v}\"}" >> "$GITHUB_ENV"

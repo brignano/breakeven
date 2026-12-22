@@ -41,10 +41,14 @@ function start(exe, env, args = []) {
   return p;
 }
 async function stop(p) { if (!p.ended) { p.kill('SIGKILL'); await p.done; } await wait(500); }
-function pokerstars(dir) { // a program that waits, under PokerStars' name
+async function pokerstars(dir) { // a program that waits, under PokerStars' name
   const exe = join(dir, win ? 'PokerStars.exe' : 'PokerStarsUK'); // the folder beside it is already called PokerStars
   if (!existsSync(exe)) { copyFileSync(process.execPath, exe); chmodSync(exe, 0o755); }
-  return start(exe, process.env, ['-e', 'setTimeout(() => {}, 120000)']);
+  const p = start(exe, process.env, ['-e', 'setTimeout(() => {}, 120000)']);
+  await wait(1000);
+  // Homebrew's Node can't run as a copy. Node from nodejs.org can.
+  assert.ok(!p.ended, 'the pretend PokerStars stopped by itself, so this check would prove nothing');
+  return p;
 }
 
 const checks = {
@@ -84,20 +88,20 @@ const checks = {
   async 'closes itself when PokerStars opens'() {
     const h = home(), app = start(testBuild, h.env);
     await until('the review', 40000, () => h.last('review'));
-    const stars = pokerstars(h.dir), began = Date.now();
+    const stars = await pokerstars(h.dir), began = Date.now();
     await until('the app to close', 25000, () => app.ended);
     assert.equal(app.code, 0);
     assert.ok(Date.now() - began > 8000, 'it leaves time to read why');
     await stop(stars);
   },
   async 'reads nothing if PokerStars is already open'() {
-    const h = home(), stars = pokerstars(h.dir), app = start(testBuild, h.env);
+    const h = home(), stars = await pokerstars(h.dir), app = start(testBuild, h.env);
     await until('the app to close', 40000, () => app.ended);
     assert.deepEqual([app.code, h.events()], [0, []]);
     await stop(stars);
   },
   async 'stays open but reads nothing when you chose that, then carries on'() {
-    const h = home({ settings: { stay_open: true } }), stars = pokerstars(h.dir), app = start(testBuild, h.env);
+    const h = home({ settings: { stay_open: true } }), stars = await pokerstars(h.dir), app = start(testBuild, h.env);
     await wait(15000);
     assert.deepEqual([!!app.ended, h.events()], [false, []]);
     await stop(stars);
@@ -123,7 +127,7 @@ if (release) checks['the release build starts, and closes when PokerStars opens'
   const h = home(), app = start(release, h.env);
   await wait(12000);
   assert.ok(!app.ended, 'it keeps running');
-  const stars = pokerstars(h.dir);
+  const stars = await pokerstars(h.dir);
   await until('the app to close', 25000, () => app.ended);
   assert.deepEqual([app.code, h.events()], [0, []]);
   await stop(stars);
