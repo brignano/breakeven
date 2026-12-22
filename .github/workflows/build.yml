@@ -45,7 +45,10 @@ jobs:
           bad=$(grep -rn 'brignano/design@' site/ || true)
           test -z "$bad" || { echo "site/ loads the design system from a CDN: $bad"; exit 1; }
       - name: No literal colours in the web pages (the table's artwork keeps its own in felt.css)
-        run: "! grep -rnEi --include=*.html --include=*.css --exclude-dir=design --exclude=felt.css '#[0-9a-f]{3,8}\\b|rgba?\\(|hsla?\\(' site/"
+        run: |
+          # A design-exception comment names its issue as brignano/design#N, which isn't a colour.
+          bad=$(grep -rnEi --include=*.html --include=*.css --exclude-dir=design --exclude=felt.css '#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(' site/ | sed 's|brignano/design#[0-9]*||g' | grep -Ei '#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(' || true)
+          test -z "$bad" || { echo "Literal colours in site/:"; echo "$bad"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

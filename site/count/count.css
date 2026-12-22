@@ -25,16 +25,16 @@
 .train { display: grid; gap: var(--space-4); align-items: start; }
 @media (min-width: 1000px) { .train { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .felt { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; border-block: 1px solid var(--line-soft); }
-.pcard { box-sizing: border-box; width: 112px; height: 156px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between; padding: 10px 12px; font-family: var(--mono); font-weight: var(--weight-medium); color: var(--ink); }
+.pcard { box-sizing: border-box; width: 112px; height: 156px; border-radius: var(--radius-card); border: 1px solid var(--line-strong); background: var(--card); box-shadow: var(--card-shadow); display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-2) var(--space-3); font-family: var(--mono); font-weight: var(--weight-medium); color: var(--ink); }
 .pcard .r { font-size: 26px; line-height: 1; }
 .pcard .s { font-size: 40px; line-height: 1; align-self: center; }
 .pcard.red { color: var(--danger-ink); }
 .pcard.empty { border-style: dashed; box-shadow: none; color: var(--ink-soft); align-items: center; justify-content: center; font-family: var(--sans); font-weight: normal; font-size: var(--text-sm); text-align: center; }
 .trail { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; min-height: 54px; }
 .mini { width: 40px; text-align: center; font-family: var(--mono); font-size: var(--text-sm); }
-.mini .f { border: 1px solid var(--line); border-radius: 6px; background: var(--card); padding: 4px 0; color: var(--ink); }
+.mini .f { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); padding: var(--space-1) 0; color: var(--ink); }
 .mini .f.red { color: var(--danger-ink); }
-.mini .t { color: var(--ink-soft); margin-top: 2px; }
+.mini .t { color: var(--ink-soft); margin-top: var(--space-1); }
 .guess { display: grid; gap: var(--space-4); }
 .stepper { display: flex; align-items: center; gap: var(--space-3); }
 .stepper output { font-family: var(--mono); font-size: var(--text-2xl); min-width: 3ch; text-align: center; color: var(--ink); }
