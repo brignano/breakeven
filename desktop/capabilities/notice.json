@@ -1,0 +1,6 @@
+{
+  "identifier": "notice",
+  "description": "The app's own small messages may close themselves, quit the app, or turn on staying open.",
+  "windows": ["notice"],
+  "permissions": ["allow-notice-quit", "allow-notice-stay", "allow-notice-close"]
+}

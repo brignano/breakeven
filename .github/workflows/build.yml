@@ -1,6 +1,7 @@
 name: build
 
-# Every push: run the tests and build both apps (downloadable from the run).
+# Every push: run the tests, then build the tray app (desktop/) and run it on
+# Windows and Mac (downloadable from the run).
 # To publish a release, either push a tag like v1.0.0, or run this workflow
 # from the Actions tab with a version: the release step creates the tag.
 on:
@@ -70,20 +71,46 @@ jobs:
           - os: macos-latest
             asset: Breakeven-mac.zip
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      # The version you typed, or the tag's, without its v. Otherwise Cargo.toml's.
+      RELEASE_VERSION: ${{ inputs.version || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/cache@v5
         with:
-          python-version: "3.12"
-      - run: pip install pyinstaller
-      # --icon is the .exe / .app icon; --add-data ships the PNG the window
-      # uses and the design tokens it takes its colours from.
-      - run: >
-          pyinstaller --windowed --onefile --name "Breakeven"
-          --icon ${{ runner.os == 'Windows' && 'assets/icon.ico' || 'assets/icon.icns' }}
-          --add-data "assets/icon.png:assets"
-          --add-data "assets/tokens.css:assets"
-          breakeven.py
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            desktop/target
+          key: desktop-${{ runner.os }}-${{ hashFiles('desktop/Cargo.lock', 'desktop/Cargo.toml') }}
+      - run: sh scripts/build-site.sh
+      - name: Set the version
+        if: env.RELEASE_VERSION != ''
+        run: echo "TAURI_CONFIG={\"version\":\"${RELEASE_VERSION#v}\"}" >> "$GITHUB_ENV"
+      - name: Unit tests
+        working-directory: desktop
+        run: cargo test --release --locked --features e2e
+      # Its window shows this branch's pages and reports what it sees (desktop/src/e2e.rs).
+      - name: Build the test version
+        working-directory: desktop
+        run: |
+          cargo build --release --locked --features e2e
+          mkdir -p ../out && cp target/release/breakeven${{ runner.os == 'Windows' && '.exe' || '' }} ../out/test-build${{ runner.os == 'Windows' && '.exe' || '' }}
+      - name: Build the app (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          (cd desktop && cargo build --release --locked)
+          mkdir -p dist && cp desktop/target/release/breakeven.exe dist/Breakeven.exe
+      - name: Build the app (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          (cd desktop && npx --yes @tauri-apps/cli@2.13.1 build --bundles app)
+          mkdir -p dist && cp -R desktop/target/release/bundle/macos/Breakeven.app dist/
+      - name: Run both on this computer
+        run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
 
       - name: Package (Windows)
         if: runner.os == 'Windows'

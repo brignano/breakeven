@@ -1,0 +1,10 @@
+/* The app's own pages: the small messages and "You're offline". Tokens only. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: var(--leading-body); cursor: default; }
+[hidden] { display: none !important; }
+h1 { margin: 0; font-size: var(--text-xl); line-height: 1.2; }
+p { margin: 0; }
+.notice { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); padding: var(--space-5); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); }
+#count { margin-right: auto; color: var(--ink-soft); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.offline { display: grid; justify-items: center; align-content: center; gap: var(--space-3); padding: var(--space-5); text-align: center; }

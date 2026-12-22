@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Breakeven",
+  "mainBinaryName": "Breakeven",
+  "identifier": "io.brignano.breakeven",
+  "build": { "frontendDist": "dist" },
+  "app": {
+    "windows": [],
+    "security": { "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://breakeven.brignano.io; style-src 'self' 'unsafe-inline'" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["../assets/icon.icns", "../assets/icon.ico", "../assets/icon.png"],
+    "category": "Utility",
+    "macOS": { "minimumSystemVersion": "11.0", "signingIdentity": "-" }
+  }
+}

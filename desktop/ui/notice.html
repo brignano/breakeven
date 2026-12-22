@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakeven</title>
+<link rel="stylesheet" href="/design/tokens.css">
+<link rel="stylesheet" href="/design/components.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="notice.mjs"></script>
+</head>
+<body>
+<!-- One shows at a time, by the address's #: see notice() in src/main.rs. -->
+<main class="notice" id="closing" hidden>
+  <h1>Closing for PokerStars</h1>
+  <p>PokerStars bans tools that review hands while it’s open, and can warn your account. Open Breakeven again after you play.</p>
+  <div class="acts"><span id="count"></span><button type="button" class="btn btn-primary" data-do="notice_quit">Close now</button></div>
+</main>
+<main class="notice" id="stay" hidden>
+  <h1>Stay open with PokerStars?</h1>
+  <p>PokerStars’ rules ban having a tool like this open, even when it’s paused. It could warn or restrict your account. That risk is yours.</p>
+  <div class="acts"><button type="button" class="btn btn-secondary" data-do="notice_stay">Stay open anyway</button><button type="button" class="btn btn-primary" data-do="notice_close">Keep closing</button></div>
+</main>
+<main class="notice" id="paused" hidden>
+  <h1>Paused while PokerStars is open</h1>
+  <p>Your hands will be here when you close PokerStars.</p>
+  <div class="acts"><button type="button" class="btn btn-secondary" data-do="notice_close">OK</button></div>
+</main>
+</body>
+</html>

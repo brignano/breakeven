@@ -155,9 +155,28 @@ pip install pytest && pytest -q
 
 Colours, type and the mark follow [brignano/design](https://github.com/brignano/design) (tool tier). `assets/tokens.css` is a copy of that repo's `tokens.css` at the release named by `DESIGN_TOKENS` in `.github/workflows/build.yml`, and CI fails if the two drift. The app reads every colour from that file, in light or dark, so `breakeven.py` holds no hex of its own (a test checks). To move to a newer release, replace the file, bump `DESIGN_TOKENS`, and regenerate the icon with `pip install pillow && python3 scripts/make_icon.py`.
 
+### Tray app
+
+`desktop/` is the download from the next release on ([proposal](proposals/web-first.md), phase 4; [ADR 0011](decisions/0011-tray-app-in-tauri.md)). It's a small [Tauri](https://tauri.app) app: an icon whose window opens the live website, so new features don't need a new download.
+
+- `src/main.rs` is the icon, the windows, and what happens when PokerStars opens. `hands.rs` finds and reads the hand history files. `pokerstars.rs` checks the names of the running programs. `settings.rs` remembers a folder you picked and whether to stay open.
+- `capabilities/` says who may call the app. The website can list hand files, read one from that list, and open your computer's folder window. No other site can call anything.
+- `ui/` holds the app's own pages: the messages about PokerStars and "You're offline".
+- On the website, `window.breakevenApp` exists only inside the app. `site/review/review.mjs` uses it to load your hands.
+
+You need [Rust](https://rustup.rs) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/). `cargo run` in `desktop/` opens the app on the live website. To run the full check against your copy of the pages:
+
+```bash
+sh scripts/build-site.sh
+(cd desktop && cargo test --features e2e && cargo build --features e2e)
+node tests/desktop.mjs desktop/target/debug/breakeven
+```
+
+`breakeven.py` is the old desktop app. It's still tested, but no longer built for download.
+
 ### Releasing
 
-In the Actions tab, open **build**, click **Run workflow**, and enter a version such as `v0.2.0`. You can also push a tag with that name. Either way, GitHub Actions runs the tests, builds the Windows and Mac apps with PyInstaller, and attaches both zips to a release. Every push to `main` also builds them, and you can download those builds from the Actions run.
+In the Actions tab, open **build**, click **Run workflow**, and enter a version such as `v0.2.0`. You can also push a tag with that name. Either way, GitHub Actions runs the tests, builds the tray app for Windows and Mac, runs it on both, and attaches both zips to a release. Every push to `main` also builds them, and you can download those builds from the Actions run.
 
 ### Product page
 

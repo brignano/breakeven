@@ -7,6 +7,7 @@ import { RANKS, SUITS, percent, potOdds, step } from '../pot-odds/poker.mjs';
 import { cardEl, ico } from '../table/cards.mjs';
 
 const $ = (id) => document.getElementById(id);
+const app = window.breakevenApp; // only in the tray app's window (desktop/src/main.rs): finds your hands by itself
 const KEY = 'breakeven.review'; // sessionStorage: gone when the tab closes
 const SUIT = { c: 'clubs', d: 'diamonds', h: 'hearts', s: 'spades' }, WORD = { T: '10', J: 'jack', Q: 'queen', K: 'king', A: 'ace' };
 const say = (c) => `${WORD[RANKS[c >> 2]] || RANKS[c >> 2]} of ${SUIT[SUITS[c & 3]]}`;
@@ -15,7 +16,7 @@ const el = (tag, className, ...inside) => { const e = document.createElement(tag
 const pick = (name, value) => { document.querySelector(`[name="${name}"][value="${value}"]`).checked = true; };
 const picked = (name) => document.querySelector(`[name="${name}"]:checked`).value;
 
-let st = null, reading = 0; // st: { review, source, example, left, at, view, show, y }
+let st = null, reading = 0; // st: { review, source, example, left, at, view, show, y, from }
 const save = () => { try { if (st) sessionStorage.setItem(KEY, JSON.stringify(st)); else sessionStorage.removeItem(KEY); } catch { /* full or blocked: it lasts until the page closes */ } };
 
 for (let i = 0; i < 5; i++) { const c = cardEl(['A', 's']); c.classList.add('down'); $('fan').append(c); }
@@ -27,13 +28,13 @@ function problem(title, text) {
 function busy(on) { for (const id of ['folder', 'files', 'example']) $(id).disabled = on; }
 const HUGE = 100e6; // no hand history is this big
 
-async function read(files, example = false) {
+async function read(files, example = false, from = null) {
   const me = ++reading, hands = [], left = { files: [], game: 0, watched: 0, damaged: 0 };
   let used = 0, unreadable = 0;
-  problem(); busy(true);
+  problem(); busy(true); $('missing').hidden = true; $('loading').hidden = !from || !!st;
   for (const [i, file] of files.entries()) {
     if (i % 20 === 0) { // let the page draw, and say how far along it is
-      $('folder').textContent = $('files').textContent = files.length > 20 ? `Reading ${i + 1} of ${files.length}…` : 'Reading…';
+      $('loading').textContent = $('folder').textContent = $('files').textContent = files.length > 20 ? `Reading ${i + 1} of ${files.length}…` : 'Reading…';
       await new Promise((go) => setTimeout(go));
     }
     let text = '';
@@ -44,13 +45,14 @@ async function read(files, example = false) {
     used++;
     for (const p of parts) { const { hand, skipped } = parseHand(p); if (hand) hands.push(hand); else left[skipped]++; }
   }
-  $('folder').textContent = 'Choose your folder'; $('files').textContent = 'Choose files'; busy(false);
+  $('folder').textContent = 'Choose your folder'; $('files').textContent = 'Choose files'; $('loading').hidden = true; busy(false);
   const why = leftOut(left);
   if (unreadable) why.push(`${plural(unreadable, 'file')} couldn’t be opened. Close PokerStars and try again.`);
   if (!hands.length) {
+    if (from) return notFound();
     return files.length ? problem('No Hold’em hands of yours in there', why.join(' ')) : problem('No hand histories in that folder', 'PokerStars saves them as .txt files. “Where are my hands?” below shows where to look.');
   }
-  st = { review: review(hands), source: example ? '' : `${plural(hands.length === 1 ? 1 : new Set(hands.map((h) => h.id)).size, 'hand')} from ${plural(used, 'file')}`, example, left: why, at: 0, view: 'bets', show: 'look', y: 0 };
+  st = { review: review(hands), source: example ? '' : `${plural(hands.length === 1 ? 1 : new Set(hands.map((h) => h.id)).size, 'hand')} from ${from ? `your ${from.picked ? '' : 'PokerStars '}folder.${from.emptyPick ? ' The folder you chose has no hands.' : ''}` : plural(used, 'file')}`, example, left: why, at: 0, view: st?.view ?? 'bets', show: st?.show ?? 'look', y: 0, from: from?.key };
   if (!example) window.gtag?.('event', 'hands_reviewed');
   show(); scrollTo(0, 0); $('heading').focus({ preventScroll: true });
 }
@@ -78,6 +80,21 @@ $('example').addEventListener('click', async () => {
 for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copied'; $('status').textContent = 'Copied'; } catch { getSelection().selectAllChildren($(b.dataset.copy)); }
 });
+
+// ── In the tray app ──
+// Reads the folder the app found: on opening, whenever the window comes back,
+// and when you pick another folder. Skipped when no file has changed.
+let lastKey = null;
+function notFound() { st = null; lastKey = null; save(); show(); $('missing').hidden = false; }
+async function fromApp() {
+  let found;
+  try { found = await app.list(); } catch { return; } // PokerStars just opened, so the app is taking this window away
+  if (!found.files.length) return notFound();
+  const key = JSON.stringify([found.picked, found.emptyPick, ...found.files.map((f) => [f.id, f.size, f.modified])]);
+  if (key === (st?.from ?? lastKey)) return;
+  lastKey = key;
+  await read(found.files.map((f) => ({ name: f.name, size: f.size, text: () => app.read(f.id) })), false, { ...found, key });
+}
 
 // ── Your bets ──
 const card = (c) => {
@@ -140,7 +157,7 @@ function people() {
 
 // ── The page ──
 function show() {
-  $('start').hidden = !!st; $('result').hidden = !st;
+  $('start').hidden = !!st || !!app; $('result').hidden = !st;
   if (!st) return;
   pick('view', st.view); pick('show', st.show);
   $('bets').hidden = st.view !== 'bets'; $('players').hidden = st.view !== 'players';
@@ -151,8 +168,15 @@ function show() {
 for (const r of document.querySelectorAll('[name="view"], [name="show"]')) r.addEventListener('change', () => { st.view = picked('view'); st.show = picked('show'); show(); });
 $('earlier').addEventListener('click', () => { st.at++; show(); });
 $('later').addEventListener('click', () => { st.at--; show(); });
-$('again').addEventListener('click', () => { st = null; save(); show(); scrollTo(0, 0); $('files').focus({ preventScroll: true }); });
+if (!app) $('again').addEventListener('click', () => { st = null; save(); show(); scrollTo(0, 0); $('files').focus({ preventScroll: true }); });
 addEventListener('pagehide', () => { if (st) { st.y = scrollY; save(); } });
 
 try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch { /* start fresh */ }
 try { show(); if (st) scrollTo(0, st.y); } catch { st = null; save(); show(); } // saved by an older version
+if (app) {
+  $('again').textContent = 'Change folder';
+  for (const id of ['again', 'pick-folder']) $(id).addEventListener('click', () => app.choose());
+  $('look-again').addEventListener('click', fromApp);
+  for (const e of ['breakeven:shown', 'breakeven:folder']) addEventListener(e, fromApp);
+  fromApp();
+}
