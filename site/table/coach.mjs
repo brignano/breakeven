@@ -38,6 +38,8 @@ export function rule({ best, did, cards: c, up }) {
       : { text: 'Soft 18: stand against 2 to 8, and hit against 9, 10 or an ace.', move: between(2, 8) ? 's' : 'h' };
     if (!two || n === 12) return { text: 'Never stand on soft 17 or less. Hit.', move: 'h' };
     const from = n === 17 ? 3 : n >= 15 ? 4 : 5;
+    // Hitting and doubling can come out almost level. When hitting is a hair better, don't tell them to double.
+    if (best === 'h' && between(from, 6)) return { text: `Never stand on soft ${n}.`, move: 'h' };
     return { text: `Never stand on soft ${n}. Double against ${from === 5 ? '5 or 6' : `${from} to 6`}, otherwise hit.`, move: between(from, 6) ? 'd' : 'h' };
   }
   if (n >= 17) return { text: 'Always stand on 17 or more, unless an ace makes it soft.', move: 's' };
@@ -58,7 +60,8 @@ function reason(b, c, up) {
   }
   if (b === 'd') return `You win more than you lose from here, so it's the time to have twice the bet out.${soft ? " One more card can't take you over 21, because the ace can count as 1." : ''}`;
   if (b === 's') {
-    if (soft || n >= 19) return `${n} already beats most hands the dealer ends up with.`;
+    if (wins(c, up, 's') > 0.5) return `${n} wins more than half the time as it is, so there's no need to risk another card.`;
+    if (soft || n >= 19) return `${n} isn't a sure winner against ${cardName(up)}, but taking a card makes it worse more often than better.`;
     if (n >= 17) return `${n} isn't a strong hand, but most cards would take you over 21, so keep what you have.`;
     return `The dealer's ${u} is a weak card. The dealer has to keep drawing to 17, and goes over 21 about ${over} of the time. Let that happen.`;
   }

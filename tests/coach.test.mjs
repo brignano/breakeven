@@ -8,6 +8,12 @@ import { back, keyOf, noon, record, stats, streak } from '../site/table/days.mjs
 const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 const hand = (h) => h.split(' ').map((r) => [r, 's']);
 
+// How often one more card leaves a hand worse off (lower, or over 21), less how often it improves it.
+const harm = (cards) => RANKS.reduce((a, r) => {
+  const was = total(cards)[0], [n] = total([...cards, [r, 's']]);
+  return a + (n > 21 || n < was ? 1 : n > was ? -1 : 0) * (r === '10' ? 4 : 1) / 13;
+}, 0);
+
 // Every hand of two or three cards against every dealer card, with every move.
 function* spots() {
   for (const up of RANKS) for (const a of RANKS) for (const b of RANKS) for (const c of [null, ...RANKS]) {
@@ -26,6 +32,8 @@ test('every rule to remember agrees with the odds', () => {
     const { text, move } = rule(s);
     assert.ok(text && move in s.o, s.at);
     assert.ok(s.o[s.o.best] - s.o[move] < CLOSE, `${s.at}: "${text}" says ${move}, the odds say ${s.o.best}`);
+    // After a mistake the rule sits under "Better to ...", so it has to say the same thing.
+    if (!s.ok) assert.equal(move, s.best, `${s.at}: "${text}"`);
   }
 });
 
@@ -38,7 +46,8 @@ test('every explanation is whole, and what it says is true of that hand', () => 
     if (/ace can count as 1/.test(all)) assert.ok(soft, at);
     if (/weak card\. The dealer has/.test(all)) assert.ok(val(s.up) >= 2 && val(s.up) <= 6, at);
     if (/You win more than you lose/.test(all)) assert.ok(s.o.d > 0, at);
-    if (/already beats most/.test(all)) assert.ok(wins(s.cards, s.up, 's') > 0.35, at);
+    if (/more than half the time as it is/.test(all)) assert.ok(wins(s.cards, s.up, 's') > 0.5, at);
+    if (/isn't a sure winner/.test(all)) assert.ok(wins(s.cards, s.up, 's') <= 0.5 && harm(s.cards) > 0, at);
     if (/Two hands|Two hands starting/.test(all)) assert.equal(s.best, 'p', at);
     if (/most cards would take you over/.test(all)) assert.ok(busts(s.cards) > 0.5, at);
   }
