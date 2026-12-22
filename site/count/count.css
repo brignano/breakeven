@@ -27,6 +27,8 @@
   .rail { flex: none; min-height: 0; height: clamp(264px, 100dvh - 410px, 420px); } .coach { min-height: 100px; }
   [data-lesson="2"] .rail { height: clamp(214px, 100dvh - 460px, 370px); } [data-lesson="2"] .coach { min-height: 150px; }
 }
+/* The segmented control reads as decks without its label, and one row keeps the buttons on screen. */
+@media (max-width: 389px) { .setup .lbl { display: none; } }
 @media (min-width: 900px) {
   .setup { grid-area: track; } [data-lesson="2"] .coach { min-height: 130px; }
   .acts.three .btn, .acts.two .btn { grid-column: auto; }

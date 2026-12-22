@@ -91,8 +91,10 @@
 .mid .card3 { --cw: clamp(64px, 24cqw, 120px); } /* design-exception: brignano/design#255 */
 .mid.one .card3 { --cw: clamp(80px, 34cqh, 170px); } /* design-exception: brignano/design#255 */
 .mid .card3 + .card3 { margin-left: 0; } /* design-exception: brignano/design#255 */
-/* Every card of a round, small, with what it was worth: rank and suit only. */
-.mid.all .card3 { --cw: clamp(32px, 11.5cqh, 74px); } /* design-exception: brignano/design#255 */
+/* Every card of a round, small, with what it was worth: rank and suit only. Five to a row, clear of the shoe and its label. */
+.mid.all { --cw: clamp(32px, 11.5cqh, 74px); padding-inline: calc((100% - 5 * var(--cw) - 4 * var(--space-2)) / 2 - 1px); } /* design-exception: brignano/design#255 */
+@media (max-width: 389px) { .mid.all { top: 30%; } .felt:has(.mid.all) .decks { visibility: hidden; } }
+.mid.all .card3 { --cw: inherit; } /* design-exception: brignano/design#255 */
 .mid.all .pips, .mid.all .court, .mid.all .ix.b { display: none; } /* design-exception: brignano/design#255 */
 .mid.all .ix { left: 0; right: 0; top: 14%; width: auto; font-size: calc(var(--cw) * .5); } /* design-exception: brignano/design#255 */
 .mid.all .ix svg { width: calc(var(--cw) * .34); height: calc(var(--cw) * .34); } /* design-exception: brignano/design#255 */
