@@ -2,6 +2,7 @@
 // sent is a hands_reviewed event when you open hands (visits.js), with nothing from
 // the hands. Reading and wording are in hands.mjs; the simulating is in grade-worker.mjs.
 import { cost, explain, grade, leftOut, parseHand, playerStyle, review, splitHands, summary } from './hands.mjs';
+import { grader } from './grader.mjs';
 import { RANKS, SUITS, percent, potOdds, step } from '../pot-odds/poker.mjs';
 import { cardEl, ico } from '../table/cards.mjs';
 
@@ -101,22 +102,18 @@ function spotEl(s, equity) {
   a.addEventListener('auxclick', () => openInPotOdds(s));
   return el('li', '', a);
 }
-let worker, run = 0;
+const check = grader(
+  () => new Worker(new URL('./grade-worker.mjs', import.meta.url), { type: 'module' }),
+  (s) => { if (!st?.review.sessions.includes(s)) return; save(); if (s === st.review.sessions[st.at]) bets(); },
+  () => { $('heading').textContent = 'That didn’t work'; $('none').textContent = 'Refresh the page to try again.'; $('none').hidden = false; },
+);
 function bets() {
   const s = st.review.sessions[st.at], many = st.review.sessions.length > 1;
   $('summary').textContent = summary(s);
   $('days').hidden = !many; $('earlier').disabled = st.at === st.review.sessions.length - 1; $('later').disabled = st.at === 0;
   $('spots').replaceChildren(); $('none').hidden = true; $('filter').hidden = !s.spots.length;
   if (!s.spots.length) { $('heading').textContent = 'No bets to look at'; $('none').textContent = 'Nobody bet into you in this session.'; $('none').hidden = false; return; }
-  if (!s.equities) {
-    $('heading').textContent = 'Checking your bets…';
-    if (!worker) {
-      worker = new Worker(new URL('./grade-worker.mjs', import.meta.url), { type: 'module' });
-      worker.onmessage = ({ data }) => { if (st && data.id === run) { st.review.sessions[st.at].equities = data.equities; save(); bets(); } };
-      worker.onerror = () => { worker = null; $('heading').textContent = 'That didn’t work'; $('none').textContent = 'Refresh the page to try again.'; $('none').hidden = false; };
-    }
-    return worker.postMessage({ id: ++run, spots: s.spots.map(({ hole, board, opponents }) => ({ hole, board, opponents })) });
-  }
+  if (!s.equities) { $('heading').textContent = 'Checking your bets…'; return check(s); }
   const looks = s.spots.map((b, i) => grade(b.action, s.equities[i], potOdds(b.pot, b.call), b.board.length === 5).look), n = looks.filter(Boolean).length;
   $('heading').textContent = n ? `${plural(n, 'bet')} worth a second look` : 'Nothing needs a second look';
   $('status').textContent = $('heading').textContent;

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cost, explain, grade, leftOut, parseHand, playerStats, playerStyle, review, splitHands, summary } from '../site/review/hands.mjs';
+import { grader } from '../site/review/grader.mjs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const expected = JSON.parse(read('hands/expected.json'));
@@ -93,4 +94,16 @@ test('what was left out', () => {
     '1 hand isn’t Texas Hold’em. Other games, like Omaha, aren’t covered yet.',
     '1,200 hands are cut off or in a format Breakeven can’t read.']);
   assert.match(leftOut({ ...none, files: ['a', 'b', 'c', 'd'] })[0], /^4 files have .*: a, b, c and more\.$/);
+});
+
+test('odds land on the session they were asked for, even after switching', () => {
+  const sent = [], done = [], worker = { postMessage: (m) => sent.push(m) };
+  const check = grader(() => worker, (s) => done.push(s), () => {});
+  const a = { spots: [{ hole: [1], board: [], opponents: 1 }] }, b = { spots: [] };
+  check(a); check(b); check(a); // back to the first before either answer: not asked twice
+  assert.equal(sent.length, 2);
+  worker.onmessage({ data: { id: sent[1].id, equities: [] } });
+  worker.onmessage({ data: { id: sent[0].id, equities: [0.4] } });
+  assert.deepEqual([a.equities, b.equities], [[0.4], []]);
+  assert.deepEqual(done, [b, a]);
 });

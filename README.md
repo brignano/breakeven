@@ -179,7 +179,7 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 ### Review hands page
 
-`site/review/` ([proposal](proposals/web-first.md), phase 3). `hands.mjs` is a port of the hand history parser, price checks and player stats in `breakeven.py`, plus the words the page shows. `grade-worker.mjs` plays the hands out with the same runs and random numbers as Pot odds, so a bet opened there shows the same chance. `review.mjs` is the page. It keeps the result in `sessionStorage`, so you can open a bet in Pot odds and come back.
+`site/review/` ([proposal](proposals/web-first.md), phase 3). `hands.mjs` is a port of the hand history parser, price checks and player stats in `breakeven.py`, plus the words the page shows. `grade-worker.mjs` plays the hands out with the same runs and random numbers as Pot odds, so a bet opened there shows the same chance. `grader.mjs` puts each answer on the session it was asked for. `review.mjs` is the page. It keeps the result in `sessionStorage`, so you can open a bet in Pot odds and come back.
 
 Both parsers are held to `tests/hands/expected.json`. After changing one, change the other and run `python3 tests/hands/expected.py`. The example hands come from `node scripts/make-example-hands.mjs`.
 
