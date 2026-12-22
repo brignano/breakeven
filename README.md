@@ -59,7 +59,7 @@ Every release is built in public from this repository by GitHub Actions ([`build
 
 ## Review your hands in your browser
 
-[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) reads your PokerStars hand histories on your device. Choose the folder PokerStars keeps them in (the page tells you where), or a few files.
+[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) reads your PokerStars hand histories on your device. Close PokerStars first, because [its rules](docs/usage.md#playing-by-the-rules) ban tools like this one while it's open. Then choose the folder PokerStars keeps them in (the page tells you where), or a few files.
 
 - **Your bets** starts with the calls and folds worth a second look, costliest first, with what you paid and how often you'd win. **Every bet** shows the rest. Tap one to open it in Pot odds.
 - **Players** says how everyone at your table plays and what to do about it, from every hand you opened that they were in. Under 20 hands is too early to tell.

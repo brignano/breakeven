@@ -1,11 +1,11 @@
 # 0011: The tray app is built with Tauri and opens the live website
 
-Status: proposed, until the Mac trial passes
+Status: accepted
 Date: 2026-12-22
 
 ## Context
 
-The download becomes a tray icon that opens the website's screens in its own window and reads the PokerStars hand history folder (ADR 0006, ADR 0010, #61). It needs a language, a web view and a package. The same small app was built three ways and run on GitHub's Windows Server 2025 machines ([run 1](https://github.com/brignano/breakeven/actions/runs/51138558289), [run 2](https://github.com/brignano/breakeven/actions/runs/51139697544)). Each one had to show an icon, open Review hands, read a hand file, refuse a file outside the folder, notice a new hand, and survive its window closing.
+The download becomes a tray icon that opens the website's screens in its own window and reads the PokerStars hand history folder (ADR 0006, ADR 0010, #61). It needs a language, a web view and a package. The same small app was built three ways and run on GitHub's Windows Server 2025 and Mac machines ([run 1](https://github.com/brignano/breakeven/actions/runs/51138558289), [run 2](https://github.com/brignano/breakeven/actions/runs/51139697544)). Each one had to show an icon, open Review hands, read a hand file, refuse a file outside the folder, notice a new hand, and survive its window closing.
 
 | | Tauri 2.13 (Rust) | Wails 3.1 (Go) | pywebview 6.2 + pystray 0.19 (Python) |
 |---|---|---|---|
@@ -15,7 +15,7 @@ The download becomes a tray icon that opens the website's screens in its own win
 | New hand reaches the page | works | works with packed pages only | works |
 | Memory with the live page open | 133 MB | about 155 MB | 201 MB |
 | Limits which site can call the app | built in, by address | by hand, from the message's origin | none |
-| Mac | not tried yet: GitHub's Mac machines were backed up all day | not tried yet | not tried yet |
+| Mac | works the same: 3.1 MB, live website and packed pages, 302 MB of memory (counted differently from Windows, so not comparable) | not run: cancelled in GitHub's Mac queue | not run: cancelled in GitHub's Mac queue |
 
 All three use the web view the computer already has: WebView2 on Windows and WebKit on a Mac.
 
@@ -31,7 +31,7 @@ Rejected:
 - **Wails:** it holds back everything the app sends to a page until Wails' own script has loaded there. Packed pages can include that script, but every page of the public website would have to carry it too.
 - **Python:** the largest download, any page in the window can call the app, and pystray's last release was in 2023. Keeping `breakeven.py`'s language matters little, because the parsing already lives in the page.
 - **Electron**, not tried: it packs a whole browser into the download, for one icon and one window.
-- **A localhost bridge to the browser** (ADR 0006): it needs pairing and a browser permission prompt. The app's own window needs neither.
+- **The paired localhost bridge to the browser.** This replaces that part of ADR 0006. The bridge needs pairing and a browser permission prompt. The app's own window needs neither.
 
 ## Consequences
 

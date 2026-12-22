@@ -1,6 +1,6 @@
 # 0006: Breakeven is web first; the desktop app becomes a tray companion
 
-Status: accepted, in part replaced by [0010](0010-one-set-of-screens.md)
+Status: accepted, in part replaced by [0010](0010-one-set-of-screens.md) and [0011](0011-tray-app-in-tauri.md)
 Date: 2026-12-20
 
 ## Context

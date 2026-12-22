@@ -15,7 +15,7 @@ The full guide. For a quick tour, see the [README](../README.md).
 Your hand stays in your browser. **New hand** clears the cards and amounts. 
 ## Reviewing your hands in your browser
 
-[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) opens the hand histories PokerStars saves on your computer (see [where they are](#tracking-your-pokerstars-hands)). Hold'em hands only, in English.
+[breakeven.brignano.io/review](https://breakeven.brignano.io/review/) opens the hand histories PokerStars saves on your computer (see [where they are](#tracking-your-pokerstars-hands)). Close PokerStars first ([why](#playing-by-the-rules)). Hold'em hands only, in English.
 
 - **Choose your folder** reads every `.txt` file in it and the folders inside. The folder is hidden on both systems. On Windows, paste its path into the box at the bottom of the window. On a Mac, press Command, Shift and G, then paste. **Choose files** opens just the ones you pick. Your browser may call this an upload, but nothing leaves your device.
 - **Your bets** uses the same [price checks](#your-spots) as the desktop app, in plainer words. *Folding gave up a good price* and *This call cost too much* are worth a look. *This river call cost too much* is a plain mistake, because no cards were left to come. The costliest come first. Tap a bet to open it in Pot odds.
