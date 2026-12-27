@@ -117,6 +117,21 @@ jobs:
         run: |
           (cd desktop && npx --yes @tauri-apps/cli@2.13.1 build --bundles app --config "$TAURI_CONFIG")
           mkdir -p dist && cp -R desktop/target/release/bundle/macos/Breakeven.app dist/
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Compress-Archive -Path "dist/Breakeven.exe" -DestinationPath "${{ matrix.asset }}"
+
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        # ditto keeps the .app bundle's permissions and symlinks; plain zip breaks it.
+        run: ditto -c -k --keepParent "dist/Breakeven.app" "${{ matrix.asset }}"
+      # Everything below uses the app out of the zip, as a player would.
+      - name: Unpack it
+        run: |
+          rm -rf dist && mkdir dist
+          if [ "$RUNNER_OS" = Windows ]; then powershell -NoProfile -Command 'Expand-Archive ${{ matrix.asset }} dist'
+          else ditto -x -k "${{ matrix.asset }}" dist && codesign --verify --deep dist/Breakeven.app; fi
       - name: The app says the right version
         run: |
           if [ "$RUNNER_OS" = Windows ]; then got=$(powershell -NoProfile -Command '(Get-Item dist/Breakeven.exe).VersionInfo.ProductVersion' | tr -d '\r')
@@ -131,20 +146,11 @@ jobs:
       - name: Run both on this computer
         run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
 
-      - name: Package (Windows)
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: Compress-Archive -Path "dist/Breakeven.exe" -DestinationPath "${{ matrix.asset }}"
-
-      - name: Package (macOS)
-        if: runner.os == 'macOS'
-        # ditto keeps the .app bundle's permissions and symlinks; plain zip breaks it.
-        run: ditto -c -k --keepParent "dist/Breakeven.app" "${{ matrix.asset }}"
-
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}
+          archive: false # it's a zip already; a second one around it is confusing to open
 
   # One job publishes, so the two builds don't race to create the same release.
   release:
@@ -156,6 +162,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
+          skip-decompress: true # attach the zips as they are
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.version || github.ref_name }}
