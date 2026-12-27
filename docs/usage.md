@@ -6,6 +6,7 @@ The full guide. For a quick tour, see the [README](../README.md).
 
 [breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) works on a phone or a computer, with nothing to install.
 
+- **Hold'em, Omaha or Omaha hi-lo.** Choose at the top. In Omaha you pick four cards, and your hand is always exactly two of them plus three from the table. In regular Omaha the best hand takes the whole pot. In hi-lo the best high hand and the best low hand split it, and the answer goes by your average share of the pot. A low needs five different cards, 8 or lower, with aces low ("eight or better"); if nobody has one, the high hand takes it all. No-limit and pot-limit have the same odds, so there's nothing to choose. Five-card Omaha isn't covered. Changing the game keeps the board, the amounts and your cards, except that Hold'em keeps only the first two.
 - **Cards.** Tap cards in the deck to fill your hand, then the flop, turn and river. The bright slot is filled next. Tap a card on the table, or the same card in the deck, to take it back.
 - **Pot, with their bet.** Everything in the middle, including the bet you're facing. It can't be less than your call.
 - **You have to call.** What you would put in. Type 0 if it's free to stay in. **−** and **+** move an amount by the big blind (1 until you set it).

@@ -9,6 +9,9 @@
 .calc-title h1 { margin: 0; font-size: var(--text-xl); line-height: 1.2; letter-spacing: var(--tracking-title); }
 .calc-title p { margin: 0; color: var(--ink-soft); font-size: var(--text-sm); }
 
+.calc-title .segmented { margin-top: var(--space-2); }
+.calc-title .segmented ~ p { margin-top: var(--space-2); }
+
 /* A poker table is an oval; felt.css draws the blackjack one. */
 .calc .rail { flex: none; min-height: 0; max-height: none; height: 272px; border-radius: 130px; } /* design-exception: brignano/design#255 */
 .calc .felt { border-radius: 117px; } /* design-exception: brignano/design#255 */
@@ -24,7 +27,9 @@
 .chips i:nth-child(1) { bottom: 0; } .chips i:nth-child(2) { bottom: 4px; } .chips i:nth-child(3) { bottom: 8px; } .chips i:nth-child(4) { bottom: 12px; } .chips i:nth-child(5) { bottom: 16px; }
 .board, .mine { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: clamp(4px, 1.2cqw, 10px); } /* design-exception: brignano/design#255 */
 .board { top: 35%; --size: min(13cqw, 18.5cqh); } .mine { bottom: 4%; --size: min(17cqw, 22cqh); }
-.slot:nth-child(4), .slot:nth-child(5) { margin-left: clamp(2px, 1cqw, 10px); } /* design-exception: brignano/design#255 */
+.mine.four { --size: min(13cqw, 19cqh); bottom: 6%; gap: clamp(3px, .8cqw, 8px); } /* design-exception: brignano/design#255 */
+.villain.four .card3 + .card3 { margin-left: calc(var(--cw) * -.78); rotate: 4deg; } /* design-exception: brignano/design#255 */
+.board .slot:nth-child(4), .board .slot:nth-child(5) { margin-left: clamp(2px, 1cqw, 10px); } /* design-exception: brignano/design#255 */
 .slot { flex: none; width: var(--size); height: calc(var(--size) * 1.42); padding: 0; border: 0; border-radius: calc(var(--size) * .1); background: none; cursor: pointer; } /* design-exception: brignano/design#255 */
 .slot .card3 { --cw: var(--size); pointer-events: none; } /* design-exception: brignano/design#255 */
 /* Each content is set twice: older browsers drop the one with the silent alt text. */
