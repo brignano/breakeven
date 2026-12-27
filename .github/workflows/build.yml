@@ -163,6 +163,7 @@ jobs:
         with:
           merge-multiple: true
           skip-decompress: true # attach the zips as they are
+      - run: test -s Breakeven-windows.zip && test -s Breakeven-mac.zip # the site links to both
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.version || github.ref_name }}
