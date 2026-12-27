@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakeven blackjack course preview</title>
+<meta name="claude:search" content="Preview of a paid blackjack course on Breakeven: the sales page, the screen where a buyer enters their key, the list of ten lessons, and one lesson you can play on a drawn blackjack table. Nothing can be bought here.">
+<!-- @brignano/design from site/design/. Demo data only, nothing is for sale. In this repo the page is a record; the shared copy is the Artifact linked in proposals/wireframes/README.md. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../site/design/tokens.css">
+<link rel="stylesheet" href="../../site/design/components.css">
+<link rel="stylesheet" href="../../site/site.css">
+<link rel="stylesheet" href="../../site/table/felt.css">
+<link rel="stylesheet" href="../../site/table/table.css">
+<style>
+.bar{display:flex;align-items:center;justify-content:center;gap:var(--space-1) var(--space-3);flex-wrap:wrap;padding:var(--space-2) var(--space-3);border-bottom:1px solid var(--line);background:var(--surface-hover);font-size:var(--text-sm)}
+.bar a{padding:var(--space-2);color:var(--ink-soft);text-underline-offset:3px} .bar a[aria-current]{color:var(--ink);font-weight:var(--weight-semibold);text-decoration:none}
+[data-view][hidden]{display:none!important}
+.wrap{box-sizing:border-box;max-width:68rem;margin-inline:auto;padding:var(--space-6) var(--space-4) var(--space-8)}
+.wrap *{box-sizing:border-box;min-width:0} .wrap p{margin:0} .soft{color:var(--ink-soft)}
+.wrap h1{margin:0;font-size:var(--text-4xl);line-height:1.05;letter-spacing:-.02em;text-wrap:balance} .wrap h2{margin:0;font-size:var(--text-2xl);line-height:1.2}
+.top{display:grid;gap:var(--space-6)} .pitch{display:grid;gap:var(--space-4);align-content:center;justify-items:start} .pitch .lede{font-size:var(--text-lg);color:var(--ink-soft)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)} .buy .btn{min-height:48px}
+.wrap section{margin-top:var(--space-7);display:grid;gap:var(--space-4)}
+.shot{height:350px;display:flex;flex-direction:column}
+.parts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.parts>li{display:grid;gap:var(--space-1) var(--space-5);padding:var(--space-4) 0;border-bottom:1px solid var(--line-strong)} .parts h3{margin:0;font-size:var(--text-lg)}
+.parts ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-1);color:var(--ink-soft)}
+.versus{display:grid;gap:var(--space-5)} .versus h3{margin:0 0 var(--space-2);font-size:var(--text-lg)} .versus ul{margin:0;padding-left:1.2em;display:grid;gap:var(--space-2)}
+.narrow{max-width:30rem;display:grid;gap:var(--space-4)} .narrow h1,.home h1{font-size:var(--text-3xl)}
+.home{display:grid;gap:var(--space-5);padding:0} .again{display:grid;gap:var(--space-3);justify-items:start;padding:var(--space-4);border:1px solid var(--attention-line);background:var(--attention-surface);border-radius:var(--radius-card)} .again h2,.home h2{font-size:var(--text-lg)}
+.lessons{list-style:none;margin:var(--space-2) 0 0;padding:0;border-top:1px solid var(--line-strong)}
+.lessons li{border-bottom:1px solid var(--line-strong)} .lessons a,.lessons li>div{display:grid;grid-template-columns:1.75rem 1fr auto;align-items:center;gap:var(--space-2);min-height:48px;color:inherit;text-decoration:none}
+.lessons a:hover{background:var(--surface-hover)} .lessons .n{font-family:var(--mono);color:var(--ink-soft)} .lessons svg{width:18px;height:18px;color:var(--success-ink)} .lessons .now{font-weight:var(--weight-semibold)}
+[data-view=lesson] .track li{height:24px}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1fr) 25rem;gap:var(--space-7)} .shot{height:430px} .shot .rail{height:auto} .parts>li{grid-template-columns:18rem 1fr} .versus{grid-template-columns:1fr 1fr;gap:var(--space-7)} .home{grid-template-columns:minmax(0,1fr) 20rem;align-items:start} .home header{grid-column:1/-1} .again{grid-row:2;grid-column:2}}
+@media(max-width:480px){.bar{gap:0} .bar span{display:none}}
+@media(max-width:899px){[data-view=lesson] .rail{flex:none;min-height:0;height:clamp(280px,42dvh,380px)}}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Preview screens"><span class="soft">Preview:</span><a href="#sales">Sales page</a><a href="#key">Just paid</a><a href="#course">Course</a><a href="#lesson">A lesson</a></nav>
+
+<main>
+<div class="wrap" data-view="sales">
+  <div class="top">
+    <div class="pitch">
+      <h1>Stop hearing “you were supposed to hit.”</h1>
+      <p class="lede">Ten short lessons at a blackjack table. Learn every move and the reason for it, then how to count, then how much money to bring.</p>
+      <div class="buy"><a class="btn btn-primary" href="#key">Get the course</a><a class="btn btn-secondary" href="#lesson">Try a lesson free</a></div>
+      <p class="soft">Price to come. Pay once, keep it. No account, no subscription.</p>
+    </div>
+    <div class="shot" aria-hidden="true"><div class="rail"><div class="felt" data-phase="over"><svg class="print" viewBox="0 0 400 130"><path id="arc0" d="M30 22Q200 92 370 22" fill="none"/><path d="M22 40Q200 116 378 40M32 -2Q200 64 368 -2" class="lines"/><text class="big"><textPath href="#arc0" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text></svg><div class="kit"><div class="tray"><i style="height:20%"></i></div><div class="rack"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shoe"><i style="height:70%"></i></div></div><div class="seat dealer" id="d0"></div><div class="seat me" id="m0"></div></div></div></div>
+  </div>
+  <section><h2>What's in it</h2><ul class="parts" id="parts"></ul></section>
+  <section><h2>What stays free, and what you pay for</h2>
+    <div class="versus">
+      <div><h3>Free, as it is today</h3><ul><li>The Daily table: eight hands a day, with the reason for each move</li><li>Count cards: three starter lessons and the counter</li><li>Pot odds and Review hands for poker</li></ul></div>
+      <div><h3>In the course</h3><ul><li>The whole game in order, one idea at a time</li><li>The hands you get wrong come back until you get them right</li><li>Counting at the speed of a real table, and the moves it changes</li><li>A final test: a whole shoe, moves and count together</li></ul></div>
+    </div>
+  </section>
+  <section><h2>Good to know</h2>
+    <div class="faq accordion">
+      <details class="disclosure" open><summary>Will I win money?</summary><p>Nobody can promise that. Playing every hand right still leaves the house slightly ahead. Counting well can tip it a little your way, and you can still lose for a long time. The course shows you how long.</p></details>
+      <details class="disclosure"><summary>Can I use it at the casino?</summary><p>No, it's for learning at home. Many casinos, and some states, ban using a phone or any device at the table.</p></details>
+      <details class="disclosure"><summary>How do I get in after I pay?</summary><p>You get a key on the receipt right away. Enter it once in each browser you use.</p></details>
+      <details class="disclosure"><summary>What if gambling stops being fun?</summary><p>Free, private help is at <a class="link" href="https://www.ncpgambling.org/">ncpgambling.org</a>.</p></details>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" data-view="key" hidden><div class="narrow">
+  <h1>You're in. Enter your key.</h1>
+  <p class="soft">It's on the receipt that just opened, and in your email.</p>
+  <form id="unlock" class="narrow"><div class="field"><label for="keybox">Your key</label><input id="keybox" value="DEMO0000-DEMO0000-DEMO0000-DEMO0000" autocomplete="off" spellcheck="false"><p class="field-hint">You only do this once in each browser.</p></div><button class="btn btn-primary">Open the course</button></form>
+  <p class="soft">Lost it? <a class="link" href="#key">Find it with your email</a>.</p>
+</div></div>
+
+<div class="wrap" data-view="course" hidden><div class="home">
+  <header><h1>Blackjack course</h1><p class="soft">3 of 10 lessons done</p></header>
+  <div class="again"><h2>3 hands to see again</h2><p>15 against a 10, 12 against a 3, and soft 18 against a 9. You missed these last time.</p><a class="btn btn-secondary" href="#lesson">Practice them</a></div>
+  <ol class="lessons" id="lessons"></ol>
+</div></div>
+
+<div data-view="lesson" hidden><div class="page" id="play" data-phase="play">
+  <div class="title"><div><h1>12 to 16</h1><p>Lesson 2: the hands that cost you most</p></div></div>
+  <ol class="track" id="track" aria-label="Hands"></ol>
+  <section class="rail" aria-label="Blackjack table"><div class="felt"><svg class="print" viewBox="0 0 400 130" aria-hidden="true"><path id="arc1" d="M30 22Q200 92 370 22" fill="none"/><path d="M22 40Q200 116 378 40M32 -2Q200 64 368 -2" class="lines"/><text class="big"><textPath href="#arc1" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text></svg><div class="kit"><div class="tray" aria-hidden="true"><i style="height:16%"></i></div><div class="rack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shoe" aria-hidden="true"><i style="height:74%"></i></div></div><div class="seat dealer" id="d1"></div><div class="seat me" id="m1"></div></div></section>
+  <div class="coach" id="coach" aria-live="polite"></div>
+  <div class="acts" id="acts"></div>
+</div></div>
+</main>
+
+<script type="module">
+import { odds, total } from '../../site/table/blackjack.mjs';
+import { explain, phrase } from '../../site/table/coach.mjs';
+import { cardEl, ico, slideFrom } from '../../site/table/cards.mjs';
+const $ = (id) => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const PARTS = [
+  ['Know every move', ['How the house wins, and which tables to skip', '12 to 16', 'Hands with an ace', 'When to double', 'When to split']],
+  ['Keep the count', ['Count at table speed', 'How many decks are left', 'When the count changes the move']],
+  ['Bring the right money', ['How much to bring, and how bad a bad night gets']],
+  ['Prove it', ['The last shoe: moves and count together']],
+];
+$('parts').innerHTML = PARTS.map(([h, l]) => `<li><h3>${h}</h3><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('');
+$('lessons').innerHTML = PARTS.flatMap((p) => p[1]).map((x, i) => i === 3
+  ? `<li><a href="#lesson" class="now"><span class="n">4</span><span>${x}</span><span class="btn btn-primary btn-sm">Start</span></a></li>`
+  : `<li><${i === 1 ? 'a href="#lesson"' : 'div'}><span class="n">${i + 1}</span><span>${x}</span>${i < 3 ? `${ico('yes')}<span class="visually-hidden">Done</span>` : '<span></span>'}</${i === 1 ? 'a' : 'div'}></li>`).join('');
+
+const NAMES = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King', s: 'spades', h: 'hearts', d: 'diamonds', c: 'clubs' };
+function seat(el, cards, label, live) {
+  const hand = document.createElement('div'); hand.className = `hand${live ? ' live' : ''}`;
+  const row = document.createElement('div'); row.className = 'row';
+  row.append(...cards.map((c) => { const e = cardEl(c || ['A', 's']); if (!c) e.classList.add('down'); e.setAttribute('role', 'img'); e.setAttribute('aria-label', c ? `${NAMES[c[0]] || c[0]} of ${NAMES[c[1]]}` : 'Face-down card'); return e; }));
+  const sum = document.createElement('div'); sum.className = 'sum'; sum.innerHTML = label;
+  hand.append(row, sum); el.replaceChildren(hand); return [...row.children];
+}
+seat($('d0'), [['10', 's'], null], 'Dealer shows 10'); seat($('m0'), [['9', 'h'], ['6', 'c']], 'You <b>15</b>');
+
+// The lesson. A hand you get wrong goes to the back of the line.
+const HANDS = [['10', '6', '6'], ['9', '6', '10'], ['10', '2', '4'], ['10', '4', '7'], ['10', '2', '3'], ['8', '5', '2']];
+const MOVES = { h: 'Hit', s: 'Stand' };
+let line, at, marks, missed;
+const track = () => { $('track').innerHTML = line.map((h, i) => `<li class="${marks[i] || (i === at ? 'now' : '')}">${marks[i] ? ico(marks[i] === 'ok' ? 'yes' : 'no') : i + 1}</li>`).join(''); };
+const say = (head, html, state = '') => { $('coach').innerHTML = `<h2 class="${state}">${state && ico(state === 'ok' ? 'yes' : 'no')}${head}</h2>${html}`; };
+const acts = (l) => { $('acts').innerHTML = l.map(([m, t, k]) => `<button type="button" class="btn ${k}" data-m="${m}">${t}</button>`).join(''); };
+const hand = () => { const [a, b, up] = line[at]; return { cards: [[a, 's'], [b, 'h']], up }; };
+function begin() { line = HANDS.slice(); at = 0; marks = []; missed = []; deal(); }
+function deal() {
+  const { cards, up } = hand(); track();
+  const els = [...seat($('m1'), cards, `You <b>${total(cards)[0]}</b>`, true), ...seat($('d1'), [[up, 'c'], null], `Dealer shows ${up}`)];
+  if (!still && !$('play').parentNode.hidden) els.forEach((e, i) => slideFrom(document.querySelector('#play .shoe'), e, i * 110, !e.classList.contains('down')));
+  say(at >= HANDS.length ? 'This one again' : at ? 'Hit or stand?' : 'One question decides these', at ? '<p>Is the dealer likely to go over 21?</p>' : '<p>Is the dealer likely to go over 21? With 2 to 6 showing, often enough to wait. With 7 or more, no.</p>');
+  acts([['h', 'Hit', 'btn-secondary half'], ['s', 'Stand', 'btn-secondary half']]);
+}
+function answer(did) {
+  const { cards, up } = hand(), best = odds(cards, up, false).best, ok = did === best, e = explain({ did, best, ok, cards, up });
+  marks[at] = ok ? 'ok' : 'miss'; if (!ok) { missed.push(line[at]); line.push(line[at]); }
+  track();
+  const bars = e.bars ? `<dl class="bars">${e.bars.map((b) => `<div><dt>${MOVES[b.move]}</dt><dd><i style="width:${b.n}%"></i><span>${b.verb} ${b.n}%</span></dd></div>`).join('')}</dl>` : '';
+  say(ok ? `Right, ${phrase(best, cards)}` : `Better to ${phrase(best, cards)}`, `<p>${e.why}</p>${ok ? '' : `${bars}<p>You'll see this one again.</p>`}`, ok ? 'ok' : 'miss');
+  acts([[at + 1 < line.length ? 'next' : 'end', at + 1 < line.length ? 'Next hand' : 'Finish', 'btn-primary wide']]); $('acts').firstChild.focus({ preventScroll: true });
+}
+function end() {
+  const names = [...new Set(missed.map(([a, b, up]) => `${total([[a], [b]])[0]} against a ${up}`))];
+  say(names.length ? 'Lesson done' : 'All six, first try', `<p>${names.length ? `Coming back next time: ${names.join(', ')}.` : 'Nothing to bring back from this lesson.'}</p>`);
+  acts([['again', 'Go again', 'btn-secondary half'], ['home', 'All lessons', 'btn-primary half']]); $('acts').lastChild.focus({ preventScroll: true });
+}
+$('acts').addEventListener('click', (ev) => { const m = ev.target.closest('[data-m]')?.dataset.m; if (!m) return; if (MOVES[m]) answer(m); else if (m === 'next') { at++; deal(); } else if (m === 'end') end(); else if (m === 'again') begin(); else location.hash = 'course'; });
+$('unlock').addEventListener('submit', (ev) => { ev.preventDefault(); location.hash = 'course'; });
+
+function show() {
+  const v = ['sales', 'key', 'course', 'lesson'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'sales';
+  document.querySelectorAll('[data-view]').forEach((e) => { e.hidden = e.dataset.view !== v; });
+  document.querySelectorAll('.bar a').forEach((a) => (a.hash === `#${v}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  if (v === 'lesson') begin(); scrollTo(0, 0);
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

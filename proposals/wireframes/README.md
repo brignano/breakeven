@@ -16,3 +16,4 @@ link and needs his explicit OK before the build starts.
 | Count cards lessons (playable preview, Artifact only) | #54 | [Artifact](https://claude.ai/artifact/8PvfCvsDysoictWM9XBWLL) | approved 2026-12-22 |
 | Pot odds, Review and Players at the poker table (clickable preview, Artifact only) | #37, #56, #59 | [Artifact](https://claude.ai/artifact/TmA8QkjbgYty4ydjQnEmn4) | look approved 2026-12-22; Pot odds built in #56, Review and Players in #59 (its start screen is new) |
 | [Tray app](tray-app.html) (icon menu, Review hands in the app, PokerStars messages, the website's link to it) | #61 | [Artifact](https://claude.ai/artifact/Q3VX9wWeZVC4GeroKJ7U3L) | approved 2026-12-22, with the setting to stay open |
+| [Blackjack course](blackjack-course.html) (sales page, key screen, course page, one playable lesson) | #67, #68 | [Artifact](https://claude.ai/artifact/9yxEVGftppWFEzoqgEb7oR) | awaiting his OK |
