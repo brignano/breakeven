@@ -35,6 +35,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: A release has its notes
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.version != '')
+        run: test -s "releases/${RELEASE}.md"
+        env:
+          RELEASE: ${{ inputs.version || github.ref_name }}
       - run: pip install pytest
       - run: pytest -q
       - name: Tokens match the pinned design system release
@@ -141,6 +146,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.version != '')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
@@ -149,5 +155,4 @@ jobs:
           tag_name: ${{ inputs.version || github.ref_name }}
           target_commitish: ${{ github.sha }}
           files: Breakeven-*.zip
-          # List the pull requests merged since the last release as the notes.
-          generate_release_notes: true
+          body_path: releases/${{ inputs.version || github.ref_name }}.md # written by hand (AGENTS.md)

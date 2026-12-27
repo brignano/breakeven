@@ -21,7 +21,7 @@
 .quiet { font-size: var(--text-sm); color: var(--ink-soft); }
 .on-phone { display: none; }
 @media (max-width: 700px) { .pick { display: grid; } .pick .btn { justify-content: center; } }
-@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; } #folder { display: none; } }
+@media (max-width: 700px) and (pointer: coarse) { .on-phone { display: block; } #folder, .on-computer { display: none; } }
 .start .disclosure > * + * { margin-top: var(--space-2); }
 .path { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--card); }
 .path b { display: block; font-size: var(--text-sm); } .path code { font: var(--text-sm)/1.4 var(--mono); overflow-wrap: anywhere; }
