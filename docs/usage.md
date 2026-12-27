@@ -6,6 +6,7 @@ The full guide. For a quick tour, see the [README](../README.md).
 
 [breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) works on a phone or a computer, with nothing to install.
 
+- **Hold'em or Omaha.** Choose at the top. In Omaha you pick four cards, and your hand is always exactly two of them plus three from the table. It covers regular Omaha, where the best hand takes the whole pot, not hi-lo or five-card. Changing the game keeps the board, the amounts and your first two cards.
 - **Cards.** Tap cards in the deck to fill your hand, then the flop, turn and river. The bright slot is filled next. Tap a card on the table, or the same card in the deck, to take it back.
 - **Pot, with their bet.** Everything in the middle, including the bet you're facing. It can't be less than your call.
 - **You have to call.** What you would put in. Type 0 if it's free to stay in. **−** and **+** move an amount by the big blind (1 until you set it).

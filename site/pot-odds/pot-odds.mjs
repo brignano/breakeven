@@ -6,38 +6,46 @@ import { cardEl, ico } from '../table/cards.mjs';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'breakeven.odds';
-const NAMES = ['You, first card', 'You, second card', 'Flop card 1', 'Flop card 2', 'Flop card 3', 'Turn', 'River'];
-const SHORT = ['You', 'You', 'Flop', 'Flop', 'Flop', 'Turn', 'River'];
+const BOARD = ['Flop card 1', 'Flop card 2', 'Flop card 3', 'Turn', 'River'], SHORT = ['Flop', 'Flop', 'Flop', 'Turn', 'River'];
+const size = () => (st.game === 'omaha' ? 4 : 2); // your cards come first in st.slots, then the board
+const name = (i) => (i < size() ? `You, ${['first', 'second', 'third', 'fourth'][i]} card` : BOARD[i - size()]);
 const SUIT = { c: 'clubs', d: 'diamonds', h: 'hearts', s: 'spades' }, WORD = { T: '10', J: 'jack', Q: 'queen', K: 'king', A: 'ace' };
 const parts = (c) => [RANKS[c >> 2].replace('T', '10'), SUITS[c & 3]];
 const say = (c) => `${WORD[RANKS[c >> 2]] || RANKS[c >> 2]} of ${SUIT[SUITS[c & 3]]}`;
 
-const empty = (keep) => ({ slots: Array(7).fill(null), next: 0, pot: '', call: '', opponents: 1, blind: '', ...keep });
+const empty = (keep) => ({ game: 'holdem', slots: Array(keep?.game === 'omaha' ? 9 : 7).fill(null), next: 0, pot: '', call: '', opponents: 1, blind: '', ...keep });
 let st = empty(), need = 0, run = 0, checked = false;
 
 // ── What this browser remembers: the hand on the table, so a refresh keeps it ──
 try {
   const m = JSON.parse(localStorage.getItem(KEY)), cards = m?.slots?.filter((c) => c !== null) ?? [];
-  if (m?.slots?.length === 7 && cards.every((c) => Number.isInteger(c) && c >= 0 && c < 52) && new Set(cards).size === cards.length
-    && m.next >= 0 && m.next < 7 && m.opponents >= 1 && m.opponents <= 9 && ['pot', 'call', 'blind'].every((k) => typeof m[k] === 'string')) st = empty(m);
+  if ([undefined, 'holdem', 'omaha'].includes(m?.game) && m?.slots?.length === (m.game === 'omaha' ? 9 : 7) && cards.every((c) => Number.isInteger(c) && c >= 0 && c < 52) && new Set(cards).size === cards.length
+    && m.next >= 0 && m.next < m.slots.length && m.opponents >= 1 && m.opponents <= 9 && ['pot', 'call', 'blind'].every((k) => typeof m[k] === 'string')) st = empty(m);
 } catch { /* blocked or unreadable: start empty */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* fine */ } };
 
 // ── The table ──
-const slots = NAMES.map((name, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.addEventListener('click', () => { st.slots[i] = null; st.next = i; update(); });
-  $(i < 2 ? 'mine' : 'board').append(b);
-  return b;
-});
+let slots = [];
+function laySlots() {
+  $('mine').replaceChildren(); $('board').replaceChildren();
+  $('mine').classList.toggle('four', size() === 4);
+  slots = st.slots.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.addEventListener('click', () => { st.slots[i] = null; st.next = i; update(); });
+    $(i < size() ? 'mine' : 'board').append(b);
+    return b;
+  });
+  $('seats').replaceChildren();
+}
 function drawTable(pot) {
+  if (slots.length !== st.slots.length) laySlots();
   slots.forEach((b, i) => {
     const c = st.slots[i];
     b.className = `slot${c === null ? ' empty' : ''}${c === null && i === st.next ? ' next' : ''}`;
-    b.setAttribute('aria-label', c === null ? `${NAMES[i]}, empty${i === st.next ? ', filled next' : ''}` : `${NAMES[i]}, ${say(c)}. Take it back`);
+    b.setAttribute('aria-label', c === null ? `${name(i)}, empty${i === st.next ? ', filled next' : ''}` : `${name(i)}, ${say(c)}. Take it back`);
     if (b.dataset.card !== String(c)) {
-      b.replaceChildren(c === null ? SHORT[i] : cardEl(parts(c)));
+      b.replaceChildren(c === null ? (i < size() ? 'You' : SHORT[i - size()]) : cardEl(parts(c)));
       b.firstElementChild?.setAttribute('aria-hidden', 'true'); // the label names the card
       // Draw the ranks from CSS: as text, "KKKK" is what voice control takes the button to be called.
       for (const e of b.querySelectorAll('.ix b, .court div')) { e.dataset.rank = e.textContent; e.textContent = ''; }
@@ -47,8 +55,8 @@ function drawTable(pot) {
   const n = st.opponents;
   if ($('seats').children.length !== n) $('seats').replaceChildren(...Array.from({ length: n }, (_, i) => {
     const seat = document.createElement('div'), spread = n < 4 ? 0.3 : 0.38, x = n === 1 ? 0 : (i / (n - 1) - 0.5) * 2 * spread;
-    seat.className = 'villain'; seat.style.left = `${50 + x * 100}%`; seat.style.top = `${2 + (Math.abs(x) / 0.42) ** 3 * 14}%`;
-    for (let k = 0; k < 2; k++) { const e = cardEl(['A', 's']); e.classList.add('down'); seat.append(e); }
+    seat.className = `villain${size() === 4 ? ' four' : ''}`; seat.style.left = `${50 + x * 100}%`; seat.style.top = `${2 + (Math.abs(x) / 0.42) ** 3 * 14}%`;
+    for (let k = 0; k < size(); k++) { const e = cardEl(['A', 's']); e.classList.add('down'); seat.append(e); }
     return seat;
   }));
   const chips = pot > 0 ? Math.min(5, 1 + Math.floor(Math.log2(1 + pot / (2 * (amount(st.blind) || 1))))) : 0;
@@ -70,7 +78,7 @@ function pick(c) {
   if (at >= 0) { st.slots[at] = null; st.next = at; } else {
     if (!st.slots.includes(null)) return;
     st.slots[st.next] = c;
-    for (let k = 1; k < 7 && st.slots[st.next] !== null; k++) if (st.slots[(st.next + k) % 7] === null) st.next = (st.next + k) % 7;
+    for (let k = 1, n = st.slots.length; k < n && st.slots[st.next] !== null; k++) if (st.slots[(st.next + k) % n] === null) st.next = (st.next + k) % n;
   }
   update();
 }
@@ -81,7 +89,7 @@ function drawDeck({ outs = [], dangers = [] } = {}) {
     b.setAttribute('aria-label', say(c) + (used ? ', on the table. Take it back' : out ? ', puts you ahead' : bad ? ', hurts you' : ''));
   }
   const n = outs.length, d = dangers.length;
-  const now = !st.slots.includes(null) ? 'Every card is out' : `Pick ${st.next < 2 ? 'your cards' : st.next < 5 ? 'the flop' : st.next === 5 ? 'the turn' : 'the river'}`;
+  const now = !st.slots.includes(null) ? 'Every card is out' : `Pick ${st.next < size() ? 'your cards' : ['the flop', 'the flop', 'the flop', 'the turn', 'the river'][st.next - size()]}`;
   $('deckhead').textContent = n || d ? [n && `${n} card${n > 1 ? 's' : ''} put${n > 1 ? '' : 's'} you ahead`, d && `${d} hurt${d > 1 ? '' : 's'} you`].filter(Boolean).join(', ') : now;
   $('deckhint').textContent = n || d ? [n && '✓ ahead', d && '! hurts'].filter(Boolean).join('  ') : st.slots.includes(null) ? 'Tap a card to put it on the table' : 'Tap a card to take it back';
 }
@@ -103,12 +111,13 @@ function simulated({ data }) {
 }
 function update() {
   save(); run++;
-  const pot = amount(st.pot), call = amount(st.call), hole = st.slots.slice(0, 2).filter((c) => c !== null), board = st.slots.slice(2).filter((c) => c !== null);
+  const pot = amount(st.pot), call = amount(st.call), hole = st.slots.slice(0, size()).filter((c) => c !== null), board = st.slots.slice(size()).filter((c) => c !== null);
   need = pot && call && pot >= call ? potOdds(pot, call) : 0;
   drawTable(pot); drawDeck();
+  $(st.game).checked = true; $('omaharule').hidden = st.game !== 'omaha';
   $('opponents').textContent = st.opponents;
   $('fewer').disabled = st.opponents === 1; $('more').disabled = st.opponents === 9;
-  const wait = ask({ pot, call, hole: hole.length, board: board.length });
+  const wait = ask({ pot, call, hole: hole.length, board: board.length, size: size() });
   if (wait) return show({ state: 'ask', word: wait[0], text: wait[1] });
   spot = { pot, call, opponents: st.opponents };
   if (!worker) {
@@ -132,10 +141,18 @@ for (const b of document.querySelectorAll('[data-step]')) b.addEventListener('cl
 });
 $('fewer').addEventListener('click', () => { st.opponents--; update(); });
 $('more').addEventListener('click', () => { st.opponents++; update(); });
-$('fresh').addEventListener('click', () => { st = empty({ opponents: st.opponents, blind: st.blind }); fill(); update(); });
+$('fresh').addEventListener('click', () => { st = empty({ game: st.game, opponents: st.opponents, blind: st.blind }); fill(); update(); });
 $('example').addEventListener('click', () => {
-  st = { ...st, slots: [...['Ah', 'Kh', 'Qh', '7h', '2c'].map(cardId), null, null], next: 5, pot: '60', call: '20', opponents: 1 };
+  st = { ...st, slots: [...(st.game === 'omaha' ? ['Ah', 'Kh', 'Tc', '9d', 'Qh', '7h', '2c'] : ['Ah', 'Kh', 'Qh', '7h', '2c']).map(cardId), null, null], next: size() + 3, pot: '60', call: '20', opponents: 1 };
   fill(); update(); $('fresh').focus({ preventScroll: true });
+});
+// Changing game keeps the board, the amounts and your first two cards.
+for (const g of ['holdem', 'omaha']) $(g).addEventListener('change', () => {
+  const mine = st.slots.slice(0, size()), board = st.slots.slice(size());
+  st.game = g;
+  st.slots = [...(g === 'omaha' ? [...mine, null, null] : mine.slice(0, 2)), ...board];
+  st.next = Math.max(0, st.slots.indexOf(null));
+  update();
 });
 fill(); update();
 // Opened from Review hands in this tab: offer the way back.

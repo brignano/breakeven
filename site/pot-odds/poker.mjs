@@ -58,24 +58,62 @@ export function handRank(cards) {
   return top(one, 5);
 }
 
-// Your share of the pot against `opponents` random hands. Ties split it.
+// Omaha: the best hand from exactly two of your cards and three of the board.
+// Higher wins, equal ties. Its numbers only compare with each other, not with
+// handRank's: the kind of hand, then two 13-bit rank masks to break ties.
+const ones = new Int32Array(10), twos = new Int32Array(10), threes = new Int32Array(10), suitOf = new Int32Array(10);
+export function omahaBoard(board) { // the ten sets of three, worked out once a board
+  for (let i = 0, t = 0; i < 3; i++) for (let j = i + 1; j < 4; j++) for (let k = j + 1; k < 5; k++, t++) {
+    const a = 1 << (board[i] >> 2), b = 1 << (board[j] >> 2), c = 1 << (board[k] >> 2), s = board[i] & 3;
+    ones[t] = a | b | c; twos[t] = a & b | a & c | b & c; threes[t] = a & b & c;
+    suitOf[t] = s === (board[j] & 3) && s === (board[k] & 3) ? s : -1;
+  }
+}
+export function omahaRank(cards, from = 0) { // four cards at `from`, on the last omahaBoard
+  let best = 0;
+  for (let i = from; i < from + 3; i++) for (let j = i + 1; j < from + 4; j++) {
+    const x = 1 << (cards[i] >> 2), y = 1 << (cards[j] >> 2), hand = x | y, pair = x & y;
+    const s = (cards[i] & 3) === (cards[j] & 3) ? cards[i] & 3 : -2;
+    for (let t = 0; t < 10; t++) {
+      const one = ones[t] | hand, two = twos[t] | ones[t] & hand | pair;
+      let v;
+      if (two) {
+        const three = threes[t] | twos[t] & hand | ones[t] & pair, four = threes[t] & hand | twos[t] & pair, rest = two & ~three;
+        if (four) v = 7 << 26 | four << 13 | one & ~four;
+        else if (three) v = (rest ? 6 : 3) << 26 | three << 13 | one & ~three;
+        else v = (two & two - 1 ? 2 : 1) << 26 | two << 13 | one & ~two;
+      } else {
+        const h = straight(one), flush = s === suitOf[t];
+        v = h >= 0 ? (flush ? 8 : 4) << 26 | h : (flush ? 5 << 26 : 0) | one;
+      }
+      if (v > best) best = v;
+    }
+  }
+  return best;
+}
+
+// Your share of the pot against `opponents` random hands. Ties split it. Four
+// cards in `hole` means Omaha.
 export function equity(hole, board, opponents, runs = 5000, random = Math.random) {
-  const deck = [];
+  const deck = [], omaha = hole.length === 4, size = hole.length;
   for (let c = 0; c < 52; c++) if (!hole.includes(c) && !board.includes(c)) deck.push(c);
-  const need = 5 - board.length, drawn = need + 2 * opponents, at = 2 + board.length;
-  const mine = [...hole, ...board, ...Array(need).fill(0)], theirs = [...mine];
+  const need = 5 - board.length, drawn = need + size * opponents, at = (omaha ? 0 : 2) + board.length;
+  const mine = [...(omaha ? [] : hole), ...board, ...Array(need).fill(0)], theirs = [...mine];
   let share = 0;
+  if (omaha && !need) omahaBoard(board);
   for (let i = 0; i < runs; i++) {
     for (let j = 0; j < drawn; j++) {
       const k = j + Math.floor(random() * (deck.length - j)), c = deck[k];
       deck[k] = deck[j]; deck[j] = c;
     }
     for (let j = 0; j < need; j++) mine[at + j] = theirs[at + j] = deck[j];
-    const me = handRank(mine);
+    if (omaha && need) omahaBoard(mine);
+    const me = omaha ? omahaRank(hole) : handRank(mine);
     let tied = 1;
-    for (let o = need; o < drawn && tied; o += 2) {
-      theirs[0] = deck[o]; theirs[1] = deck[o + 1];
-      const them = handRank(theirs);
+    for (let o = need; o < drawn && tied; o += size) {
+      let them;
+      if (omaha) them = omahaRank(deck, o);
+      else { theirs[0] = deck[o]; theirs[1] = deck[o + 1]; them = handRank(theirs); }
       if (them > me) tied = 0; else if (them === me) tied++;
     }
     if (tied) share += 1 / tied;
@@ -111,11 +149,11 @@ export function classify(after, needed) {
 
 // What to tell the player before there's anything to simulate, or null once
 // there is. `pot` and `call` come from amount().
-export function ask({ pot, call, hole, board }) {
+export function ask({ pot, call, hole, board, size = 2 }) {
   if (Number.isNaN(pot) || Number.isNaN(call)) return ['That isn’t an amount', 'Use numbers only, like 60 or 12.50.'];
   if (call && pot !== null && pot < call) return ['The pot looks too small', 'Count everything in the middle, including the bet you’re facing. It can’t be less than your call.'];
   const need = pot && call ? `Calling $${money(call)} to win $${money(pot)} pays if you win at least ${percent(potOdds(pot, call))} of the time.` : '';
-  if (hole < 2) return [hole ? 'Pick your other card' : 'Pick your two cards', need || 'Then type the pot and what it costs to call.'];
+  if (hole < size) return [!hole ? `Pick your ${size === 4 ? 'four' : 'two'} cards` : size - hole === 1 ? `Pick your ${size === 4 ? 'last' : 'other'} card` : `Pick ${size - hole} more cards`, need || 'Then type the pot and what it costs to call.'];
   if (board === 1 || board === 2) return ['Finish the flop', `${3 - board} more card${board === 1 ? 's' : ''} to go.`];
   return null;
 }

@@ -2,7 +2,7 @@
 // tests/test_breakeven.py, plus the words the page shows.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { amount, answer, ask, callEv, cardId, classify, equity, handRank, potOdds, spotRandom, step } from '../site/pot-odds/poker.mjs';
+import { amount, answer, ask, callEv, cardId, classify, equity, handRank, omahaBoard, omahaRank, potOdds, spotRandom, step } from '../site/pot-odds/poker.mjs';
 
 const p = (t) => t.split(' ').map(cardId);
 const near = (a, b, within) => assert.ok(Math.abs(a - b) < within, `${a} is not within ${within} of ${b}`);
@@ -91,4 +91,43 @@ test('the answer', () => {
   assert.equal(say({ call: null }).state, 'ask');
   assert.match(say({ call: null, pot: null }).text, /Type the pot and what it costs to call to see/);
   assert.match(say({ pot: null }).text, /Type the pot to see/);
+});
+
+// Omaha: exactly two of your four cards with exactly three from the table.
+const omaha = (hole, board) => { omahaBoard(board); return omahaRank(hole); };
+const slow = (h, b) => { // the best of all sixty hands, one at a time
+  let best = 0;
+  for (let i = 0; i < 3; i++) for (let j = i + 1; j < 4; j++) for (let x = 0; x < 3; x++) for (let y = x + 1; y < 4; y++) for (let z = y + 1; z < 5; z++)
+    best = Math.max(best, handRank([h[i], h[j], b[x], b[y], b[z]]));
+  return best;
+};
+
+test('Omaha ranks hands the same way as trying all sixty', () => {
+  const random = spotRandom([1, 2, 3, 4], [], 1), deck = [...Array(52).keys()];
+  for (let n = 0; n < 20000; n++) {
+    for (let j = 0; j < 13; j++) { const k = j + Math.floor(random() * (52 - j)); [deck[j], deck[k]] = [deck[k], deck[j]]; }
+    const board = deck.slice(0, 5), a = deck.slice(5, 9), b = deck.slice(9, 13);
+    assert.equal(Math.sign(omaha(a, board) - omaha(b, board)), Math.sign(slow(a, board) - slow(b, board)), `${a} against ${b} on ${board}`);
+  }
+});
+
+test('Omaha uses two of your cards, no more and no fewer', () => {
+  // One heart isn't a flush, even with four on the table: a pair of kings beats it.
+  assert.ok(omaha(p('Kc Kd 7s 6s'), p('Qh 9h 5h 2h Jc')) > omaha(p('Ah Tc 4s 3d'), p('Qh 9h 5h 2h Jc')));
+  // Three kings in your hand are only ever two of them.
+  assert.equal(omaha(p('Kc Kd Kh 4s'), p('Qh 9h 7d 2c Jc')), omaha(p('Kc Kd 3h 4s'), p('Qh 9h 7d 2c Jc')));
+  // A full house on the table isn't yours: two aces with it are.
+  assert.ok(omaha(p('Ac Ad 7s 6s'), p('Qh Qd Qs 2h 2c')) > omaha(p('Kc Jd 7s 6s'), p('Qh Qd Qs 2h 2c')));
+});
+
+test('Omaha equity', () => {
+  const run = (hole, board, opponents) => equity(p(hole), board ? p(board) : [], opponents, 20000, spotRandom(p(hole), board ? p(board) : [], opponents));
+  assert.equal(run('Ah Kh 2c 3d', 'Qh Jh Th 4s 5c', 3), 1); // a royal flush can't lose
+  near(run('Ah Kh Td 9c', 'Qh 7h 2c Js 3d', 1), 0.0763, 0.01); // every opposing hand counted: 7.63%
+  assert.ok(run('As Ah Ks Kh', '', 1) > run('As Ah Ks Kh', '', 5));
+});
+
+test('Omaha asks for four cards', () => {
+  const said = (hole) => ask({ pot: null, call: null, hole, board: 0, size: 4 })?.[0];
+  assert.deepEqual([0, 1, 2, 3, 4].map(said), ['Pick your four cards', 'Pick 3 more cards', 'Pick 2 more cards', 'Pick your last card', undefined]);
 });

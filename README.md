@@ -7,7 +7,7 @@
 **Know the math before you play.**
 
 Breakeven is a free casino helper. Each tool does one job:<br>
-**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em (in your browser, plus a Windows and Mac app), **[Review hands](https://breakeven.brignano.io/review/)**, which finds the PokerStars bets worth a second look (in your browser), the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), and **[Count cards](https://breakeven.brignano.io/count/)**, three short lessons in blackjack card counting (in your browser), with more on the way.<br>
+**[Pot odds](https://breakeven.brignano.io/pot-odds/)** for Texas Hold'em and Omaha (in your browser, plus a Windows and Mac app for Hold'em), **[Review hands](https://breakeven.brignano.io/review/)**, which finds the PokerStars bets worth a second look (in your browser), the **[Daily table](https://breakeven.brignano.io/table/)**, a new blackjack challenge every day (in your browser), and **[Count cards](https://breakeven.brignano.io/count/)**, three short lessons in blackjack card counting (in your browser), with more on the way.<br>
 [breakeven.brignano.io](https://breakeven.brignano.io)
 
 [![Latest release](https://img.shields.io/github/v/release/brignano/breakeven?label=release)](https://github.com/brignano/breakeven/releases/latest)
@@ -55,7 +55,7 @@ Every release is built in public from this repository by GitHub Actions ([`build
 
 ## Pot odds in your browser
 
-[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) is the calculator at a poker table, on your phone or computer. Tap your cards and the board in the deck, type the pot and what it costs to call, and it says **Call**, **Fold** or **Check** and why in one or two sentences. On the flop and turn it marks the cards that put you ahead (✓) and the ones that hurt you (!). Nothing is filled in for you, and your hand survives a refresh.
+[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) is the calculator at a poker table, on your phone or computer. Choose Hold'em or Omaha, tap your cards and the board in the deck, type the pot and what it costs to call, and it says **Call**, **Fold** or **Check** and why in one or two sentences. On the flop and turn it marks the cards that put you ahead (✓) and the ones that hurt you (!). Nothing is filled in for you, and your hand survives a refresh.
 
 ## Review your hands in your browser
 
@@ -137,7 +137,7 @@ No. Your cards, amounts, counts and moves stay on your device, and the Pot odds 
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
 
 **Which games does it support?**
-Pot odds covers Texas Hold'em, in cash games and tournaments, and Review hands reads PokerStars Hold'em hands. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.
+Pot odds covers Texas Hold'em and Omaha, in cash games and tournaments. Omaha means the regular kind, with four cards and the best hand taking the whole pot, not hi-lo or five-card. Review hands and the desktop app cover Hold'em only. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.
 
 ## For developers
 
@@ -194,7 +194,7 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 ### Pot odds page
 
-`site/pot-odds/` ([proposal](proposals/web-first.md), phase 2). `poker.mjs` is a port of the maths in `breakeven.py` plus the words the page shows, tested with `node --test tests/*.test.mjs`. `equity-worker.mjs` runs the simulations off the page's thread, and `pot-odds.mjs` is the page. It draws the cards and felt with the Daily table's `cards.mjs` and `felt.css`. A change to the maths goes in both `breakeven.py` and `poker.mjs` until the desktop app is replaced.
+`site/pot-odds/` ([proposal](proposals/web-first.md), phase 2). `poker.mjs` is a port of the maths in `breakeven.py`, plus Omaha (website only) and the words the page shows, tested with `node --test tests/*.test.mjs`. `equity-worker.mjs` runs the simulations off the page's thread, and `pot-odds.mjs` is the page. It draws the cards and felt with the Daily table's `cards.mjs` and `felt.css`. A change to the maths goes in both `breakeven.py` and `poker.mjs` until the desktop app is replaced.
 
 ### Review hands page
 
