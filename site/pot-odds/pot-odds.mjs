@@ -5,21 +5,21 @@ import { RANKS, SUITS, amount, answer, ask, cardId, classify, money, percent, po
 import { cardEl, ico } from '../table/cards.mjs';
 
 const $ = (id) => document.getElementById(id);
-const KEY = 'breakeven.odds';
+const KEY = 'breakeven.odds', GAMES = ['holdem', 'omaha', 'hilo'];
 const BOARD = ['Flop card 1', 'Flop card 2', 'Flop card 3', 'Turn', 'River'], SHORT = ['Flop', 'Flop', 'Flop', 'Turn', 'River'];
-const size = () => (st.game === 'omaha' ? 4 : 2); // your cards come first in st.slots, then the board
+const size = () => (st.game === 'holdem' ? 2 : 4); // your cards come first in st.slots, then the board
 const name = (i) => (i < size() ? `You, ${['first', 'second', 'third', 'fourth'][i]} card` : BOARD[i - size()]);
 const SUIT = { c: 'clubs', d: 'diamonds', h: 'hearts', s: 'spades' }, WORD = { T: '10', J: 'jack', Q: 'queen', K: 'king', A: 'ace' };
 const parts = (c) => [RANKS[c >> 2].replace('T', '10'), SUITS[c & 3]];
 const say = (c) => `${WORD[RANKS[c >> 2]] || RANKS[c >> 2]} of ${SUIT[SUITS[c & 3]]}`;
 
-const empty = (keep) => ({ game: 'holdem', slots: Array(keep?.game === 'omaha' ? 9 : 7).fill(null), next: 0, pot: '', call: '', opponents: 1, blind: '', ...keep });
+const empty = (keep) => ({ game: 'holdem', slots: Array(['omaha', 'hilo'].includes(keep?.game) ? 9 : 7).fill(null), next: 0, pot: '', call: '', opponents: 1, blind: '', ...keep });
 let st = empty(), need = 0, run = 0, checked = false;
 
 // ── What this browser remembers: the hand on the table, so a refresh keeps it ──
 try {
   const m = JSON.parse(localStorage.getItem(KEY)), cards = m?.slots?.filter((c) => c !== null) ?? [];
-  if ([undefined, 'holdem', 'omaha'].includes(m?.game) && m?.slots?.length === (m.game === 'omaha' ? 9 : 7) && cards.every((c) => Number.isInteger(c) && c >= 0 && c < 52) && new Set(cards).size === cards.length
+  if ([undefined, ...GAMES].includes(m?.game) && m?.slots?.length === (['omaha', 'hilo'].includes(m.game) ? 9 : 7) && cards.every((c) => Number.isInteger(c) && c >= 0 && c < 52) && new Set(cards).size === cards.length
     && m.next >= 0 && m.next < m.slots.length && m.opponents >= 1 && m.opponents <= 9 && ['pot', 'call', 'blind'].every((k) => typeof m[k] === 'string')) st = empty(m);
 } catch { /* blocked or unreadable: start empty */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* fine */ } };
@@ -86,12 +86,12 @@ function drawDeck({ outs = [], dangers = [] } = {}) {
   for (const [c, b] of deck) {
     const used = st.slots.includes(c), out = outs.includes(c), bad = dangers.includes(c);
     b.classList.toggle('used', used); b.classList.toggle('out', out); b.classList.toggle('bad', bad);
-    b.setAttribute('aria-label', say(c) + (used ? ', on the table. Take it back' : out ? ', puts you ahead' : bad ? ', hurts you' : ''));
+    b.setAttribute('aria-label', say(c) + (used ? ', on the table. Take it back' : out ? st.game === 'hilo' ? ', helps you' : ', puts you ahead' : bad ? ', hurts you' : ''));
   }
-  const n = outs.length, d = dangers.length;
+  const n = outs.length, d = dangers.length, hilo = st.game === 'hilo'; // half a pot isn't being ahead
   const now = !st.slots.includes(null) ? 'Every card is out' : `Pick ${st.next < size() ? 'your cards' : ['the flop', 'the flop', 'the flop', 'the turn', 'the river'][st.next - size()]}`;
-  $('deckhead').textContent = n || d ? [n && `${n} card${n > 1 ? 's' : ''} put${n > 1 ? '' : 's'} you ahead`, d && `${d} hurt${d > 1 ? '' : 's'} you`].filter(Boolean).join(', ') : now;
-  $('deckhint').textContent = n || d ? [n && '✓ ahead', d && '! hurts'].filter(Boolean).join('  ') : st.slots.includes(null) ? 'Tap a card to put it on the table' : 'Tap a card to take it back';
+  $('deckhead').textContent = n || d ? [n && `${n} card${n > 1 ? 's' : ''} ${hilo ? 'help' : 'put'}${n > 1 ? '' : 's'} you${hilo ? '' : ' ahead'}`, d && `${d} hurt${d > 1 ? '' : 's'} you`].filter(Boolean).join(', ') : now;
+  $('deckhint').textContent = n || d ? [n && (hilo ? '✓ helps' : '✓ ahead'), d && '! hurts'].filter(Boolean).join('  ') : st.slots.includes(null) ? 'Tap a card to put it on the table' : 'Tap a card to take it back';
 }
 
 // ── The answer ──
@@ -114,18 +114,18 @@ function update() {
   const pot = amount(st.pot), call = amount(st.call), hole = st.slots.slice(0, size()).filter((c) => c !== null), board = st.slots.slice(size()).filter((c) => c !== null);
   need = pot && call && pot >= call ? potOdds(pot, call) : 0;
   drawTable(pot); drawDeck();
-  $(st.game).checked = true; $('omaharule').hidden = st.game !== 'omaha';
+  $(st.game).checked = true; for (const g of ['omaha', 'hilo']) $(`${g}rule`).hidden = st.game !== g;
   $('opponents').textContent = st.opponents;
   $('fewer').disabled = st.opponents === 1; $('more').disabled = st.opponents === 9;
-  const wait = ask({ pot, call, hole: hole.length, board: board.length, size: size() });
+  const wait = ask({ pot, call, hole: hole.length, board: board.length, size: size(), hilo: st.game === 'hilo' });
   if (wait) return show({ state: 'ask', word: wait[0], text: wait[1] });
-  spot = { pot, call, opponents: st.opponents };
+  spot = { pot, call, opponents: st.opponents, hilo: st.game === 'hilo' };
   if (!worker) {
     worker = new Worker(new URL('./equity-worker.mjs', import.meta.url), { type: 'module' });
     worker.onmessage = simulated;
     worker.onerror = () => { worker = null; show({ state: 'ask', word: 'That didn’t work', text: 'Refresh the page to try again. Your hand is saved.' }); };
   }
-  worker.postMessage({ id: run, hole, board, opponents: st.opponents });
+  worker.postMessage({ id: run, hole, board, opponents: st.opponents, hilo: spot.hilo });
 }
 
 // ── Amounts and buttons ──
@@ -142,15 +142,16 @@ for (const b of document.querySelectorAll('[data-step]')) b.addEventListener('cl
 $('fewer').addEventListener('click', () => { st.opponents--; update(); });
 $('more').addEventListener('click', () => { st.opponents++; update(); });
 $('fresh').addEventListener('click', () => { st = empty({ game: st.game, opponents: st.opponents, blind: st.blind }); fill(); update(); });
+const EXAMPLE = { holdem: ['Ah', 'Kh', 'Qh', '7h', '2c'], omaha: ['Ah', 'Kh', 'Tc', '9d', 'Qh', '7h', '2c'], hilo: ['Ah', '2d', 'Kh', 'Qc', '8h', '7c', '3h'] };
 $('example').addEventListener('click', () => {
-  st = { ...st, slots: [...(st.game === 'omaha' ? ['Ah', 'Kh', 'Tc', '9d', 'Qh', '7h', '2c'] : ['Ah', 'Kh', 'Qh', '7h', '2c']).map(cardId), null, null], next: size() + 3, pot: '60', call: '20', opponents: 1 };
+  st = { ...st, slots: [...EXAMPLE[st.game].map(cardId), null, null], next: size() + 3, pot: '60', call: '20', opponents: 1 };
   fill(); update(); $('fresh').focus({ preventScroll: true });
 });
-// Changing game keeps the board, the amounts and your first two cards.
-for (const g of ['holdem', 'omaha']) $(g).addEventListener('change', () => {
+// Changing game keeps the board, the amounts and as many of your cards as fit.
+for (const g of GAMES) $(g).addEventListener('change', () => {
   const mine = st.slots.slice(0, size()), board = st.slots.slice(size());
   st.game = g;
-  st.slots = [...(g === 'omaha' ? [...mine, null, null] : mine.slice(0, 2)), ...board];
+  st.slots = [...Array.from({ length: size() }, (_, i) => mine[i] ?? null), ...board];
   st.next = Math.max(0, st.slots.indexOf(null));
   update();
 });

@@ -10,7 +10,7 @@
 .calc-title p { margin: 0; color: var(--ink-soft); font-size: var(--text-sm); }
 
 .calc-title .segmented { margin-top: var(--space-2); }
-.calc-title .segmented + p { margin-top: var(--space-2); }
+.calc-title .segmented ~ p { margin-top: var(--space-2); }
 
 /* A poker table is an oval; felt.css draws the blackjack one. */
 .calc .rail { flex: none; min-height: 0; max-height: none; height: 272px; border-radius: 130px; } /* design-exception: brignano/design#255 */

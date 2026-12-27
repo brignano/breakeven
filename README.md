@@ -55,7 +55,7 @@ Every release is built in public from this repository by GitHub Actions ([`build
 
 ## Pot odds in your browser
 
-[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) is the calculator at a poker table, on your phone or computer. Choose Hold'em or Omaha, tap your cards and the board in the deck, type the pot and what it costs to call, and it says **Call**, **Fold** or **Check** and why in one or two sentences. On the flop and turn it marks the cards that put you ahead (✓) and the ones that hurt you (!). Nothing is filled in for you, and your hand survives a refresh.
+[breakeven.brignano.io/pot-odds](https://breakeven.brignano.io/pot-odds/) is the calculator at a poker table, on your phone or computer. Choose Hold'em, Omaha or Omaha hi-lo, tap your cards and the board in the deck, type the pot and what it costs to call, and it says **Call**, **Fold** or **Check** and why in one or two sentences. On the flop and turn it marks the cards that put you ahead (✓) and the ones that hurt you (!). Nothing is filled in for you, and your hand survives a refresh.
 
 ## Review your hands in your browser
 
@@ -137,7 +137,7 @@ No. Your cards, amounts, counts and moves stay on your device, and the Pot odds 
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
 
 **Which games does it support?**
-Pot odds covers Texas Hold'em and Omaha, in cash games and tournaments. Omaha means the regular kind, with four cards and the best hand taking the whole pot, not hi-lo or five-card. Review hands and the desktop app cover Hold'em only. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.
+Pot odds covers Texas Hold'em and Omaha, in cash games and tournaments. Omaha means four cards, regular or hi-lo (eight or better), no-limit or pot-limit, not five-card. Review hands and the desktop app cover Hold'em only. Count cards and the Daily table cover blackjack, with the Hi-Lo count. Earlier releases were called Poker Helper.
 
 ## For developers
 
