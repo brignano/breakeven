@@ -122,6 +122,12 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then got=$(powershell -NoProfile -Command '(Get-Item dist/Breakeven.exe).VersionInfo.ProductVersion' | tr -d '\r')
           else got=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' dist/Breakeven.app/Contents/Info.plist); fi
           echo "$got"; test "$got" = "${RELEASE_VERSION#v}"
+      - name: Keep these runs out of the visit counts (both open the live website)
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then hosts=/c/Windows/System32/drivers/etc/hosts; else hosts=/etc/hosts; fi
+          printf '\n%s www.googletagmanager.com static.cloudflareinsights.com\n' 127.0.0.1 ::1 > block.txt
+          if [ "$RUNNER_OS" = Windows ]; then cat block.txt >> "$hosts"; else sudo tee -a "$hosts" < block.txt; fi
+          node -e "const { lookup } = require('node:dns/promises'); Promise.all(['www.googletagmanager.com', 'static.cloudflareinsights.com'].map((h) => lookup(h, { all: true }))).then((a) => { console.log(a); if (a.flat().some((x) => !['127.0.0.1', '::1'].includes(x.address))) process.exit(1); })"
       - name: Run both on this computer
         run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
 
