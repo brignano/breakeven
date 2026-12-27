@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pot odds: should you call? Poker calculator · Breakeven</title>
-<meta name="description" content="Should you call? A free poker calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
+<meta name="description" content="Should you call? A free Hold'em, Omaha and Omaha hi-lo calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
 <link rel="canonical" href="https://breakeven.brignano.io/pot-odds/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Breakeven">
 <meta property="og:title" content="Pot odds with Breakeven: know the price of every call">
-<meta property="og:description" content="Should you call? A free poker calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
+<meta property="og:description" content="Should you call? A free Hold'em and Omaha calculator in your browser: put your cards on the table, type the pot and the bet, and it tells you if calling pays.">
 <meta property="og:url" content="https://breakeven.brignano.io/pot-odds/">
 <meta property="og:image" content="https://breakeven.brignano.io/images/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -52,7 +52,15 @@
 
 <main id="main">
   <section class="calc" id="calculator" aria-labelledby="calc-title">
-    <div class="calc-title"><p id="back" hidden><a class="link" href="/review/">Back to your review</a></p><h1 id="calc-title">Pot odds</h1><p>Should you call? Put your hand on the table and find out.</p></div>
+    <div class="calc-title"><p id="back" hidden><a class="link" href="/review/">Back to your review</a></p><h1 id="calc-title">Pot odds</h1><p>Should you call? Put your hand on the table and find out.</p>
+      <div class="segmented" role="radiogroup" aria-label="Game">
+        <label><input type="radio" name="game" id="holdem" checked>Hold’em</label>
+        <label><input type="radio" name="game" id="omaha">Omaha</label>
+        <label><input type="radio" name="game" id="hilo">Omaha hi-lo</label>
+      </div>
+      <p id="omaharule" hidden>In Omaha your hand is exactly two of your four cards plus three from the table. No-limit and pot-limit have the same odds.</p>
+      <p id="hilorule" hidden>Use exactly two of your four cards plus three from the table. The best high hand and the best low (8 or lower) split the pot. No-limit and pot-limit have the same odds.</p>
+    </div>
     <div class="rail" role="group" aria-label="Poker table"><div class="felt">
       <div class="oval"></div>
       <div id="seats" aria-hidden="true"></div>
@@ -79,6 +87,7 @@
       <div class="how">
         <details class="disclosure"><summary>How does it decide?</summary>
           <p>It plays your hand out 5,000 times against random cards to see how often you win. Then it compares that with the price: calling $20 to win $60 pays if you win at least 25% of the time. People who bet usually hold better than random cards, so treat a close call as a maybe.</p>
+          <p>In Omaha hi-lo it adds up your share of the pot instead of your wins: half for the best high hand, half for the best low. It plays “eight or better”: a low is five different cards, 8 or lower, with aces low. If nobody has one, the high hand takes everything. Straights and flushes don’t spoil a low, and your low can use different cards from your high. Five-card Omaha isn’t covered. Big hands are more common in Omaha, so be more careful with close calls.</p>
         </details>
         <details class="disclosure"><summary>Set the big blind</summary>
           <label for="blind">The − and + buttons move the pot and the call by this much.</label>
@@ -96,7 +105,7 @@
         <p class="pp-label">Free for Windows and Mac</p>
         <div class="pp-chapter-body">
           <h2>Go over your whole session.</h2>
-          <p>See the calls that paid, the calls that didn't, and the folds worth a second look. <a class="link" href="/review/">Review hands</a> does it in your browser: you open your PokerStars hand histories. The desktop app has the same calculator and picks them up on its own.</p>
+          <p>See the calls that paid, the calls that didn't, and the folds worth a second look. <a class="link" href="/review/">Review hands</a> does it in your browser: you open your PokerStars hand histories. The desktop app has the same calculator for Hold’em and picks them up on its own.</p>
           <figure class="pp-figure">
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="/images/review-spots-dark.png">
