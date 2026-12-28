@@ -1,0 +1,29 @@
+/* The home page: one hand to play, the tools by game, and the questions. Colours are design tokens; the table's own are in felt.css. */
+.home * { box-sizing: border-box; min-width: 0; }
+.home-hand { display: grid; gap: var(--space-3); padding-block: var(--space-4) var(--space-7); }
+.intro h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.intro p { margin: var(--space-1) 0 0; color: var(--ink-soft); }
+.home-hand .rail { height: 318px; min-height: 0; }
+.home-hand .coach { min-height: 0; outline: 0; }
+.home-hand .acts.after { grid-template-columns: 1fr; }
+.home-hand .acts.after .btn { grid-column: 1 / -1; }
+.games { display: grid; gap: var(--space-6); padding-bottom: var(--space-7); }
+.games h2, .home-faq h2 { margin: 0 0 var(--space-3); font-size: var(--text-2xl); letter-spacing: var(--tracking-title); }
+.tool-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.tool-list li { border-bottom: 1px solid var(--line-strong); }
+.tool-list a { display: block; padding: var(--space-4) 0; color: var(--ink); text-decoration: none; }
+.tool-list strong { display: block; font-size: var(--text-lg); }
+.tool-list a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.tool-list span { color: var(--ink-soft); }
+.home-faq { padding-bottom: var(--space-8); }
+@media (min-width: 900px) {
+  .home-hand { grid-template: "table intro" auto "table coach" auto "table acts" auto "table ." 1fr / minmax(0, 1fr) 24rem; gap: var(--space-5) var(--space-7); padding-block: var(--space-6) var(--space-8); }
+  .home-hand .rail { grid-area: table; height: 540px; }
+  .intro { grid-area: intro; padding-top: var(--space-4); } .intro h1 { font-size: var(--text-4xl); line-height: 1.05; } .intro p { margin-top: var(--space-3); font-size: var(--text-lg); }
+  .home-hand .coach { grid-area: coach; } .home-hand .acts { grid-area: acts; }
+  .games { grid-template-columns: 1fr 1fr; gap: var(--space-7); }
+}
+/* The print sits behind the labels here, so keep it quiet. */
+.home-hand .print { opacity: .28; }
+@media (max-width: 380px) { .intro h1 { font-size: 1.3rem; } .home-hand .rail { height: 316px; } }
+.faq .disclosure > p { max-width: 62ch; }

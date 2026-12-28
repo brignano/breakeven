@@ -30,6 +30,12 @@ test('nav links go to pages, not sections of one page', () => {
   assert.deepEqual(hrefs, ['/pot-odds/', '/review/', '/table/', '/count/', '/#questions']);
 });
 
+test('the desktop app is in the menu, for phones, and in the header button', () => {
+  const top = header(read('index.html'));
+  assert.match(top, /<li class="menu-app"><a href="\/pot-odds\/#download">Desktop app<\/a><\/li>/);
+  assert.match(top, /<div class="site-actions"><a [^>]*href="\/pot-odds\/#download">Desktop app<\/a>/);
+});
+
 test('the sitemap lists every page', () => {
   const map = read('sitemap.xml');
   for (const u of ['/', '/pot-odds/', '/review/', '/count/', '/table/']) assert.ok(map.includes(`<loc>https://breakeven.brignano.io${u}</loc>`), u);

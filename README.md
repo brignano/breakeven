@@ -131,7 +131,7 @@ It's made for home games and practice. Many casinos, and some states, ban using 
 No. There's no betting and nothing to win or buy. You're scored on whether each move was right, not on how the cards fell.
 
 **Does it send my hands anywhere?**
-No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. Hand histories you open are read in your browser, and kept only until you close the tab. The website only counts visits, and that someone finished a Daily table, checked a count, got a Pot odds answer or reviewed their hands.
+No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. Hand histories you open are read in your browser, and kept only until you close the tab. The website only counts visits, and that someone played the hand on the home page or went on from it, started or finished a Daily table, checked a count, got a Pot odds answer or reviewed their hands.
 
 **Does Pot odds account for implied odds or reads?**
 No. The verdict is pot odds against random hands. That's the honest baseline. Your read on the other players is still yours to add.
@@ -182,14 +182,14 @@ In the Actions tab, open **build**, click **Run workflow**, and enter a version 
 
 `site/` is the plain HTML and CSS behind [breakeven.brignano.io](https://breakeven.brignano.io), styled only from the design system. `scripts/build-site.sh` assembles it into `_site/` with the screenshots from `docs/images/`, and a Cloudflare Worker (see `wrangler.jsonc`) serves that. Run it locally with `sh scripts/build-site.sh && npx --yes serve _site`. It repeats the README's pitch and FAQ, so change both together.
 
-- `index.html` is the home page: what Breakeven is, one card per tool, and the FAQ for every tool. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
+- `index.html` is the home page: a blackjack hand to play, the tools by game, and the FAQ for every tool. The hand is in `home/`: its starting cards are fixed in `hands.mjs`, and the Daily table's odds and coach grade it. Old links to sections of the old one-page site (`/#download` and the like) are sent on to `/pot-odds/`.
 - `pot-odds/` is Pot odds (below): the calculator, then the desktop app's story and downloads. The app's screenshots open full screen with the design system's image viewer.
 - `review/` is Review hands (below).
 - `count/` is Count cards (below).
 - `table/` is the Daily table (below).
-- Every page carries the same header (Pot odds, Review hands, Daily table, Count cards, FAQ, Download); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool cards.
-- `site.css` is shared by every page (fonts, the wordmark, the footer, the home page). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`, `image-viewer.mjs`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
-- `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Four events say someone used a tool: `daily_table_done` (once a day), `count_checked`, `odds_checked` and `hands_reviewed` (`odds_checked` and `count_checked` once per page load, `hands_reviewed` each time you open hands, never for the example). None carries cards, amounts, names, moves or scores. The footer says so and links the opt-out.
+- Every page carries the same header (Pot odds, Review hands, Daily table, Count cards, FAQ, Desktop app); only `aria-current` moves. `tests/site.test.mjs` checks that. Add a new tool to the header on every page and to the home page's tool list.
+- `site.css` is shared by every page (fonts, the wordmark, the header's download, the footer). `design/` holds `@brignano/design` files copied unchanged at the release named by `SITE_DESIGN` in `.github/workflows/build.yml` (`tokens.css`, `components.css`, `product-page.css`, `image-viewer.mjs`), and CI checks them. The desktop app's `assets/tokens.css` stays on its own pin (`DESIGN_TOKENS`).
+- `visits.js` counts visits in the Google Analytics property every brignano.io site shares, on the public hostname only. Three events follow the home page's hand: `home_first_move`, `home_to_table` and `home_to_poker`. Five say someone used a tool: `daily_table_start` and `daily_table_done` (once a day each), `count_checked`, `odds_checked` and `hands_reviewed` (`odds_checked` and `count_checked` once per page load, `hands_reviewed` each time you open hands, never for the example). None carries cards, amounts, names, moves or scores. The footer says so and links the opt-out.
 - The home page, Review hands, Count cards and the Daily table share `docs/images/social-preview-home.png`, rendered from `scripts/og-home.html` at 1200x630 in dark mode. Pot odds keeps `social-preview.png`.
 
 ### Pot odds page

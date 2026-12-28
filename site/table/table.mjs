@@ -1,5 +1,6 @@
-// The daily table page. Everything runs on this device. The only thing
-// sent is one daily_table_done event (visits.js), with no moves or score.
+// The daily table page. Everything runs on this device. All it sends is that
+// a table was started and finished (daily_table_start and
+// daily_table_done, visits.js), with no moves or score.
 // Rules, odds and the shoe are in blackjack.mjs.
 import * as bj from './blackjack.mjs';
 import { cardName, explain, handName, phrase, rule } from './coach.mjs';
@@ -60,6 +61,7 @@ function move(m) {
   const was = g.phase;
   if (!t.play(m)) return;
   if (mode === 'daily') {
+    if (was === 'intro') window.gtag?.('event', 'daily_table_start');
     log.push(m); load();
     const entry = { rules: RULES, quiz, log };
     if (g.phase === 'done') {
@@ -296,3 +298,8 @@ addEventListener('keydown', (e) => {
   else if (k === 'enter' && !e.target.closest('button,a,summary')) $('acts').querySelector('.btn-primary')?.click();
 });
 open();
+// From the home page's hand: deal straight away, unless today's table is under way or done.
+if (location.hash === '#deal') {
+  history.replaceState(null, '', location.pathname);
+  if (g.phase === 'intro') move('n');
+}
