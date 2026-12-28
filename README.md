@@ -42,7 +42,7 @@ The app puts every tool above in one window, and finds your PokerStars hands for
 | **Windows** 10 and 11 | [Breakeven-windows.zip](https://github.com/brignano/breakeven/releases/latest/download/Breakeven-windows.zip). Unzip it and double-click `Breakeven.exe` |
 | **Mac** (Apple Silicon, M1 and later) | [Breakeven-mac.zip](https://github.com/brignano/breakeven/releases/latest/download/Breakeven-mac.zip). Unzip it and drag `Breakeven` into Applications |
 
-It needs the internet, because it opens the Breakeven website. New features show up without a new download. Version 1.0 replaces the older calculator app, which is still on the [releases page](https://github.com/brignano/breakeven/releases).
+It needs the internet, because it opens the Breakeven website. New features show up without a new download. Version 0.8 replaces the older calculator app, which is still on the [releases page](https://github.com/brignano/breakeven/releases).
 
 <details>
 <summary><b>Your computer warns you the first time you open it?</b> That's expected. Here's how to open it.</summary>
@@ -143,7 +143,7 @@ Colours, type and the mark follow [brignano/design](https://github.com/brignano/
 
 ### Tray app
 
-`desktop/` is the download since version 1.0 ([proposal](proposals/web-first.md), phase 4; [ADR 0011](decisions/0011-tray-app-in-tauri.md)). It's a small [Tauri](https://tauri.app) app: an icon whose window opens the live website, so new features don't need a new download.
+`desktop/` is the download since version 0.8 ([proposal](proposals/web-first.md), phase 4; [ADR 0011](decisions/0011-tray-app-in-tauri.md)). It's a small [Tauri](https://tauri.app) app: an icon whose window opens the live website, so new features don't need a new download.
 
 - `src/main.rs` is the icon, the windows, and what happens when PokerStars opens. `hands.rs` finds and reads the hand history files. `pokerstars.rs` checks the names of the running programs. `settings.rs` remembers a folder you picked and whether to stay open.
 - `capabilities/` says who may call the app. The website can list hand files, read one from that list, and open your computer's folder window. No other site can call anything.
