@@ -1,6 +1,6 @@
 [package]
 name = "breakeven"
-version = "1.0.0"
+version = "0.8.0"
 description = "Breakeven's tray app: opens the website and reads your PokerStars hands"
 edition = "2021"
 license = "MIT"
