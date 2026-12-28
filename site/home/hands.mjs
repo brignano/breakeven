@@ -11,8 +11,9 @@ export const HANDS = [
 ];
 
 // The fixed start, then six shuffled decks. The dealer never holds blackjack: it would end the hand first.
+// The hole card comes from the far end, so a skipped ace never becomes the player's next card.
 export function shoeFor({ me, up }, seed = Math.random() * 1e9 | 0) {
   const rest = shuffled(seed), natural = { A: 10, 10: 1 }[up[0]];
-  const hole = rest.splice(rest.findIndex((c) => val(c[0]) !== natural), 1)[0];
+  const hole = rest.splice(rest.findLastIndex((c) => val(c[0]) !== natural), 1)[0];
   return [me[0], up, me[1], hole, ...rest];
 }

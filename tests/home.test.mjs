@@ -27,6 +27,14 @@ test('the hand always starts with a move to make, and the dealer never has black
   }
 });
 
+test('the next card is an ace one time in 13, as in a fair shoe', () => {
+  for (const h of HANDS) {
+    let aces = 0;
+    for (let seed = 0; seed < 5000; seed++) aces += shoeFor(h, seed)[4][0] === 'A';
+    assert.ok(Math.abs(aces / 5000 - 1 / 13) < 0.02, `${handName(h.me)}: ${aces} aces in 5000`);
+  }
+});
+
 test('every way of playing a hand ends it', () => {
   for (const h of HANDS) for (const first of ['h', 's', 'd', 'p']) for (let seed = 0; seed < 50; seed++) {
     const t = table('free', () => shoeFor(h, seed));

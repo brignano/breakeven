@@ -14,3 +14,4 @@ in [`decisions/`](../decisions/README.md).
 | [Web first, with a tray companion](web-first.md) | building | #37 | #35, #56, #59, #61 | [0006](../decisions/0006-web-first-tray-companion.md), [0010](../decisions/0010-one-set-of-screens.md), [0011](../decisions/0011-tray-app-in-tauri.md) |
 | [A daily table people come back to](daily-table.md) | done | #45 | #45 | [0008](../decisions/0008-daily-table-grades-moves.md) |
 | [Teach counting at the table](count-lessons.md) | done | #54 | #54 | [0009](../decisions/0009-count-cards-teaches-at-the-table.md) |
+| [The home page opens with a hand](home-hand.md) | building | #72 | #72 | [0012](../decisions/0012-home-opens-with-a-hand.md) |
