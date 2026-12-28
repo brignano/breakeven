@@ -35,6 +35,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: A release has its notes
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.version != '')
+        run: test -s "releases/${RELEASE}.md"
+        env:
+          RELEASE: ${{ inputs.version || github.ref_name }}
       - run: pip install pytest
       - run: pytest -q
       - name: Tokens match the pinned design system release
@@ -112,14 +117,6 @@ jobs:
         run: |
           (cd desktop && npx --yes @tauri-apps/cli@2.13.1 build --bundles app --config "$TAURI_CONFIG")
           mkdir -p dist && cp -R desktop/target/release/bundle/macos/Breakeven.app dist/
-      - name: The app says the right version
-        run: |
-          if [ "$RUNNER_OS" = Windows ]; then got=$(powershell -NoProfile -Command '(Get-Item dist/Breakeven.exe).VersionInfo.ProductVersion' | tr -d '\r')
-          else got=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' dist/Breakeven.app/Contents/Info.plist); fi
-          echo "$got"; test "$got" = "${RELEASE_VERSION#v}"
-      - name: Run both on this computer
-        run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
-
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -129,11 +126,31 @@ jobs:
         if: runner.os == 'macOS'
         # ditto keeps the .app bundle's permissions and symlinks; plain zip breaks it.
         run: ditto -c -k --keepParent "dist/Breakeven.app" "${{ matrix.asset }}"
+      # Everything below uses the app out of the zip, as a player would.
+      - name: Unpack it
+        run: |
+          rm -rf dist && mkdir dist
+          if [ "$RUNNER_OS" = Windows ]; then powershell -NoProfile -Command 'Expand-Archive ${{ matrix.asset }} dist'
+          else ditto -x -k "${{ matrix.asset }}" dist && codesign --verify --deep dist/Breakeven.app; fi
+      - name: The app says the right version
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then got=$(powershell -NoProfile -Command '(Get-Item dist/Breakeven.exe).VersionInfo.ProductVersion' | tr -d '\r')
+          else got=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' dist/Breakeven.app/Contents/Info.plist); fi
+          echo "$got"; test "$got" = "${RELEASE_VERSION#v}"
+      - name: Keep these runs out of the visit counts (both open the live website)
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then hosts=/c/Windows/System32/drivers/etc/hosts; else hosts=/etc/hosts; fi
+          printf '\n%s www.googletagmanager.com static.cloudflareinsights.com\n' 127.0.0.1 ::1 > block.txt
+          if [ "$RUNNER_OS" = Windows ]; then cat block.txt >> "$hosts"; else sudo tee -a "$hosts" < block.txt; fi
+          node -e "const { lookup } = require('node:dns/promises'); Promise.all(['www.googletagmanager.com', 'static.cloudflareinsights.com'].map((h) => lookup(h, { all: true }))).then((a) => { console.log(a); if (a.flat().some((x) => !['127.0.0.1', '::1'].includes(x.address))) process.exit(1); })"
+      - name: Run both on this computer
+        run: node tests/desktop.mjs out/test-build${{ runner.os == 'Windows' && '.exe' || '' }} dist/${{ runner.os == 'Windows' && 'Breakeven.exe' || 'Breakeven.app/Contents/MacOS/Breakeven' }}
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}
+          archive: false # it's a zip already; a second one around it is confusing to open
 
   # One job publishes, so the two builds don't race to create the same release.
   release:
@@ -141,13 +158,15 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.version != '')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           merge-multiple: true
+          skip-decompress: true # attach the zips as they are
+      - run: test -s Breakeven-windows.zip && test -s Breakeven-mac.zip # the site links to both
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.version || github.ref_name }}
           target_commitish: ${{ github.sha }}
           files: Breakeven-*.zip
-          # List the pull requests merged since the last release as the notes.
-          generate_release_notes: true
+          body_path: releases/${{ inputs.version || github.ref_name }}.md # written by hand (AGENTS.md)

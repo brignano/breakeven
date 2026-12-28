@@ -9,6 +9,8 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
   window.gtag('js', new Date());
+  // The tray app's window (desktop/) would otherwise count as a visit from tauri.localhost.
+  if (window.breakevenApp) window.gtag('set', { campaign_source: 'breakeven-app', campaign_medium: 'app' });
   window.gtag('config', ID);
   const s = document.createElement('script');
   s.async = true;

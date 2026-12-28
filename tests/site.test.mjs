@@ -59,6 +59,17 @@ test('visits.js sends nothing off the public site or from an opted-out browser',
   assert.equal(run('localhost', ''), 0);
 });
 
+test('visits from the tray app are counted under its own name', () => {
+  const run = (window) => {
+    new Function('window', 'location', 'document', read('visits.js'))(window, { hostname: 'breakeven.brignano.io' }, { cookie: '', createElement: () => ({}), head: { append() {} } });
+    return window.dataLayer.map((a) => [...a]);
+  };
+  const app = run({ breakevenApp: {} }), named = app.findIndex((a) => a[0] === 'set');
+  assert.deepEqual(app[named][1], { campaign_source: 'breakeven-app', campaign_medium: 'app' });
+  assert.ok(named < app.findIndex((a) => a[0] === 'config'), 'named before the visit is counted');
+  assert.ok(!run({}).some((a) => a[0] === 'set'));
+});
+
 test('the Pot odds screenshots open in the image viewer', () => {
   const html = read('pot-odds/index.html');
   assert.match(html, /import \{ zoomable \} from '\/design\/image-viewer\.mjs'/);
