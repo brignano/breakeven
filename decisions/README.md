@@ -18,3 +18,4 @@ the one it replaces. The PR that adds or supersedes an ADR updates this index.
 | [0009](0009-count-cards-teaches-at-the-table.md) | Count cards teaches at the Daily table's felt | accepted | 2026-12-22 |
 | [0010](0010-one-set-of-screens.md) | The website and the desktop app share one set of screens | accepted | 2026-12-22 |
 | [0011](0011-tray-app-in-tauri.md) | The tray app is built with Tauri and opens the live website | accepted | 2026-12-22 |
+| [0012](0012-home-opens-with-a-hand.md) | The home page opens with a hand to play | accepted | 2026-12-28 |

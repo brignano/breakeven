@@ -1,5 +1,5 @@
-/* Shared by every Breakeven page: fonts, the wordmark, the footer, and the
-   home page. Layout and colour come from @brignano/design in /design/.
+/* Shared by every Breakeven page: fonts, the wordmark, the header's
+   download and the footer. Layout and colour come from @brignano/design in /design/.
    Tokens only: no hex, rgb or hsl. */
 
 @font-face { font-family: 'Geist'; font-style: normal; font-display: swap; font-weight: 100 900; /* design-exception: brignano/design#249 */
@@ -20,7 +20,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-
 .site-brand { color: var(--ink); text-decoration: none; }
 
 /* In the tray app you already have the download (desktop/src/main.rs sets data-app). */
-[data-app] .site-actions, [data-app] #download { display: none; }
+[data-app] .site-actions, [data-app] .site-header .menu-app, [data-app] #download { display: none; }
 
 /* Footer: brand line, a row of links, the small print. */
 .site-footer .site-footer-legal { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -28,18 +28,12 @@ body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-
 .site-footer .footer-links { display: flex; }
 .site-footer-small a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Home: what Breakeven is, then one card per tool. */
-.home { padding-block: var(--space-7) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
-.home-hero { display: flex; flex-direction: column; gap: var(--space-4); max-width: 46rem; }
-.home-hero h1 { margin: 0; font-size: var(--text-4xl); line-height: 1.05; letter-spacing: -0.02em; }
-.home-hero .lede { margin: 0; font-size: var(--text-lg); color: var(--ink-soft); }
-.tools { --grid-min: 16rem; }
-.tools .card { display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
-.tools .card-title { margin: 0; font-size: var(--text-xl); }
-.tools .card-title a { color: inherit; text-decoration: none; }
-.tools .card-body { margin: 0; color: var(--ink-soft); }
-.tools .card-meta { margin: 0; }
-.tools .tool-where { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-sm); color: var(--ink-soft); }
-.tools .card-soon { border-style: dashed; box-shadow: none; background: transparent; }
-.home-faq h2 { margin: 0 0 var(--space-4); }
-.faq .disclosure > p { max-width: 62ch; }
+/* The desktop app is for Windows and Mac. Once the header folds its links away,
+   as on a phone, its button moves into the menu with them. */
+.menu-app { display: none; }
+@container site-header (max-width: 45rem) { .site-actions { display: none; } .menu-app { display: list-item; } }
+
+/* The page for a wrong address (404.html). */
+.lost { padding-block: var(--space-7) var(--space-8); }
+.lost-hero { display: flex; flex-direction: column; gap: var(--space-4); max-width: 46rem; }
+.lost-hero h1 { margin: 0; font-size: var(--text-4xl); line-height: 1.05; letter-spacing: -0.02em; }

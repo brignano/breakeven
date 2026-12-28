@@ -23,6 +23,9 @@
 <link rel="stylesheet" href="/design/tokens.css">
 <link rel="stylesheet" href="/design/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/table/felt.css">
+<link rel="stylesheet" href="/table/table.css">
+<link rel="stylesheet" href="/home/home.css">
 <script>
   // The old one-page site linked to sections of this page. Those now live on
   // /pot-odds/ (and Count cards on /count/), so send old links there.
@@ -33,6 +36,7 @@
   })();
 </script>
 <script src="/visits.js"></script>
+<script type="module" src="/home/home.mjs"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,51 +51,50 @@
         <li><a href="/review/">Review hands</a></li>
         <li><a href="/table/">Daily table</a></li>
         <li><a href="/count/">Count cards</a></li>
+        <li class="menu-app"><a href="/pot-odds/#download">Desktop app</a></li>
         <li><a href="/#questions">FAQ</a></li>
       </ul>
     </nav>
-    <div class="site-actions"><a class="btn btn-primary btn-sm" href="/pot-odds/#download">Download</a></div>
+    <div class="site-actions"><a class="btn btn-secondary btn-sm" href="/pot-odds/#download">Desktop app</a></div>
     <button type="button" class="btn btn-ghost btn-icon site-menu-button" popovertarget="site-menu" aria-label="Menu"><svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></svg></button>
   </div>
 </header>
 
 <main id="main" class="home container container-wide">
-  <section class="home-hero">
-    <p class="eyebrow">Free tools for the table</p>
-    <h1>Know the math before you play.</h1>
-    <p class="lede">Breakeven is a free casino helper. Each tool does one job: pot odds and hand review for poker, a daily table and card counting lessons for blackjack, and more on the way.</p>
+  <section class="home-hand" aria-labelledby="h1">
+    <div class="intro">
+      <h1 id="h1">Know the math before you play.</h1>
+      <p>Free blackjack practice. <a class="link" href="/pot-odds/" id="to-poker">Or try poker</a></p>
+    </div>
+    <div class="rail" role="img" id="table" aria-label="Blackjack table. You have 16. The dealer shows a 7.">
+      <div class="felt" data-phase="play">
+        <svg class="print" overflow="visible" viewBox="0 0 400 130" aria-hidden="true"><path id="arc" d="M30 22Q200 92 370 22" fill="none"/><path d="M22 40Q200 116 378 40M32 -2Q200 64 368 -2" class="lines"/><text class="big"><textPath href="#arc" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text></svg>
+        <div class="kit" aria-hidden="true"><div class="tray"></div><div class="rack"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shoe" id="shoe"><i style="height:80%"></i></div></div>
+        <div class="seat dealer"><div class="hands" id="dealer"></div></div>
+        <div class="seat me"><div class="hands" id="me"></div></div>
+      </div>
+    </div>
+    <!-- The first question, as home.mjs writes it, so nothing moves when the script arrives. -->
+    <div class="coach" id="coach" aria-live="polite" tabindex="-1"><h2>What's your move?</h2><p>You have 16. The dealer shows a 7.</p></div>
+    <div class="acts" id="acts"><button class="btn btn-secondary" data-m="h">Hit</button><button class="btn btn-secondary" data-m="s">Stand</button><button class="btn btn-secondary" data-m="d">Double</button><button class="btn btn-secondary" data-m="p" disabled>Split</button></div>
+    <noscript><p class="msg msg-attention">The hand needs JavaScript to deal the cards. The tools are below.</p></noscript>
   </section>
 
-  <section class="grid tools" aria-label="Tools">
-    <article class="card card-link">
-      <p class="card-meta">Poker</p>
-      <h2 class="card-title"><a href="/pot-odds/">Pot odds</a></h2>
-      <p class="card-body">Know if you should call. Put your cards on the table, type the pot and the bet, and it tells you whether calling pays.</p>
-      <p class="tool-where">In your browser, plus a Windows and Mac app</p>
-    </article>
-    <article class="card card-link">
-      <p class="card-meta">Poker</p>
-      <h2 class="card-title"><a href="/review/">Review hands</a></h2>
-      <p class="card-body">Know which bets to look at again. Open your PokerStars hands to see the calls and folds that cost you, and how the other players play.</p>
-      <p class="tool-where">In your browser</p>
-    </article>
-    <article class="card card-link">
-      <p class="card-meta">Blackjack</p>
-      <h2 class="card-title"><a href="/table/">Daily table</a></h2>
-      <p class="card-body">Know which move to make. Eight new hands a day, the same for everyone, and you find out why each move was right or wrong.</p>
-      <p class="tool-where">In your browser</p>
-    </article>
-    <article class="card card-link">
-      <p class="card-meta">Blackjack</p>
-      <h2 class="card-title"><a href="/count/">Count cards</a></h2>
-      <p class="card-body">Know when to bet more. Three short lessons teach you to count, and a tap counter is there for home games.</p>
-      <p class="tool-where">In your browser</p>
-    </article>
-    <article class="card card-soon">
-      <p class="card-meta">Next</p>
-      <h2 class="card-title">More tools</h2>
-      <p class="card-body">New tools join this list and the header as they ship.</p>
-    </article>
+  <section class="games" aria-label="Tools">
+    <div>
+      <h2>Blackjack</h2>
+      <ul class="tool-list">
+        <li><a href="/table/"><strong>Daily table</strong><span>Eight new hands a day. Find out why each move was right or wrong.</span></a></li>
+        <li><a href="/count/"><strong>Count cards</strong><span>Three short lessons on knowing when to bet more.</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Poker</h2>
+      <ul class="tool-list">
+        <li><a href="/pot-odds/"><strong>Pot odds</strong><span>Should you call? Works for Texas Hold'em and Omaha.</span></a></li>
+        <li><a href="/review/"><strong>Review hands</strong><span>Open your PokerStars hands and see which bets cost you.</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="home-faq" id="questions">
@@ -111,7 +114,7 @@
       </details>
       <details class="disclosure">
         <summary>Does it send my hands anywhere?</summary>
-        <p>No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. Hand histories you open are read in your browser, and kept only until you close the tab. The website only counts visits, and that someone finished a Daily table, checked a count, got a Pot odds answer or reviewed their hands.</p>
+        <p>No. Your cards, amounts, counts and moves stay on your device, and the Pot odds app makes no network connections at all. Hand histories you open are read in your browser, and kept only until you close the tab. The website only counts visits, and that someone played the hand on this page or went on from it, started or finished a Daily table, checked a count, got a Pot odds answer or reviewed their hands.</p>
       </details>
       <details class="disclosure">
         <summary>Does Pot odds account for implied odds or reads?</summary>

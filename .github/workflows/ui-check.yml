@@ -3,7 +3,7 @@ name: ui-check
 # The fleet UX gate for the product page (axe at mobile and desktop, light and dark).
 on:
   pull_request:
-    paths: ["site/**", "scripts/build-site.sh", "docs/images/**", ".github/workflows/ui-check.yml"]
+    paths: ["site/**", "tests/safari.mjs", "scripts/build-site.sh", "docs/images/**", ".github/workflows/ui-check.yml"]
 
 permissions:
   contents: read
@@ -16,3 +16,18 @@ jobs:
       build: sh scripts/build-site.sh
       serve: npx --yes serve -l 4173 _site
       pages: "/\n/pot-odds/\n/review/\n/count/\n/table/"
+      safari: fail
+
+  # Play the home page's hand in Safari's engine at iPhone size (tests/safari.mjs).
+  safari-play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund playwright
+      - run: npx playwright install --with-deps webkit
+      - run: sh scripts/build-site.sh
+      - run: node tests/safari.mjs
